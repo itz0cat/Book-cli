@@ -45,9 +45,9 @@ class BookConsole:
 
     def print_banner(self):
         if self.plain_mode or not self.console:
-            print("--- book-cli v3.0.0 ---")
+            print("--- book-cli v5.0.0 ---")
         else:
-            self.console.print("[bold cyan]📚 book-cli[/bold cyan] [dim]v3.0.0[/dim]")
+            self.console.print("[bold cyan]book-cli[/bold cyan] [dim]v5.0.0[/dim]")
 
     def print_card(self, index, result, total_count=None):
         confidence = result.get('confidence', 0)

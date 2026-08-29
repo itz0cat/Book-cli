@@ -285,7 +285,7 @@ def list_library(downloads_dir=None):
         print("No books found in downloads library.")
         return []
 
-    print("\n📚 Local Library:")
+    print("\nLocal Library:")
     print("-" * 65)
     for idx, f in enumerate(files, 1):
         f_path = os.path.abspath(os.path.join(downloads_dir, f))
