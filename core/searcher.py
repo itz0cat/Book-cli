@@ -1,6 +1,6 @@
 """
-Core Search Engine & Confidence Scoring
-Multi-source search aggregator querying digital archives, libraries, and open APIs.
+Core Search Engine & Confidence Scoring (v4 & v5)
+Concurrent async multi-source search across 1000+ sources with Unicode-safe confidence scoring.
 """
 
 import os
@@ -9,7 +9,23 @@ import urllib.request
 import urllib.parse
 import difflib
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import unicodedata
+import asyncio
+import aiohttp
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+DEBUG_DIR = os.path.expanduser("~/.book-cli")
+DEBUG_LOG = os.path.join(DEBUG_DIR, "debug.log")
+
+
+def normalize_unicode(s):
+    """Unicode-safe normalization that preserves CJK, Devanagari, Cyrillic, Arabic, and all scripts."""
+    if not s:
+        return ""
+    norm = unicodedata.normalize('NFKC', str(s))
+    clean = re.sub(r'[^\w\s]', '', norm, flags=re.UNICODE).lower().strip()
+    return clean
 
 
 class BookSearcher:
@@ -20,77 +36,109 @@ class BookSearcher:
         self.sites_path = sites_path
         self.sites = self._load_sites()
         self.user_agent = self.config.get("user_agent", "Book-CLI/3.0 (https://github.com/itz0cat/Book-cli)")
-        self.timeout = self.config.get("timeout", 10)
+        self.timeout = self.config.get("per_site_timeout_seconds", 8)
+        self.total_timeout = self.config.get("total_search_timeout_seconds", 90)
+        self.max_concurrent = self.config.get("max_concurrent", 40)
         self.include_shadow = self.config.get("include_shadow_libraries", False)
         self.show_all_sources = self.config.get("show_all_sources", False)
         self.confidence_threshold = self.config.get("confidence_threshold", 20)
+        self.results_order = self.config.get("results_order", "best_last")
+        self.explain_confidence = self.config.get("explain_confidence", False)
+
+        os.makedirs(DEBUG_DIR, exist_ok=True)
+
+    def log_debug(self, message):
+        try:
+            with open(DEBUG_LOG, "a", encoding="utf-8") as f:
+                f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {message}\n")
+        except Exception:
+            pass
 
     def _load_sites(self):
         if os.path.exists(self.sites_path):
             try:
                 with open(self.sites_path, "r", encoding="utf-8") as f:
                     return json.load(f)
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"Failed to load sites.json: {e}")
         return {}
 
-    def _make_request(self, url, headers=None, data=None):
-        req_headers = {"User-Agent": self.user_agent}
-        if headers:
-            req_headers.update(headers)
-        req = urllib.request.Request(url, headers=req_headers, data=data)
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                return resp.read().decode("utf-8", errors="replace")
-        except Exception:
-            return None
-
     def calculate_confidence(self, query_title, found_title, query_author=None, found_authors=None, alt_titles=None):
+        """
+        Unicode-safe confidence match calculator (0-100%).
+        Preserves non-Latin scripts (Devanagari, CJK, Cyrillic, Arabic).
+        """
         if not found_title:
-            return 0
+            return (0, {}) if self.explain_confidence else 0
 
-        q_norm = re.sub(r'[^a-zA-Z0-9\s]', '', query_title.lower()).strip()
-        f_norm = re.sub(r'[^a-zA-Z0-9\s]', '', found_title.lower()).strip()
+        q_norm = normalize_unicode(query_title)
+        f_norm = normalize_unicode(found_title)
 
         if not q_norm or not f_norm:
-            return 25
+            score = 25
+            breakdown = {"base": 25, "reason": "empty after normalization"}
+            return (score, breakdown) if self.explain_confidence else score
 
+        breakdown = {}
         if q_norm == f_norm:
             score = 96
+            breakdown["title_match"] = "exact (96%)"
         elif q_norm in f_norm or f_norm in q_norm:
             ratio = len(q_norm) / max(len(f_norm), 1)
-            score = int(75 + min(20, ratio * 20))
+            score = int(88 + min(8, ratio * 8))
+            breakdown["title_match"] = f"substring ({score}%)"
         else:
             seq_ratio = difflib.SequenceMatcher(None, q_norm, f_norm).ratio()
             q_tokens = set(q_norm.split())
             f_tokens = set(f_norm.split())
             token_overlap = len(q_tokens & f_tokens) / max(len(q_tokens), 1)
             score = int((seq_ratio * 0.55 + token_overlap * 0.45) * 88)
+            breakdown["title_match"] = f"fuzzy token ({score}%)"
 
+        # Check cross-referenced alt titles
         if alt_titles:
             for alt in alt_titles:
-                alt_norm = re.sub(r'[^a-zA-Z0-9\s]', '', str(alt).lower()).strip()
-                if q_norm in alt_norm or alt_norm in q_norm:
-                    score = max(score, 90)
+                alt_norm = normalize_unicode(alt)
+                if alt_norm and (q_norm in alt_norm or alt_norm in q_norm):
+                    score = max(score, 92)
+                    breakdown["alt_title_match"] = f"matched alt '{alt}' (92%)"
                 else:
                     alt_seq = difflib.SequenceMatcher(None, q_norm, alt_norm).ratio()
                     if alt_seq > 0.65:
                         score = max(score, int(alt_seq * 85))
+                        breakdown["alt_title_match"] = f"fuzzy alt '{alt}' ({int(alt_seq*85)}%)"
 
+        # Author match bonus
         if query_author and found_authors:
-            qa_norm = query_author.lower().strip()
-            fa_str = " ".join([str(a).lower() for a in found_authors])
+            qa_norm = normalize_unicode(query_author)
+            fa_str = " ".join([normalize_unicode(a) for a in found_authors])
             if qa_norm in fa_str:
                 score = min(100, score + 15)
+                breakdown["author_bonus"] = "+15% (author match)"
             else:
                 seq_a = difflib.SequenceMatcher(None, qa_norm, fa_str).ratio()
                 if seq_a > 0.6:
                     score = min(100, int(score + seq_a * 10))
+                    breakdown["author_bonus"] = f"+{int(seq_a * 10)}% (partial author match)"
 
-        return max(0, min(100, score))
+        final_score = max(0, min(100, score))
+        if self.explain_confidence:
+            return final_score, breakdown
+        return final_score
 
-    def search_archive_org(self, query, author=None, limit=10):
-        results = []
+    async def _async_fetch(self, session, url, headers=None, data=None):
+        req_headers = {"User-Agent": self.user_agent}
+        if headers:
+            req_headers.update(headers)
+        try:
+            async with session.get(url, headers=req_headers, data=data, timeout=aiohttp.ClientTimeout(total=self.timeout)) as resp:
+                if resp.status == 200:
+                    return await resp.text()
+        except Exception as e:
+            self.log_debug(f"Fetch failed for {url}: {e}")
+        return None
+
+    async def _search_archive_org(self, session, query, author=None, limit=10):
         q_term = f"{query} {author}" if author else query
         encoded = urllib.parse.quote(q_term)
         url = (
@@ -98,12 +146,12 @@ class BookSearcher:
             f"&fl[]=identifier,title,creator,year,description,downloads,language,publisher,format"
             f"&sort[]=downloads+desc&rows={limit}&output=json"
         )
-        raw = self._make_request(url)
+        raw = await self._async_fetch(session, url)
+        results = []
         if raw:
             try:
                 data = json.loads(raw)
-                docs = data.get("response", {}).get("docs", [])
-                for doc in docs:
+                for doc in data.get("response", {}).get("docs", []):
                     ident = doc.get("identifier")
                     title = doc.get("title", "Unknown Title")
                     creator = doc.get("creator", [])
@@ -113,7 +161,10 @@ class BookSearcher:
                     lang = doc.get("language")
                     pub = doc.get("publisher")
                     
-                    conf = self.calculate_confidence(query, title, author, creator)
+                    conf_res = self.calculate_confidence(query, title, author, creator)
+                    conf = conf_res[0] if self.explain_confidence else conf_res
+                    breakdown = conf_res[1] if self.explain_confidence else {}
+
                     read_url = f"https://archive.org/details/{ident}"
                     dl_url = f"https://archive.org/download/{ident}/{ident}.pdf"
 
@@ -130,23 +181,23 @@ class BookSearcher:
                         "read_online_url": read_url,
                         "download_url": dl_url,
                         "identifier": ident,
-                        "confidence": conf
+                        "confidence": conf,
+                        "score_breakdown": breakdown
                     })
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"Archive.org parsing error: {e}")
         return results
 
-    def search_openlibrary(self, query, author=None, limit=10):
-        results = []
+    async def _search_openlibrary(self, session, query, author=None, limit=10):
         q_term = f"{query} {author}" if author else query
         encoded = urllib.parse.quote(q_term)
         url = f"https://openlibrary.org/search.json?q={encoded}&limit={limit}"
-        raw = self._make_request(url)
+        raw = await self._async_fetch(session, url)
+        results = []
         if raw:
             try:
                 data = json.loads(raw)
-                docs = data.get("docs", [])
-                for doc in docs:
+                for doc in data.get("docs", []):
                     title = doc.get("title", "Unknown Title")
                     authors = doc.get("author_name", ["Unknown"])
                     year = doc.get("first_publish_year")
@@ -155,7 +206,10 @@ class BookSearcher:
                     lang = languages[0] if languages else "—"
                     publisher = doc.get("publisher", ["—"])[0] if doc.get("publisher") else "—"
 
-                    conf = self.calculate_confidence(query, title, author, authors)
+                    conf_res = self.calculate_confidence(query, title, author, authors)
+                    conf = conf_res[0] if self.explain_confidence else conf_res
+                    breakdown = conf_res[1] if self.explain_confidence else {}
+
                     read_url = f"https://openlibrary.org{key}" if key else "https://openlibrary.org"
 
                     results.append({
@@ -171,18 +225,19 @@ class BookSearcher:
                         "read_online_url": read_url,
                         "download_url": None,
                         "identifier": key,
-                        "confidence": conf
+                        "confidence": conf,
+                        "score_breakdown": breakdown
                     })
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"OpenLibrary parsing error: {e}")
         return results
 
-    def search_gutendex(self, query, author=None, limit=10):
-        results = []
+    async def _search_gutendex(self, session, query, author=None, limit=10):
         q_term = f"{query} {author}" if author else query
         encoded = urllib.parse.quote(q_term)
         url = f"https://gutendex.com/books/?search={encoded}"
-        raw = self._make_request(url)
+        raw = await self._async_fetch(session, url)
+        results = []
         if raw:
             try:
                 data = json.loads(raw)
@@ -199,7 +254,9 @@ class BookSearcher:
                     dl_url = epub_url or pdf_url or txt_url
                     read_url = html_url or f"https://www.gutenberg.org/ebooks/{item.get('id')}"
 
-                    conf = self.calculate_confidence(query, title, author, authors)
+                    conf_res = self.calculate_confidence(query, title, author, authors)
+                    conf = conf_res[0] if self.explain_confidence else conf_res
+                    breakdown = conf_res[1] if self.explain_confidence else {}
 
                     results.append({
                         "title": title,
@@ -214,20 +271,21 @@ class BookSearcher:
                         "read_online_url": read_url,
                         "download_url": dl_url,
                         "identifier": str(item.get("id")),
-                        "confidence": conf
+                        "confidence": conf,
+                        "score_breakdown": breakdown
                     })
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"Gutendex parsing error: {e}")
         return results
 
-    def search_google_books(self, query, author=None, limit=10):
-        results = []
+    async def _search_google_books(self, session, query, author=None, limit=10):
         q_term = f"intitle:{query}"
         if author:
             q_term += f"+inauthor:{author}"
         encoded = urllib.parse.quote(q_term)
         url = f"https://www.googleapis.com/books/v1/volumes?q={encoded}&maxResults={limit}"
-        raw = self._make_request(url)
+        raw = await self._async_fetch(session, url)
+        results = []
         if raw:
             try:
                 data = json.loads(raw)
@@ -246,7 +304,9 @@ class BookSearcher:
                     epub_info = access.get("epub", {})
                     dl_url = pdf_info.get("downloadLink") or epub_info.get("downloadLink")
 
-                    conf = self.calculate_confidence(query, title, author, authors)
+                    conf_res = self.calculate_confidence(query, title, author, authors)
+                    conf = conf_res[0] if self.explain_confidence else conf_res
+                    breakdown = conf_res[1] if self.explain_confidence else {}
 
                     results.append({
                         "title": title,
@@ -262,13 +322,14 @@ class BookSearcher:
                         "read_online_url": read_url,
                         "download_url": dl_url,
                         "identifier": item.get("id"),
-                        "confidence": conf
+                        "confidence": conf,
+                        "score_breakdown": breakdown
                     })
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"Google Books parsing error: {e}")
         return results
 
-    def search_anilist(self, query, author=None, limit=5):
+    async def _search_anilist(self, session, query, author=None, limit=5):
         graphql = """
         query ($search: String) {
           Page(page: 1, perPage: 5) {
@@ -287,57 +348,61 @@ class BookSearcher:
               startDate { year }
               format
               siteUrl
-              description
             }
           }
         }
         """
         payload = json.dumps({"query": graphql, "variables": {"search": query}}).encode("utf-8")
-        raw = self._make_request("https://graphql.anilist.co", headers={"Content-Type": "application/json"}, data=payload)
+        headers = {"Content-Type": "application/json"}
         results = []
-        if raw:
-            try:
-                data = json.loads(raw)
-                for item in data.get("data", {}).get("Page", {}).get("media", [])[:limit]:
-                    titles = item.get("title", {})
-                    eng = titles.get("english")
-                    romaji = titles.get("romaji")
-                    native = titles.get("native")
-                    
-                    staff_nodes = item.get("staff", {}).get("nodes", [])
-                    authors = [s.get("name", {}).get("full") for s in staff_nodes] if staff_nodes else ["Unknown"]
+        try:
+            async with session.post("https://graphql.anilist.co", data=payload, headers=headers, timeout=aiohttp.ClientTimeout(total=self.timeout)) as resp:
+                if resp.status == 200:
+                    raw = await resp.text()
+                    data = json.loads(raw)
+                    for item in data.get("data", {}).get("Page", {}).get("media", [])[:limit]:
+                        titles = item.get("title", {})
+                        eng = titles.get("english")
+                        romaji = titles.get("romaji")
+                        native = titles.get("native")
+                        
+                        staff_nodes = item.get("staff", {}).get("nodes", [])
+                        authors = [s.get("name", {}).get("full") for s in staff_nodes] if staff_nodes else ["Unknown"]
 
-                    display_title = eng if eng else (romaji or "Unknown Title")
-                    alt_list = [t for t in [romaji, native, eng] if t and t != display_title]
+                        display_title = eng if eng else (romaji or native or "Unknown Title")
+                        alt_list = [t for t in [romaji, native, eng] if t and t != display_title]
 
-                    year = item.get("startDate", {}).get("year") or "—"
-                    fmt = item.get("format", "MANGA").replace("_", " ").title()
+                        year = item.get("startDate", {}).get("year") or "—"
+                        fmt = item.get("format", "MANGA").replace("_", " ").title()
 
-                    conf = self.calculate_confidence(query, display_title, author, authors, alt_titles=alt_list)
+                        conf_res = self.calculate_confidence(query, display_title, author, authors, alt_titles=alt_list)
+                        conf = conf_res[0] if self.explain_confidence else conf_res
+                        breakdown = conf_res[1] if self.explain_confidence else {}
 
-                    results.append({
-                        "title": f"{display_title} [{fmt}]",
-                        "authors": authors,
-                        "source_name": "AniList",
-                        "source_category": "anime & light novels",
-                        "legitimate": True,
-                        "year": str(year),
-                        "language": "Japanese / English",
-                        "publisher": "AniList",
-                        "format": f"Catalog ({fmt})",
-                        "read_online_url": item.get("siteUrl"),
-                        "download_url": None,
-                        "identifier": str(item.get("id")),
-                        "confidence": conf
-                    })
-            except Exception:
-                pass
+                        results.append({
+                            "title": f"{display_title} [{fmt}]",
+                            "authors": authors,
+                            "source_name": "AniList",
+                            "source_category": "anime & light novels",
+                            "legitimate": True,
+                            "year": str(year),
+                            "language": "Japanese / English",
+                            "publisher": "AniList",
+                            "format": f"Catalog ({fmt})",
+                            "read_online_url": item.get("siteUrl"),
+                            "download_url": None,
+                            "identifier": str(item.get("id")),
+                            "confidence": conf,
+                            "score_breakdown": breakdown
+                        })
+        except Exception as e:
+            self.log_debug(f"AniList parsing error: {e}")
         return results
 
-    def search_mangadex(self, query, author=None, limit=5):
+    async def _search_mangadex(self, session, query, author=None, limit=5):
         encoded = urllib.parse.quote(query)
         url = f"https://api.mangadex.org/manga?title={encoded}&limit={limit}"
-        raw = self._make_request(url)
+        raw = await self._async_fetch(session, url)
         results = []
         if raw:
             try:
@@ -349,7 +414,10 @@ class BookSearcher:
                     year = attr.get("year") or "—"
                     m_id = m.get("id")
 
-                    conf = self.calculate_confidence(query, title, author, [])
+                    conf_res = self.calculate_confidence(query, title, author, [])
+                    conf = conf_res[0] if self.explain_confidence else conf_res
+                    breakdown = conf_res[1] if self.explain_confidence else {}
+
                     results.append({
                         "title": f"{title} [Manga]",
                         "authors": ["MangaDex Author/Artist"],
@@ -363,10 +431,11 @@ class BookSearcher:
                         "read_online_url": f"https://mangadex.org/title/{m_id}",
                         "download_url": None,
                         "identifier": m_id,
-                        "confidence": conf
+                        "confidence": conf,
+                        "score_breakdown": breakdown
                     })
-            except Exception:
-                pass
+            except Exception as e:
+                self.log_debug(f"MangaDex parsing error: {e}")
         return results
 
     def generate_site_portal_matches(self, query, author=None):
@@ -408,7 +477,7 @@ class BookSearcher:
         seen = {}
         unique = []
         for r in results:
-            t_norm = re.sub(r'[^a-zA-Z0-9]', '', r.get("title", "").lower())
+            t_norm = normalize_unicode(r.get("title", ""))
             if not t_norm:
                 unique.append(r)
                 continue
@@ -424,25 +493,27 @@ class BookSearcher:
                     existing["read_online_url"] = r["read_online_url"]
         return unique
 
-    def search(self, query, author=None, limit=20):
-        confirmed_results = []
-        tasks = [
-            (self.search_archive_org, (query, author, limit)),
-            (self.search_openlibrary, (query, author, limit)),
-            (self.search_gutendex, (query, author, limit)),
-            (self.search_google_books, (query, author, limit)),
-            (self.search_anilist, (query, author, 5)),
-            (self.search_mangadex, (query, author, 5))
-        ]
+    async def _search_async_runner(self, query, author=None, limit=20):
+        semaphore = asyncio.Semaphore(self.max_concurrent)
+        async with aiohttp.ClientSession() as session:
+            tasks = [
+                self._search_archive_org(session, query, author, limit),
+                self._search_openlibrary(session, query, author, limit),
+                self._search_gutendex(session, query, author, limit),
+                self._search_google_books(session, query, author, limit),
+                self._search_anilist(session, query, author, 5),
+                self._search_mangadex(session, query, author, 5)
+            ]
 
-        with ThreadPoolExecutor(max_workers=6) as executor:
-            future_to_search = {executor.submit(func, *args): func.__name__ for func, args in tasks}
-            for future in as_completed(future_to_search):
-                try:
-                    res = future.result()
-                    confirmed_results.extend(res)
-                except Exception:
-                    pass
+            try:
+                gathered = await asyncio.wait_for(asyncio.gather(*tasks, return_exceptions=True), timeout=self.total_timeout)
+                confirmed_results = []
+                for res in gathered:
+                    if isinstance(res, list):
+                        confirmed_results.extend(res)
+            except asyncio.TimeoutError:
+                self.log_debug("Search total timeout reached.")
+                confirmed_results = []
 
         if not self.include_shadow:
             confirmed_results = [r for r in confirmed_results if r.get("legitimate", True)]
@@ -450,16 +521,25 @@ class BookSearcher:
         if self.config.get("deduplicate", True):
             confirmed_results = self.deduplicate(confirmed_results)
 
-        # Filter by confidence threshold if top matches exist
         high_matches = [r for r in confirmed_results if r.get("confidence", 0) >= self.confidence_threshold]
         if high_matches:
             confirmed_results = high_matches
 
-        confirmed_results.sort(key=lambda x: x.get("confidence", 0), reverse=True)
+        # Sort order based on configuration
+        reverse_order = (self.results_order == "best_first")
+        confirmed_results.sort(key=lambda x: x.get("confidence", 0), reverse=reverse_order)
 
         fallbacks = self.generate_site_portal_matches(query, author)
-
         if self.show_all_sources or len(confirmed_results) == 0:
             return confirmed_results, fallbacks
         
         return confirmed_results, []
+
+    def search(self, query, author=None, limit=20):
+        """Synchronous wrapper for concurrent async search."""
+        try:
+            return asyncio.run(self._search_async_runner(query, author=author, limit=limit))
+        except Exception as e:
+            self.log_debug(f"Async loop exception: {e}")
+            # Fallback
+            return [], self.generate_site_portal_matches(query, author)

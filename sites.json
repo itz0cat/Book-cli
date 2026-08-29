@@ -5902,5 +5902,2309 @@
     "search_url": "https://skydark.org/search?q={query}",
     "home_url": "https://skydark.org",
     "type": "web"
+  },
+  "univ-paris1.fr": {
+    "name": "Université Paris 1 Panthéon-Sorbonne",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-paris1.fr/search?q={query}",
+    "home_url": "https://univ-paris1.fr",
+    "type": "web"
+  },
+  "sorbonne-universite.fr": {
+    "name": "Sorbonne Université Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sorbonne-universite.fr/search?q={query}",
+    "home_url": "https://sorbonne-universite.fr",
+    "type": "web"
+  },
+  "psl.eu": {
+    "name": "Université PSL Digital Library (Paris)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://psl.eu/search?q={query}",
+    "home_url": "https://psl.eu",
+    "type": "web"
+  },
+  "uni-heidelberg.de": {
+    "name": "Universitätsbibliothek Heidelberg (Digi-Lit)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uni-heidelberg.de/search?q={query}",
+    "home_url": "https://uni-heidelberg.de",
+    "type": "web"
+  },
+  "lmu.de": {
+    "name": "LMU Munich Open Access Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://lmu.de/search?q={query}",
+    "home_url": "https://lmu.de",
+    "type": "web"
+  },
+  "hu-berlin.de": {
+    "name": "Humboldt University of Berlin Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hu-berlin.de/search?q={query}",
+    "home_url": "https://hu-berlin.de",
+    "type": "web"
+  },
+  "fu-berlin.de": {
+    "name": "Free University of Berlin Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://fu-berlin.de/search?q={query}",
+    "home_url": "https://fu-berlin.de",
+    "type": "web"
+  },
+  "uni-goettingen.de": {
+    "name": "Göttingen State and University Library (SUB)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uni-goettingen.de/search?q={query}",
+    "home_url": "https://uni-goettingen.de",
+    "type": "web"
+  },
+  "unipd.it": {
+    "name": "University of Padua Padua Research Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unipd.it/search?q={query}",
+    "home_url": "https://unipd.it",
+    "type": "web"
+  },
+  "unito.it": {
+    "name": "University of Turin Open Access",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unito.it/search?q={query}",
+    "home_url": "https://unito.it",
+    "type": "web"
+  },
+  "unina.it": {
+    "name": "University of Naples Federico II Open Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unina.it/search?q={query}",
+    "home_url": "https://unina.it",
+    "type": "web"
+  },
+  "uab.cat": {
+    "name": "Universitat Autònoma de Barcelona DDD",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uab.cat/search?q={query}",
+    "home_url": "https://uab.cat",
+    "type": "web"
+  },
+  "ub.edu": {
+    "name": "Universitat de Barcelona Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ub.edu/search?q={query}",
+    "home_url": "https://ub.edu",
+    "type": "web"
+  },
+  "upm.es": {
+    "name": "Universidad Politécnica de Madrid Archivo Digital",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://upm.es/search?q={query}",
+    "home_url": "https://upm.es",
+    "type": "web"
+  },
+  "ucm.es": {
+    "name": "Universidad Complutense de Madrid E-Prints",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ucm.es/search?q={query}",
+    "home_url": "https://ucm.es",
+    "type": "web"
+  },
+  "leidenuniv.nl": {
+    "name": "Leiden University Scholarly Publications",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://leidenuniv.nl/search?q={query}",
+    "home_url": "https://leidenuniv.nl",
+    "type": "web"
+  },
+  "uva.nl": {
+    "name": "University of Amsterdam Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uva.nl/search?q={query}",
+    "home_url": "https://uva.nl",
+    "type": "web"
+  },
+  "uu.nl": {
+    "name": "Utrecht University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uu.nl/search?q={query}",
+    "home_url": "https://uu.nl",
+    "type": "web"
+  },
+  "rug.nl": {
+    "name": "University of Groningen Research Database",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://rug.nl/search?q={query}",
+    "home_url": "https://rug.nl",
+    "type": "web"
+  },
+  "kuleuven.be": {
+    "name": "KU Leuven Lirias Research Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kuleuven.be/search?q={query}",
+    "home_url": "https://kuleuven.be",
+    "type": "web"
+  },
+  "ugent.be": {
+    "name": "Ghent University Academic Bibliography",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ugent.be/search?q={query}",
+    "home_url": "https://ugent.be",
+    "type": "web"
+  },
+  "uclouvain.be": {
+    "name": "UCLouvain Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uclouvain.be/search?q={query}",
+    "home_url": "https://uclouvain.be",
+    "type": "web"
+  },
+  "unige.ch": {
+    "name": "University of Geneva Archive Ouverte",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unige.ch/search?q={query}",
+    "home_url": "https://unige.ch",
+    "type": "web"
+  },
+  "unibas.ch": {
+    "name": "University of Basel edoc-Server",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unibas.ch/search?q={query}",
+    "home_url": "https://unibas.ch",
+    "type": "web"
+  },
+  "unil.ch": {
+    "name": "University of Lausanne Serval Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unil.ch/search?q={query}",
+    "home_url": "https://unil.ch",
+    "type": "web"
+  },
+  "ntnu.no": {
+    "name": "NTNU Open (Norwegian Science & Tech)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ntnu.no/search?q={query}",
+    "home_url": "https://ntnu.no",
+    "type": "web"
+  },
+  "uib.no": {
+    "name": "University of Bergen Bora Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uib.no/search?q={query}",
+    "home_url": "https://uib.no",
+    "type": "web"
+  },
+  "kth.se": {
+    "name": "KTH Royal Institute of Technology DiVA",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kth.se/search?q={query}",
+    "home_url": "https://kth.se",
+    "type": "web"
+  },
+  "lu.se": {
+    "name": "Lund University Publications (LUP)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://lu.se/search?q={query}",
+    "home_url": "https://lu.se",
+    "type": "web"
+  },
+  "chalmers.se": {
+    "name": "Chalmers University of Technology Research",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://chalmers.se/search?q={query}",
+    "home_url": "https://chalmers.se",
+    "type": "web"
+  },
+  "aalto.fi": {
+    "name": "Aalto University Publication Repository (Aaltodoc)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://aalto.fi/search?q={query}",
+    "home_url": "https://aalto.fi",
+    "type": "web"
+  },
+  "tuni.fi": {
+    "name": "Tampere University Repository (Trepo)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tuni.fi/search?q={query}",
+    "home_url": "https://tuni.fi",
+    "type": "web"
+  },
+  "jyu.fi": {
+    "name": "University of Jyväskylä Digital Repository (JYX)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://jyu.fi/search?q={query}",
+    "home_url": "https://jyu.fi",
+    "type": "web"
+  },
+  "dtu.dk": {
+    "name": "Technical University of Denmark DTU Orbit",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dtu.dk/search?q={query}",
+    "home_url": "https://dtu.dk",
+    "type": "web"
+  },
+  "au.dk": {
+    "name": "Aarhus University Pure Portal",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://au.dk/search?q={query}",
+    "home_url": "https://au.dk",
+    "type": "web"
+  },
+  "sdu.dk": {
+    "name": "University of Southern Denmark Research Portal",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sdu.dk/search?q={query}",
+    "home_url": "https://sdu.dk",
+    "type": "web"
+  },
+  "tcd.ie": {
+    "name": "Trinity College Dublin TARA Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tcd.ie/search?q={query}",
+    "home_url": "https://tcd.ie",
+    "type": "web"
+  },
+  "ucd.ie": {
+    "name": "University College Dublin Research Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ucd.ie/search?q={query}",
+    "home_url": "https://ucd.ie",
+    "type": "web"
+  },
+  "nuigalway.ie": {
+    "name": "University of Galway ARAN Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://nuigalway.ie/search?q={query}",
+    "home_url": "https://nuigalway.ie",
+    "type": "web"
+  },
+  "univ-lyon1.fr": {
+    "name": "Université Claude Bernard Lyon 1 Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-lyon1.fr/search?q={query}",
+    "home_url": "https://univ-lyon1.fr",
+    "type": "web"
+  },
+  "unistra.fr": {
+    "name": "Université de Strasbourg Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unistra.fr/search?q={query}",
+    "home_url": "https://unistra.fr",
+    "type": "web"
+  },
+  "amu.univ-amu.fr": {
+    "name": "Aix-Marseille Université Open Science",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://amu.univ-amu.fr/search?q={query}",
+    "home_url": "https://amu.univ-amu.fr",
+    "type": "web"
+  },
+  "univ-lille.fr": {
+    "name": "Université de Lille Research Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-lille.fr/search?q={query}",
+    "home_url": "https://univ-lille.fr",
+    "type": "web"
+  },
+  "u-bordeaux.fr": {
+    "name": "Université de Bordeaux Open Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://u-bordeaux.fr/search?q={query}",
+    "home_url": "https://u-bordeaux.fr",
+    "type": "web"
+  },
+  "univ-toulouse.fr": {
+    "name": "Université de Toulouse Research Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-toulouse.fr/search?q={query}",
+    "home_url": "https://univ-toulouse.fr",
+    "type": "web"
+  },
+  "unirouen.fr": {
+    "name": "Université de Rouen Normandie Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unirouen.fr/search?q={query}",
+    "home_url": "https://unirouen.fr",
+    "type": "web"
+  },
+  "univ-rennes1.fr": {
+    "name": "Université de Rennes Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-rennes1.fr/search?q={query}",
+    "home_url": "https://univ-rennes1.fr",
+    "type": "web"
+  },
+  "univ-nantes.fr": {
+    "name": "Université de Nantes Open Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-nantes.fr/search?q={query}",
+    "home_url": "https://univ-nantes.fr",
+    "type": "web"
+  },
+  "univ-lorraine.fr": {
+    "name": "Université de Lorraine HAL Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-lorraine.fr/search?q={query}",
+    "home_url": "https://univ-lorraine.fr",
+    "type": "web"
+  },
+  "univ-montpellier.fr": {
+    "name": "Université de Montpellier Open Science",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://univ-montpellier.fr/search?q={query}",
+    "home_url": "https://univ-montpellier.fr",
+    "type": "web"
+  },
+  "tsinghua.edu.cn": {
+    "name": "Tsinghua University Digital Repository (China)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tsinghua.edu.cn/search?q={query}",
+    "home_url": "https://tsinghua.edu.cn",
+    "type": "web"
+  },
+  "pku.edu.cn": {
+    "name": "Peking University Library Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://pku.edu.cn/search?q={query}",
+    "home_url": "https://pku.edu.cn",
+    "type": "web"
+  },
+  "fudan.edu.cn": {
+    "name": "Fudan University Repository (Shanghai)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://fudan.edu.cn/search?q={query}",
+    "home_url": "https://fudan.edu.cn",
+    "type": "web"
+  },
+  "zju.edu.cn": {
+    "name": "Zhejiang University Academic Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://zju.edu.cn/search?q={query}",
+    "home_url": "https://zju.edu.cn",
+    "type": "web"
+  },
+  "sjtu.edu.cn": {
+    "name": "Shanghai Jiao Tong University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sjtu.edu.cn/search?q={query}",
+    "home_url": "https://sjtu.edu.cn",
+    "type": "web"
+  },
+  "ustc.edu.cn": {
+    "name": "University of Science and Technology of China Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ustc.edu.cn/search?q={query}",
+    "home_url": "https://ustc.edu.cn",
+    "type": "web"
+  },
+  "nju.edu.cn": {
+    "name": "Nanjing University Library Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://nju.edu.cn/search?q={query}",
+    "home_url": "https://nju.edu.cn",
+    "type": "web"
+  },
+  "whu.edu.cn": {
+    "name": "Wuhan University Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://whu.edu.cn/search?q={query}",
+    "home_url": "https://whu.edu.cn",
+    "type": "web"
+  },
+  "sysu.edu.cn": {
+    "name": "Sun Yat-sen University Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sysu.edu.cn/search?q={query}",
+    "home_url": "https://sysu.edu.cn",
+    "type": "web"
+  },
+  "hust.edu.cn": {
+    "name": "Huazhong University of Science & Technology Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hust.edu.cn/search?q={query}",
+    "home_url": "https://hust.edu.cn",
+    "type": "web"
+  },
+  "u-tokyo.ac.jp": {
+    "name": "University of Tokyo Repository (UTokyo Repository)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://u-tokyo.ac.jp/search?q={query}",
+    "home_url": "https://u-tokyo.ac.jp",
+    "type": "web"
+  },
+  "kyoto-u.ac.jp": {
+    "name": "Kyoto University Research Information Repository (KURENAI)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kyoto-u.ac.jp/search?q={query}",
+    "home_url": "https://kyoto-u.ac.jp",
+    "type": "web"
+  },
+  "osaka-u.ac.jp": {
+    "name": "Osaka University Knowledge Archive (OUKA)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://osaka-u.ac.jp/search?q={query}",
+    "home_url": "https://osaka-u.ac.jp",
+    "type": "web"
+  },
+  "tohoku.ac.jp": {
+    "name": "Tohoku University Repository (TOUR)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tohoku.ac.jp/search?q={query}",
+    "home_url": "https://tohoku.ac.jp",
+    "type": "web"
+  },
+  "nagoya-u.ac.jp": {
+    "name": "Nagoya University Repository (NUR)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://nagoya-u.ac.jp/search?q={query}",
+    "home_url": "https://nagoya-u.ac.jp",
+    "type": "web"
+  },
+  "kyushu-u.ac.jp": {
+    "name": "Kyushu University Institutional Repository (QIR)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kyushu-u.ac.jp/search?q={query}",
+    "home_url": "https://kyushu-u.ac.jp",
+    "type": "web"
+  },
+  "titech.ac.jp": {
+    "name": "Tokyo Tech Research Repository (T2R2)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://titech.ac.jp/search?q={query}",
+    "home_url": "https://titech.ac.jp",
+    "type": "web"
+  },
+  "waseda.jp": {
+    "name": "Waseda University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://waseda.jp/search?q={query}",
+    "home_url": "https://waseda.jp",
+    "type": "web"
+  },
+  "keio.ac.jp": {
+    "name": "Keio University KOARA Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://keio.ac.jp/search?q={query}",
+    "home_url": "https://keio.ac.jp",
+    "type": "web"
+  },
+  "tsukuba.ac.jp": {
+    "name": "University of Tsukuba Repository (Tulips-R)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tsukuba.ac.jp/search?q={query}",
+    "home_url": "https://tsukuba.ac.jp",
+    "type": "web"
+  },
+  "snu.ac.kr": {
+    "name": "Seoul National University S-Space",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://snu.ac.kr/search?q={query}",
+    "home_url": "https://snu.ac.kr",
+    "type": "web"
+  },
+  "kaist.ac.kr": {
+    "name": "KAIST Research Repository (KoASIS)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kaist.ac.kr/search?q={query}",
+    "home_url": "https://kaist.ac.kr",
+    "type": "web"
+  },
+  "korea.ac.kr": {
+    "name": "Korea University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://korea.ac.kr/search?q={query}",
+    "home_url": "https://korea.ac.kr",
+    "type": "web"
+  },
+  "yonsei.ac.kr": {
+    "name": "Yonsei University Research Repository (YSER)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://yonsei.ac.kr/search?q={query}",
+    "home_url": "https://yonsei.ac.kr",
+    "type": "web"
+  },
+  "postech.ac.kr": {
+    "name": "POSTECH Institutional Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://postech.ac.kr/search?q={query}",
+    "home_url": "https://postech.ac.kr",
+    "type": "web"
+  },
+  "hanyang.ac.kr": {
+    "name": "Hanyang University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hanyang.ac.kr/search?q={query}",
+    "home_url": "https://hanyang.ac.kr",
+    "type": "web"
+  },
+  "skku.edu": {
+    "name": "Sungkyunkwan University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://skku.edu/search?q={query}",
+    "home_url": "https://skku.edu",
+    "type": "web"
+  },
+  "cuhk.edu.hk": {
+    "name": "Chinese University of Hong Kong Research Portal",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cuhk.edu.hk/search?q={query}",
+    "home_url": "https://cuhk.edu.hk",
+    "type": "web"
+  },
+  "ust.hk": {
+    "name": "HKUST Institutional Repository (Hong Kong)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ust.hk/search?q={query}",
+    "home_url": "https://ust.hk",
+    "type": "web"
+  },
+  "polyu.edu.hk": {
+    "name": "Hong Kong Polytechnic University Institutional Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://polyu.edu.hk/search?q={query}",
+    "home_url": "https://polyu.edu.hk",
+    "type": "web"
+  },
+  "cityu.edu.hk": {
+    "name": "City University of Hong Kong CityU Scholars",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cityu.edu.hk/search?q={query}",
+    "home_url": "https://cityu.edu.hk",
+    "type": "web"
+  },
+  "ntu.edu.sg": {
+    "name": "Nanyang Technological University DR-NTU",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ntu.edu.sg/search?q={query}",
+    "home_url": "https://ntu.edu.sg",
+    "type": "web"
+  },
+  "smu.edu.sg": {
+    "name": "Singapore Management University Institutional Knowledge",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://smu.edu.sg/search?q={query}",
+    "home_url": "https://smu.edu.sg",
+    "type": "web"
+  },
+  "ntu.edu.tw": {
+    "name": "National Taiwan University NTUR Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ntu.edu.tw/search?q={query}",
+    "home_url": "https://ntu.edu.tw",
+    "type": "web"
+  },
+  "nthu.edu.tw": {
+    "name": "National Tsing Hua University Repository (Taiwan)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://nthu.edu.tw/search?q={query}",
+    "home_url": "https://nthu.edu.tw",
+    "type": "web"
+  },
+  "ncku.edu.tw": {
+    "name": "National Cheng Kung University NCKUR",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ncku.edu.tw/search?q={query}",
+    "home_url": "https://ncku.edu.tw",
+    "type": "web"
+  },
+  "nycu.edu.tw": {
+    "name": "National Yang Ming Chiao Tung University Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://nycu.edu.tw/search?q={query}",
+    "home_url": "https://nycu.edu.tw",
+    "type": "web"
+  },
+  "um.edu.my": {
+    "name": "Universiti Malaya Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://um.edu.my/search?q={query}",
+    "home_url": "https://um.edu.my",
+    "type": "web"
+  },
+  "usm.my": {
+    "name": "Universiti Sains Malaysia Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://usm.my/search?q={query}",
+    "home_url": "https://usm.my",
+    "type": "web"
+  },
+  "upm.edu.my": {
+    "name": "Universiti Putra Malaysia Institutional Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://upm.edu.my/search?q={query}",
+    "home_url": "https://upm.edu.my",
+    "type": "web"
+  },
+  "utm.my": {
+    "name": "Universiti Teknologi Malaysia Institutional Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://utm.my/search?q={query}",
+    "home_url": "https://utm.my",
+    "type": "web"
+  },
+  "chula.ac.th": {
+    "name": "Chulalongkorn University CUIR (Thailand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://chula.ac.th/search?q={query}",
+    "home_url": "https://chula.ac.th",
+    "type": "web"
+  },
+  "mahidol.ac.th": {
+    "name": "Mahidol University Central Library (Thailand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://mahidol.ac.th/search?q={query}",
+    "home_url": "https://mahidol.ac.th",
+    "type": "web"
+  },
+  "ui.ac.id": {
+    "name": "Universitas Indonesia Library Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ui.ac.id/search?q={query}",
+    "home_url": "https://ui.ac.id",
+    "type": "web"
+  },
+  "ugm.ac.id": {
+    "name": "Universitas Gadjah Mada Repository (Indonesia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ugm.ac.id/search?q={query}",
+    "home_url": "https://ugm.ac.id",
+    "type": "web"
+  },
+  "itb.ac.id": {
+    "name": "Institut Teknologi Bandung Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://itb.ac.id/search?q={query}",
+    "home_url": "https://itb.ac.id",
+    "type": "web"
+  },
+  "up.edu.ph": {
+    "name": "University of the Philippines Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://up.edu.ph/search?q={query}",
+    "home_url": "https://up.edu.ph",
+    "type": "web"
+  },
+  "admu.edu.ph": {
+    "name": "Ateneo de Manila University Archīum (Philippines)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://admu.edu.ph/search?q={query}",
+    "home_url": "https://admu.edu.ph",
+    "type": "web"
+  },
+  "dlsu.edu.ph": {
+    "name": "De La Salle University Animo Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dlsu.edu.ph/search?q={query}",
+    "home_url": "https://dlsu.edu.ph",
+    "type": "web"
+  },
+  "uct.ac.za": {
+    "name": "University of Cape Town OpenUCT (South Africa)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uct.ac.za/search?q={query}",
+    "home_url": "https://uct.ac.za",
+    "type": "web"
+  },
+  "wits.ac.za": {
+    "name": "University of the Witwatersrand WIReDSpace (South Africa)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://wits.ac.za/search?q={query}",
+    "home_url": "https://wits.ac.za",
+    "type": "web"
+  },
+  "sun.ac.za": {
+    "name": "Stellenbosch University SUNScholar (South Africa)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sun.ac.za/search?q={query}",
+    "home_url": "https://sun.ac.za",
+    "type": "web"
+  },
+  "up.ac.za": {
+    "name": "University of Pretoria UPSpace (South Africa)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://up.ac.za/search?q={query}",
+    "home_url": "https://up.ac.za",
+    "type": "web"
+  },
+  "uj.ac.za": {
+    "name": "University of Johannesburg UJContent",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uj.ac.za/search?q={query}",
+    "home_url": "https://uj.ac.za",
+    "type": "web"
+  },
+  "ukzn.ac.za": {
+    "name": "University of KwaZulu-Natal ResearchSpace",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ukzn.ac.za/search?q={query}",
+    "home_url": "https://ukzn.ac.za",
+    "type": "web"
+  },
+  "unisa.ac.za": {
+    "name": "University of South Africa Unisa Institutional Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unisa.ac.za/search?q={query}",
+    "home_url": "https://unisa.ac.za",
+    "type": "web"
+  },
+  "cairo.edu.eg": {
+    "name": "Cairo University Digital Library (Egypt)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cairo.edu.eg/search?q={query}",
+    "home_url": "https://cairo.edu.eg",
+    "type": "web"
+  },
+  "aucegypt.edu": {
+    "name": "American University in Cairo AUC DAR",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://aucegypt.edu/search?q={query}",
+    "home_url": "https://aucegypt.edu",
+    "type": "web"
+  },
+  "aub.edu.lb": {
+    "name": "American University of Beirut Digital Collections (Lebanon)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://aub.edu.lb/search?q={query}",
+    "home_url": "https://aub.edu.lb",
+    "type": "web"
+  },
+  "kfupm.edu.sa": {
+    "name": "KFUPM E-Prints (Saudi Arabia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kfupm.edu.sa/search?q={query}",
+    "home_url": "https://kfupm.edu.sa",
+    "type": "web"
+  },
+  "ksu.edu.sa": {
+    "name": "King Saud University Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ksu.edu.sa/search?q={query}",
+    "home_url": "https://ksu.edu.sa",
+    "type": "web"
+  },
+  "kaust.edu.sa": {
+    "name": "KAUST Research Repository (Saudi Arabia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://kaust.edu.sa/search?q={query}",
+    "home_url": "https://kaust.edu.sa",
+    "type": "web"
+  },
+  "huji.ac.il": {
+    "name": "Hebrew University of Jerusalem Digital Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://huji.ac.il/search?q={query}",
+    "home_url": "https://huji.ac.il",
+    "type": "web"
+  },
+  "tau.ac.il": {
+    "name": "Tel Aviv University Open Access Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://tau.ac.il/search?q={query}",
+    "home_url": "https://tau.ac.il",
+    "type": "web"
+  },
+  "technion.ac.il": {
+    "name": "Technion - Israel Institute of Technology Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://technion.ac.il/search?q={query}",
+    "home_url": "https://technion.ac.il",
+    "type": "web"
+  },
+  "weizmann.ac.il": {
+    "name": "Weizmann Institute of Science Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://weizmann.ac.il/search?q={query}",
+    "home_url": "https://weizmann.ac.il",
+    "type": "web"
+  },
+  "unb.br": {
+    "name": "Universidade de Brasília Repositório Institucional",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unb.br/search?q={query}",
+    "home_url": "https://unb.br",
+    "type": "web"
+  },
+  "ufrj.br": {
+    "name": "Universidade Federal do Rio de Janeiro Minerva",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ufrj.br/search?q={query}",
+    "home_url": "https://ufrj.br",
+    "type": "web"
+  },
+  "ufmg.br": {
+    "name": "Universidade Federal de Minas Gerais Repositório",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ufmg.br/search?q={query}",
+    "home_url": "https://ufmg.br",
+    "type": "web"
+  },
+  "ufrgs.br": {
+    "name": "Universidade Federal do Rio Grande do Sul Lume",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ufrgs.br/search?q={query}",
+    "home_url": "https://ufrgs.br",
+    "type": "web"
+  },
+  "unicamp.br": {
+    "name": "Universidade Estadual de Campinas Repositório",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unicamp.br/search?q={query}",
+    "home_url": "https://unicamp.br",
+    "type": "web"
+  },
+  "unesp.br": {
+    "name": "Universidade Estadual Paulista Repositório",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unesp.br/search?q={query}",
+    "home_url": "https://unesp.br",
+    "type": "web"
+  },
+  "uba.ar": {
+    "name": "Universidad de Buenos Aires Repositorio Digital (Argentina)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uba.ar/search?q={query}",
+    "home_url": "https://uba.ar",
+    "type": "web"
+  },
+  "unlp.edu.ar": {
+    "name": "Universidad Nacional de La Plata SEDICI (Argentina)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unlp.edu.ar/search?q={query}",
+    "home_url": "https://unlp.edu.ar",
+    "type": "web"
+  },
+  "unc.edu.ar": {
+    "name": "Universidad Nacional de Córdoba Repositorio",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unc.edu.ar/search?q={query}",
+    "home_url": "https://unc.edu.ar",
+    "type": "web"
+  },
+  "uchile.cl": {
+    "name": "Universidad de Chile Repositorio Académico",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uchile.cl/search?q={query}",
+    "home_url": "https://uchile.cl",
+    "type": "web"
+  },
+  "uc.cl": {
+    "name": "Pontificia Universidad Católica de Chile Repositorio",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uc.cl/search?q={query}",
+    "home_url": "https://uc.cl",
+    "type": "web"
+  },
+  "udea.edu.co": {
+    "name": "Universidad de Antioquia Repositorio Institucional (Colombia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://udea.edu.co/search?q={query}",
+    "home_url": "https://udea.edu.co",
+    "type": "web"
+  },
+  "unal.edu.co": {
+    "name": "Universidad Nacional de Colombia Repositorio Digital",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unal.edu.co/search?q={query}",
+    "home_url": "https://unal.edu.co",
+    "type": "web"
+  },
+  "uniandes.edu.co": {
+    "name": "Universidad de los Andes Séneca Repository (Colombia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uniandes.edu.co/search?q={query}",
+    "home_url": "https://uniandes.edu.co",
+    "type": "web"
+  },
+  "pucp.edu.pe": {
+    "name": "Pontificia Universidad Católica del Perú Repositorio",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://pucp.edu.pe/search?q={query}",
+    "home_url": "https://pucp.edu.pe",
+    "type": "web"
+  },
+  "unmsm.edu.pe": {
+    "name": "Universidad Nacional Mayor de San Marcos Cybertesis (Peru)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unmsm.edu.pe/search?q={query}",
+    "home_url": "https://unmsm.edu.pe",
+    "type": "web"
+  },
+  "ucr.ac.cr": {
+    "name": "Universidad de Costa Rica Kérwá Repositorio",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ucr.ac.cr/search?q={query}",
+    "home_url": "https://ucr.ac.cr",
+    "type": "web"
+  },
+  "uwi.edu": {
+    "name": "University of the West Indies UWISpace (Caribbean)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uwi.edu/search?q={query}",
+    "home_url": "https://uwi.edu",
+    "type": "web"
+  },
+  "auckland.ac.nz": {
+    "name": "University of Auckland ResearchSpace (New Zealand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://auckland.ac.nz/search?q={query}",
+    "home_url": "https://auckland.ac.nz",
+    "type": "web"
+  },
+  "otago.ac.nz": {
+    "name": "University of Otago OUR Archive (New Zealand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://otago.ac.nz/search?q={query}",
+    "home_url": "https://otago.ac.nz",
+    "type": "web"
+  },
+  "canterbury.ac.nz": {
+    "name": "University of Canterbury UC Research (New Zealand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://canterbury.ac.nz/search?q={query}",
+    "home_url": "https://canterbury.ac.nz",
+    "type": "web"
+  },
+  "vuw.ac.nz": {
+    "name": "Victoria University of Wellington Open Access (New Zealand)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://vuw.ac.nz/search?q={query}",
+    "home_url": "https://vuw.ac.nz",
+    "type": "web"
+  },
+  "massey.ac.nz": {
+    "name": "Massey University Massey Research Online",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://massey.ac.nz/search?q={query}",
+    "home_url": "https://massey.ac.nz",
+    "type": "web"
+  },
+  "waikato.ac.nz": {
+    "name": "University of Waikato Research Commons",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://waikato.ac.nz/search?q={query}",
+    "home_url": "https://waikato.ac.nz",
+    "type": "web"
+  },
+  "uq.edu.au": {
+    "name": "University of Queensland UQ eSpace (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uq.edu.au/search?q={query}",
+    "home_url": "https://uq.edu.au",
+    "type": "web"
+  },
+  "monash.edu": {
+    "name": "Monash University Bridges Repository (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://monash.edu/search?q={query}",
+    "home_url": "https://monash.edu",
+    "type": "web"
+  },
+  "unsw.edu.au": {
+    "name": "UNSW Sydney UNSWorks (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://unsw.edu.au/search?q={query}",
+    "home_url": "https://unsw.edu.au",
+    "type": "web"
+  },
+  "sydney.edu.au": {
+    "name": "University of Sydney Sydney eScholarship",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sydney.edu.au/search?q={query}",
+    "home_url": "https://sydney.edu.au",
+    "type": "web"
+  },
+  "adelaide.edu.au": {
+    "name": "University of Adelaide Adelaide Research & Scholarship",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://adelaide.edu.au/search?q={query}",
+    "home_url": "https://adelaide.edu.au",
+    "type": "web"
+  },
+  "uwa.edu.au": {
+    "name": "University of Western Australia UWA Profiles and Research",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uwa.edu.au/search?q={query}",
+    "home_url": "https://uwa.edu.au",
+    "type": "web"
+  },
+  "uts.edu.au": {
+    "name": "University of Technology Sydney OPUS (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uts.edu.au/search?q={query}",
+    "home_url": "https://uts.edu.au",
+    "type": "web"
+  },
+  "qut.edu.au": {
+    "name": "Queensland University of Technology QUT ePrints",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://qut.edu.au/search?q={query}",
+    "home_url": "https://qut.edu.au",
+    "type": "web"
+  },
+  "rmit.edu.au": {
+    "name": "RMIT University Research Bank (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://rmit.edu.au/search?q={query}",
+    "home_url": "https://rmit.edu.au",
+    "type": "web"
+  },
+  "curtin.edu.au": {
+    "name": "Curtin University espace (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://curtin.edu.au/search?q={query}",
+    "home_url": "https://curtin.edu.au",
+    "type": "web"
+  },
+  "deakin.edu.au": {
+    "name": "Deakin University DRO (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://deakin.edu.au/search?q={query}",
+    "home_url": "https://deakin.edu.au",
+    "type": "web"
+  },
+  "griffith.edu.au": {
+    "name": "Griffith University ResearchOnline (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://griffith.edu.au/search?q={query}",
+    "home_url": "https://griffith.edu.au",
+    "type": "web"
+  },
+  "newcastle.edu.au": {
+    "name": "University of Newcastle NOVA (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://newcastle.edu.au/search?q={query}",
+    "home_url": "https://newcastle.edu.au",
+    "type": "web"
+  },
+  "uow.edu.au": {
+    "name": "University of Wollongong Research Online (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uow.edu.au/search?q={query}",
+    "home_url": "https://uow.edu.au",
+    "type": "web"
+  },
+  "latrobe.edu.au": {
+    "name": "La Trobe University OPAL Repository (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://latrobe.edu.au/search?q={query}",
+    "home_url": "https://latrobe.edu.au",
+    "type": "web"
+  },
+  "flinders.edu.au": {
+    "name": "Flinders University Research (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://flinders.edu.au/search?q={query}",
+    "home_url": "https://flinders.edu.au",
+    "type": "web"
+  },
+  "utas.edu.au": {
+    "name": "University of Tasmania Open Access (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://utas.edu.au/search?q={query}",
+    "home_url": "https://utas.edu.au",
+    "type": "web"
+  },
+  "westernsydney.edu.au": {
+    "name": "Western Sydney University ResearchDirect",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://westernsydney.edu.au/search?q={query}",
+    "home_url": "https://westernsydney.edu.au",
+    "type": "web"
+  },
+  "canberra.edu.au": {
+    "name": "University of Canberra Research Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://canberra.edu.au/search?q={query}",
+    "home_url": "https://canberra.edu.au",
+    "type": "web"
+  },
+  "epicurious.com": {
+    "name": "Epicurious Books & Recipes",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.epicurious.com/search/{query}",
+    "home_url": "https://epicurious.com",
+    "type": "web"
+  },
+  "foodandwine.com": {
+    "name": "Food & Wine",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.foodandwine.com/search?q={query}",
+    "home_url": "https://foodandwine.com",
+    "type": "web"
+  },
+  "cookbookarchive.org": {
+    "name": "Cookbook Archive",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://cookbookarchive.org/search?q={query}",
+    "home_url": "https://cookbookarchive.org",
+    "type": "web"
+  },
+  "feedingamerica.lib.msu.edu": {
+    "name": "Feeding America (MSU Cookbook Collection)",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://digital.lib.msu.edu/islandora/search/{query}?type=dismax",
+    "home_url": "https://feedingamerica.lib.msu.edu",
+    "type": "web"
+  },
+  "food52.com": {
+    "name": "Food52 Books",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://food52.com/shop/search?q={query}",
+    "home_url": "https://food52.com",
+    "type": "web"
+  },
+  "americastestkitchen.com": {
+    "name": "America's Test Kitchen",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.americastestkitchen.com/search?q={query}",
+    "home_url": "https://americastestkitchen.com",
+    "type": "web"
+  },
+  "bawarchi.com": {
+    "name": "Bawarchi Indian Recipes & Books",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.bawarchi.com/search?q={query}",
+    "home_url": "https://bawarchi.com",
+    "type": "web"
+  },
+  "vegrecipesofindia.com": {
+    "name": "Veg Recipes of India Books",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.vegrecipesofindia.com/?s={query}",
+    "home_url": "https://vegrecipesofindia.com",
+    "type": "web"
+  },
+  "tarladalal.com": {
+    "name": "Tarla Dalal Cookbooks",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.tarladalal.com/RecipeSearch.aspx?term={query}",
+    "home_url": "https://tarladalal.com",
+    "type": "web"
+  },
+  "seriouseats.com": {
+    "name": "Serious Eats Books",
+    "category": "cookbooks",
+    "legitimate": true,
+    "search_url": "https://www.seriouseats.com/search?q={query}",
+    "home_url": "https://seriouseats.com",
+    "type": "web"
+  },
+  "lonelyplanet.com": {
+    "name": "Lonely Planet Guidebooks",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.lonelyplanet.com/search?q={query}",
+    "home_url": "https://lonelyplanet.com",
+    "type": "web"
+  },
+  "roughguides.com": {
+    "name": "Rough Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.roughguides.com/search/?q={query}",
+    "home_url": "https://roughguides.com",
+    "type": "web"
+  },
+  "fodors.com": {
+    "name": "Fodor's Travel Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.fodors.com/search/results?search={query}",
+    "home_url": "https://fodors.com",
+    "type": "web"
+  },
+  "frommers.com": {
+    "name": "Frommer's Travel Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.frommers.com/search?q={query}",
+    "home_url": "https://frommers.com",
+    "type": "web"
+  },
+  "worldtravelguide.net": {
+    "name": "World Travel Guide",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.worldtravelguide.net/?s={query}",
+    "home_url": "https://worldtravelguide.net",
+    "type": "web"
+  },
+  "bradtguides.com": {
+    "name": "Bradt Travel Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.bradtguides.com/?s={query}",
+    "home_url": "https://bradtguides.com",
+    "type": "web"
+  },
+  "ricksteves.com": {
+    "name": "Rick Steves Travel Guidebooks",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.ricksteves.com/search?query={query}",
+    "home_url": "https://ricksteves.com",
+    "type": "web"
+  },
+  "moon.com": {
+    "name": "Moon Travel Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://moon.com/search/{query}/",
+    "home_url": "https://moon.com",
+    "type": "web"
+  },
+  "insightguides.com": {
+    "name": "Insight Guides",
+    "category": "travel",
+    "legitimate": true,
+    "search_url": "https://www.insightguides.com/search?q={query}",
+    "home_url": "https://insightguides.com",
+    "type": "web"
+  },
+  "familysearch.org": {
+    "name": "FamilySearch Historical Records",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.familysearch.org/search/catalog/results?count=20&query=%2Bkeywords%3A{query}",
+    "home_url": "https://familysearch.org",
+    "type": "web"
+  },
+  "ancestry.com": {
+    "name": "Ancestry.com Books & Catalogs",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.ancestry.com/search/categories/bcl_catalog/?name={query}",
+    "home_url": "https://ancestry.com",
+    "type": "web"
+  },
+  "findmypast.com": {
+    "name": "Findmypast Historical Records",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.findmypast.com/search/results?keyword={query}",
+    "home_url": "https://findmypast.com",
+    "type": "web"
+  },
+  "genealogybank.com": {
+    "name": "GenealogyBank Historical Newspapers",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.genealogybank.com/explore/newspapers/all?kbid={query}",
+    "home_url": "https://genealogybank.com",
+    "type": "web"
+  },
+  "fold3.com": {
+    "name": "Fold3 Military Records Archive",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.fold3.com/search?keywords={query}",
+    "home_url": "https://fold3.com",
+    "type": "web"
+  },
+  "britishhistory.ac.uk": {
+    "name": "British History Online (BHO)",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.british-history.ac.uk/search?query={query}",
+    "home_url": "https://britishhistory.ac.uk",
+    "type": "web"
+  },
+  "oldbaileyonline.org": {
+    "name": "Old Bailey Proceedings Online",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.oldbaileyonline.org/search.jsp?gen=1&kw={query}",
+    "home_url": "https://oldbaileyonline.org",
+    "type": "web"
+  },
+  "historynet.com": {
+    "name": "HistoryNet Magazines & Books",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.historynet.com/?s={query}",
+    "home_url": "https://historynet.com",
+    "type": "web"
+  },
+  "ancient.eu": {
+    "name": "World History Encyclopedia",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.worldhistory.org/search/?q={query}",
+    "home_url": "https://ancient.eu",
+    "type": "web"
+  },
+  "perspectivia.net": {
+    "name": "Perspectivia.net Historical Studies",
+    "category": "history & genealogy",
+    "legitimate": true,
+    "search_url": "https://www.perspectivia.net/servlets/MCRSearchServlet?q={query}",
+    "home_url": "https://perspectivia.net",
+    "type": "web"
+  },
+  "tor.com": {
+    "name": "Reactor (Tor.com)",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://reactormag.com/?s={query}",
+    "home_url": "https://tor.com",
+    "type": "web"
+  },
+  "gollancz.co.uk": {
+    "name": "Gollancz SF & Fantasy",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.gollancz.co.uk/search?q={query}",
+    "home_url": "https://gollancz.co.uk",
+    "type": "web"
+  },
+  "baen.com": {
+    "name": "Baen Ebooks Free Library",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.baen.com/catalogsearch/result/?q={query}",
+    "home_url": "https://baen.com",
+    "type": "web"
+  },
+  "sfwa.org": {
+    "name": "SFWA (Science Fiction & Fantasy Writers)",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.sfwa.org/?s={query}",
+    "home_url": "https://sfwa.org",
+    "type": "web"
+  },
+  "tor-forge.com": {
+    "name": "Tor-Forge Books",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://tor-forge.com/search?q={query}",
+    "home_url": "https://tor-forge.com",
+    "type": "web"
+  },
+  "angryrobotbooks.com": {
+    "name": "Angry Robot Books",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://angryrobotbooks.com/?s={query}",
+    "home_url": "https://angryrobotbooks.com",
+    "type": "web"
+  },
+  "orbitbooks.net": {
+    "name": "Orbit Books",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.orbitbooks.net/?s={query}",
+    "home_url": "https://orbitbooks.net",
+    "type": "web"
+  },
+  "isfdb.org": {
+    "name": "Internet Speculative Fiction Database (ISFDB)",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.isfdb.org/cgi-bin/se.cgi?arg={query}&type=Name",
+    "home_url": "https://isfdb.org",
+    "type": "web"
+  },
+  "apex-magazine.com": {
+    "name": "Apex Magazine & Books",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://apex-magazine.com/?s={query}",
+    "home_url": "https://apex-magazine.com",
+    "type": "web"
+  },
+  "clarkesworldmagazine.com": {
+    "name": "Clarkesworld Science Fiction",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://clarkesworldmagazine.com/search/?q={query}",
+    "home_url": "https://clarkesworldmagazine.com",
+    "type": "web"
+  },
+  "lightspeedmagazine.com": {
+    "name": "Lightspeed Magazine",
+    "category": "sci-fi & fantasy",
+    "legitimate": true,
+    "search_url": "https://www.lightspeedmagazine.com/?s={query}",
+    "home_url": "https://lightspeedmagazine.com",
+    "type": "web"
+  },
+  "weirdtales.net": {
+    "name": "Weird Tales Magazine",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "https://www.weirdtales.com/?s={query}",
+    "home_url": "https://weirdtales.net",
+    "type": "web"
+  },
+  "pulpgen.com": {
+    "name": "PulpGen Pulp Magazine Archive",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "http://www.pulpgen.com/pulp/search.php?q={query}",
+    "home_url": "https://pulpgen.com",
+    "type": "web"
+  },
+  "pulpint.com": {
+    "name": "Pulp International Archive",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "https://www.pulpintl.com/pulp/search/{query}/",
+    "home_url": "https://pulpint.com",
+    "type": "web"
+  },
+  "darkfuse.com": {
+    "name": "DarkFuse Horror Books",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "https://darkfuse.com/?s={query}",
+    "home_url": "https://darkfuse.com",
+    "type": "web"
+  },
+  "nightmare-magazine.com": {
+    "name": "Nightmare Horror Magazine",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "https://www.nightmare-magazine.com/?s={query}",
+    "home_url": "https://nightmare-magazine.com",
+    "type": "web"
+  },
+  "cemetarydance.com": {
+    "name": "Cemetery Dance Publications",
+    "category": "horror & pulp",
+    "legitimate": true,
+    "search_url": "https://www.cemeterydance.com/search?q={query}",
+    "home_url": "https://cemetarydance.com",
+    "type": "web"
+  },
+  "harlequin.com": {
+    "name": "Harlequin Romance",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://www.harlequin.com/shop/search.html?query={query}",
+    "home_url": "https://harlequin.com",
+    "type": "web"
+  },
+  "avonbooks.com": {
+    "name": "Avon Books (HarperCollins)",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://www.harpercollins.com/search?q={query}&imprint=avon",
+    "home_url": "https://avonbooks.com",
+    "type": "web"
+  },
+  "entangledpublishing.com": {
+    "name": "Entangled Publishing Romance",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://entangledpublishing.com/?s={query}",
+    "home_url": "https://entangledpublishing.com",
+    "type": "web"
+  },
+  "ripublishing.com": {
+    "name": "Riptide Publishing",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://riptidepublishing.com/search?q={query}",
+    "home_url": "https://ripublishing.com",
+    "type": "web"
+  },
+  "allromancerating.com": {
+    "name": "All Romance Ratings",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://www.romance.io/search?query={query}",
+    "home_url": "https://allromancerating.com",
+    "type": "web"
+  },
+  "smartbitchestrashybooks.com": {
+    "name": "Smart Bitches Trashy Books",
+    "category": "romance",
+    "legitimate": true,
+    "search_url": "https://smartbitchestrashybooks.com/?s={query}",
+    "home_url": "https://smartbitchestrashybooks.com",
+    "type": "web"
+  },
+  "scriptslug.com": {
+    "name": "Script Slug Movie Scripts",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "https://www.scriptslug.com/search?q={query}",
+    "home_url": "https://scriptslug.com",
+    "type": "web"
+  },
+  "simplyscripts.com": {
+    "name": "SimplyScripts Database",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "https://www.simplyscripts.com/cgi-bin/search.cgi?Terms={query}",
+    "home_url": "https://simplyscripts.com",
+    "type": "web"
+  },
+  "dailyscript.com": {
+    "name": "The Daily Script",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "http://www.dailyscript.com/cgi-bin/search.cgi?q={query}",
+    "home_url": "https://dailyscript.com",
+    "type": "web"
+  },
+  "imsdb.com": {
+    "name": "Internet Movie Script Database (IMSDb)",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "https://imsdb.com/search.php?edge={query}",
+    "home_url": "https://imsdb.com",
+    "type": "web"
+  },
+  "weeklyscript.com": {
+    "name": "Weekly Script Archive",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "http://www.weeklyscript.com/search.php?q={query}",
+    "home_url": "https://weeklyscript.com",
+    "type": "web"
+  },
+  "screenplaysandscripts.com": {
+    "name": "Screenplays & Scripts Archive",
+    "category": "screenplays & scripts",
+    "legitimate": true,
+    "search_url": "http://www.screenplaysandscripts.com/search.html?q={query}",
+    "home_url": "https://screenplaysandscripts.com",
+    "type": "web"
+  },
+  "imslp.org": {
+    "name": "Petrucci Music Library (IMSLP)",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://imslp.org/wiki/Special:Search?search={query}",
+    "home_url": "https://imslp.org",
+    "type": "web"
+  },
+  "musopen.org": {
+    "name": "Musopen Sheet Music & Books",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://musopen.org/search/?q={query}",
+    "home_url": "https://musopen.org",
+    "type": "web"
+  },
+  "8notes.com": {
+    "name": "8notes Sheet Music Archive",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://www.8notes.com/search.asp?q={query}",
+    "home_url": "https://8notes.com",
+    "type": "web"
+  },
+  "free-scores.com": {
+    "name": "Free-Scores Sheet Music Library",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://www.free-scores.com/search_uk.php?search={query}",
+    "home_url": "https://free-scores.com",
+    "type": "web"
+  },
+  "musescore.com": {
+    "name": "Musescore Sheet Music",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://musescore.com/sheetmusic?text={query}",
+    "home_url": "https://musescore.com",
+    "type": "web"
+  },
+  "sheetmusicplus.com": {
+    "name": "Sheet Music Plus",
+    "category": "sheet music & arts",
+    "legitimate": true,
+    "search_url": "https://www.sheetmusicplus.com/search?q={query}",
+    "home_url": "https://sheetmusicplus.com",
+    "type": "web"
+  },
+  "openstax.org": {
+    "name": "OpenStax Free Textbooks",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://openstax.org/search?q={query}",
+    "home_url": "https://openstax.org",
+    "type": "web"
+  },
+  "ck12.org": {
+    "name": "CK-12 Open Textbooks",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.ck12.org/search/?q={query}",
+    "home_url": "https://ck12.org",
+    "type": "web"
+  },
+  "saylor.org": {
+    "name": "Saylor Academy Open Books",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.saylor.org/search/?q={query}",
+    "home_url": "https://saylor.org",
+    "type": "web"
+  },
+  "merlot.org": {
+    "name": "MERLOT Educational Repository",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.merlot.org/merlot/materials.htm?keywords={query}",
+    "home_url": "https://merlot.org",
+    "type": "web"
+  },
+  "oercommons.org": {
+    "name": "OER Commons Digital Library",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.oercommons.org/search?f.search={query}",
+    "home_url": "https://oercommons.org",
+    "type": "web"
+  },
+  "libretexts.org": {
+    "name": "LibreTexts Open Textbooks",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://libretexts.org/search?q={query}",
+    "home_url": "https://libretexts.org",
+    "type": "web"
+  },
+  "khanacademy.org": {
+    "name": "Khan Academy Resources",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.khanacademy.org/search?page_search_query={query}",
+    "home_url": "https://khanacademy.org",
+    "type": "web"
+  },
+  "skillscommons.org": {
+    "name": "SkillsCommons Workforce OER",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://www.skillscommons.org/discover?query={query}",
+    "home_url": "https://skillscommons.org",
+    "type": "web"
+  },
+  "open.umn.edu/opentextbooks": {
+    "name": "Open Textbook Library (UMN)",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://open.umn.edu/opentextbooks/textbooks?term={query}",
+    "home_url": "https://open.umn.edu",
+    "type": "web"
+  },
+  "mit.ocw": {
+    "name": "MIT OpenCourseWare Textbooks",
+    "category": "educational & oer",
+    "legitimate": true,
+    "search_url": "https://ocw.mit.edu/search/?q={query}",
+    "home_url": "https://mit.ocw",
+    "type": "web"
+  },
+  "brookings.edu": {
+    "name": "Brookings Institution Research & Books",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.brookings.edu/search/?s={query}",
+    "home_url": "https://brookings.edu",
+    "type": "web"
+  },
+  "rand.org": {
+    "name": "RAND Corporation Research Reports",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.rand.org/search.html?query={query}",
+    "home_url": "https://rand.org",
+    "type": "web"
+  },
+  "cato.org": {
+    "name": "Cato Institute Policy Books",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.cato.org/search?query={query}",
+    "home_url": "https://cato.org",
+    "type": "web"
+  },
+  "heritage.org": {
+    "name": "The Heritage Foundation",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.heritage.org/search?contains={query}",
+    "home_url": "https://heritage.org",
+    "type": "web"
+  },
+  "cfr.org": {
+    "name": "Council on Foreign Relations (CFR)",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.cfr.org/search?keyword={query}",
+    "home_url": "https://cfr.org",
+    "type": "web"
+  },
+  "chathamhouse.org": {
+    "name": "Chatham House Publications",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.chathamhouse.org/search?keyword={query}",
+    "home_url": "https://chathamhouse.org",
+    "type": "web"
+  },
+  "carnegieendowment.org": {
+    "name": "Carnegie Endowment for International Peace",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://carnegieendowment.org/search?query={query}",
+    "home_url": "https://carnegieendowment.org",
+    "type": "web"
+  },
+  "aei.org": {
+    "name": "American Enterprise Institute (AEI)",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.aei.org/search/{query}",
+    "home_url": "https://aei.org",
+    "type": "web"
+  },
+  "wilsoncenter.org": {
+    "name": "Wilson Center Publications",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.wilsoncenter.org/search?keywords={query}",
+    "home_url": "https://wilsoncenter.org",
+    "type": "web"
+  },
+  "iiss.org": {
+    "name": "IISS Defense Publications",
+    "category": "think tanks & policy",
+    "legitimate": true,
+    "search_url": "https://www.iiss.org/search-results/?q={query}",
+    "home_url": "https://iiss.org",
+    "type": "web"
+  },
+  "ncbi.nlm.nih.gov/books": {
+    "name": "NCBI Bookshelf (NIH)",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://www.ncbi.nlm.nih.gov/books/?term={query}",
+    "home_url": "https://ncbi.nlm.nih.gov",
+    "type": "web"
+  },
+  "medlineplus.gov": {
+    "name": "MedlinePlus Health Library",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://medlineplus.gov/search/?query={query}",
+    "home_url": "https://medlineplus.gov",
+    "type": "web"
+  },
+  "cochranelibrary.com": {
+    "name": "Cochrane Library Health Reviews",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://www.cochranelibrary.com/search?p_p_id=scsearchportlet_WAR_cochranesearchportlet&searchText={query}",
+    "home_url": "https://cochranelibrary.com",
+    "type": "web"
+  },
+  "nap.edu": {
+    "name": "National Academies Press (Free PDFs)",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://nap.nationalacademies.org/search/?term={query}",
+    "home_url": "https://nap.edu",
+    "type": "web"
+  },
+  "merckmanuals.com": {
+    "name": "Merck Manuals Professional & Consumer",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://www.merckmanuals.com/search?query={query}",
+    "home_url": "https://merckmanuals.com",
+    "type": "web"
+  },
+  "who.iris": {
+    "name": "WHO IRIS Publications Repository",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://iris.who.int/discover?query={query}",
+    "home_url": "https://who.iris",
+    "type": "web"
+  },
+  "bmj.com": {
+    "name": "The BMJ Clinical Books & Articles",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://www.bmj.com/search/advanced/{query}",
+    "home_url": "https://bmj.com",
+    "type": "web"
+  },
+  "thelancet.com": {
+    "name": "The Lancet Health Collections",
+    "category": "medical & health",
+    "legitimate": true,
+    "search_url": "https://www.thelancet.com/action/doSearch?searchText={query}",
+    "home_url": "https://thelancet.com",
+    "type": "web"
+  },
+  "casebriefs.com": {
+    "name": "Casebriefs Law School Summaries",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://www.casebriefs.com/?s={query}",
+    "home_url": "https://casebriefs.com",
+    "type": "web"
+  },
+  "oyez.org": {
+    "name": "Oyez Supreme Court Audio & Texts",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://www.oyez.org/search/{query}",
+    "home_url": "https://oyez.org",
+    "type": "web"
+  },
+  "law.cornell.edu": {
+    "name": "Legal Information Institute (Cornell LII)",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://www.law.cornell.edu/search/lii/{query}",
+    "home_url": "https://law.cornell.edu",
+    "type": "web"
+  },
+  "quimbee.com": {
+    "name": "Quimbee Law Case Summaries",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://www.quimbee.com/search?q={query}",
+    "home_url": "https://quimbee.com",
+    "type": "web"
+  },
+  "h2o.law.harvard.edu": {
+    "name": "H2O Open Casebooks (Harvard Law)",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://h2o.law.harvard.edu/search?q={query}",
+    "home_url": "https://h2o.law.harvard.edu",
+    "type": "web"
+  },
+  "cali.org": {
+    "name": "CALI eLangdell Open Lawbook Press",
+    "category": "legal reference",
+    "legitimate": true,
+    "search_url": "https://www.cali.org/the-elangdell-bookstore?field_title_value={query}",
+    "home_url": "https://cali.org",
+    "type": "web"
+  },
+  "plato.stanford.edu": {
+    "name": "Stanford Encyclopedia of Philosophy (SEP)",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://plato.stanford.edu/search/searcher.py?query={query}",
+    "home_url": "https://plato.stanford.edu",
+    "type": "web"
+  },
+  "iep.utm.edu": {
+    "name": "Internet Encyclopedia of Philosophy (IEP)",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://iep.utm.edu/?s={query}",
+    "home_url": "https://iep.utm.edu",
+    "type": "web"
+  },
+  "earlymoderntexts.com": {
+    "name": "Early Modern Texts in Philosophy",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://www.earlymoderntexts.com/search?q={query}",
+    "home_url": "https://earlymoderntexts.com",
+    "type": "web"
+  },
+  "marxists.org": {
+    "name": "Marxists Internet Archive",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://www.marxists.org/search/search.cgi?Terms={query}",
+    "home_url": "https://marxists.org",
+    "type": "web"
+  },
+  "anarchistlibrary.org": {
+    "name": "The Anarchist Library",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://theanarchistlibrary.org/search?query={query}",
+    "home_url": "https://anarchistlibrary.org",
+    "type": "web"
+  },
+  "marxists.org/chinese": {
+    "name": "MIA Chinese Archive",
+    "category": "philosophy",
+    "legitimate": true,
+    "search_url": "https://www.marxists.org/chinese/search.htm?q={query}",
+    "home_url": "https://marxists.org",
+    "type": "web"
+  },
+  "africanbookscollective.com": {
+    "name": "African Books Collective",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://www.africanbookscollective.com/search?SearchableText={query}",
+    "home_url": "https://africanbookscollective.com",
+    "type": "web"
+  },
+  "bookshybooks.com": {
+    "name": "Bookshy African Literature Index",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://www.bookshybooks.com/search?q={query}",
+    "home_url": "https://bookshybooks.com",
+    "type": "web"
+  },
+  "africanstorybook.org": {
+    "name": "African Storybook Initiative",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://www.africanstorybook.org/?search={query}",
+    "home_url": "https://africanstorybook.org",
+    "type": "web"
+  },
+  "ajol.info": {
+    "name": "African Journals Online (AJOL)",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://www.ajol.info/index.php/ajol/search?query={query}",
+    "home_url": "https://ajol.info",
+    "type": "web"
+  },
+  "kenyabooks.co.ke": {
+    "name": "Kenya Literature Bureau Ebooks",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://klb.co.ke/?s={query}",
+    "home_url": "https://kenyabooks.co.ke",
+    "type": "web"
+  },
+  "cassavarepublic.biz": {
+    "name": "Cassava Republic Press Africa",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://cassavarepublic.biz/search?q={query}",
+    "home_url": "https://cassavarepublic.biz",
+    "type": "web"
+  },
+  "kwani.org": {
+    "name": "Kwani Trust East Africa",
+    "category": "regional - african",
+    "legitimate": true,
+    "search_url": "https://kwani.org/?s={query}",
+    "home_url": "https://kwani.org",
+    "type": "web"
+  },
+  "fixi.com.my": {
+    "name": "Buku Fixi Malaysia",
+    "category": "regional - southeast asian",
+    "legitimate": true,
+    "search_url": "https://fixi.com.my/?s={query}",
+    "home_url": "https://fixi.com.my",
+    "type": "web"
+  },
+  "sachvui.vn": {
+    "name": "SachVui Vietnamese Ebooks",
+    "category": "regional - vietnamese",
+    "legitimate": true,
+    "search_url": "https://sachvui.vn/search?q={query}",
+    "home_url": "https://sachvui.vn",
+    "type": "web"
+  },
+  "vnthuquan.net": {
+    "name": "VNThuQuan Vietnamese Literature",
+    "category": "regional - vietnamese",
+    "legitimate": true,
+    "search_url": "https://vnthuquan.net/truyen/timkiem.aspx?k={query}",
+    "home_url": "https://vnthuquan.net",
+    "type": "web"
+  },
+  "tve-4u.org": {
+    "name": "TVE-4u Vietnamese Book Forum",
+    "category": "regional - vietnamese",
+    "legitimate": true,
+    "search_url": "https://tve-4u.org/search/search?keywords={query}",
+    "home_url": "https://tve-4u.org",
+    "type": "web"
+  },
+  "gramedia.com": {
+    "name": "Gramedia Indonesia Digital Books",
+    "category": "regional - southeast asian",
+    "legitimate": true,
+    "search_url": "https://www.gramedia.com/search?q={query}",
+    "home_url": "https://gramedia.com",
+    "type": "web"
+  },
+  "seadlg.org": {
+    "name": "Southeast Asia Digital Library",
+    "category": "regional - southeast asian",
+    "legitimate": true,
+    "search_url": "https://sea.lib.niu.edu/search/site/{query}",
+    "home_url": "https://seadlg.org",
+    "type": "web"
+  },
+  "bip.gramedia.com": {
+    "name": "BIP Gramedia Ebooks",
+    "category": "regional - southeast asian",
+    "legitimate": true,
+    "search_url": "https://bip.gramedia.com/?s={query}",
+    "home_url": "https://bip.gramedia.com",
+    "type": "web"
+  },
+  "seap.einaudi.cornell.edu": {
+    "name": "Cornell Southeast Asia Program Publications",
+    "category": "regional - southeast asian",
+    "legitimate": true,
+    "search_url": "https://seap.einaudi.cornell.edu/search/site/{query}",
+    "home_url": "https://seap.einaudi.cornell.edu",
+    "type": "web"
+  },
+  "benyehuda.org": {
+    "name": "Project Ben-Yehuda (Hebrew PD)",
+    "category": "regional - hebrew",
+    "legitimate": true,
+    "search_url": "https://benyehuda.org/search?q={query}",
+    "home_url": "https://benyehuda.org",
+    "type": "web"
+  },
+  "hebrewbooks.org": {
+    "name": "HebrewBooks.org Classical Torani Texts",
+    "category": "regional - hebrew",
+    "legitimate": true,
+    "search_url": "https://hebrewbooks.org/search.aspx?k={query}",
+    "home_url": "https://hebrewbooks.org",
+    "type": "web"
+  },
+  "nli.org.il/he": {
+    "name": "National Library of Israel Hebrew Archive",
+    "category": "regional - hebrew",
+    "legitimate": true,
+    "search_url": "https://www.nli.org.il/he/search/books?q={query}",
+    "home_url": "https://nli.org.il",
+    "type": "web"
+  },
+  "e-vrit.co.il": {
+    "name": "Evrit Hebrew Digital Books",
+    "category": "regional - hebrew",
+    "legitimate": true,
+    "search_url": "https://www.e-vrit.co.il/Search/{query}",
+    "home_url": "https://e-vrit.co.il",
+    "type": "web"
+  },
+  "steimatzky.co.il": {
+    "name": "Steimatzky Books Israel",
+    "category": "regional - hebrew",
+    "legitimate": true,
+    "search_url": "https://www.steimatzky.co.il/catalogsearch/result/?q={query}",
+    "home_url": "https://steimatzky.co.il",
+    "type": "web"
+  },
+  "substack.com/search": {
+    "name": "Substack Long-form & Books",
+    "category": "serialized & essays",
+    "legitimate": true,
+    "search_url": "https://substack.com/search/{query}",
+    "home_url": "https://substack.com",
+    "type": "web"
+  },
+  "medium.com/search": {
+    "name": "Medium Publications & Series",
+    "category": "serialized & essays",
+    "legitimate": true,
+    "search_url": "https://medium.com/search?q={query}",
+    "home_url": "https://medium.com",
+    "type": "web"
+  },
+  "longreads.com": {
+    "name": "Longreads Essays & Books",
+    "category": "serialized & essays",
+    "legitimate": true,
+    "search_url": "https://longreads.com/?s={query}",
+    "home_url": "https://longreads.com",
+    "type": "web"
+  },
+  "aldaily.com": {
+    "name": "Arts & Letters Daily Books & Essays",
+    "category": "serialized & essays",
+    "legitimate": true,
+    "search_url": "https://www.aldaily.com/?s={query}",
+    "home_url": "https://aldaily.com",
+    "type": "web"
+  },
+  "thebrowser.com": {
+    "name": "The Browser Curated Writing",
+    "category": "serialized & essays",
+    "legitimate": true,
+    "search_url": "https://thebrowser.com/search/?q={query}",
+    "home_url": "https://thebrowser.com",
+    "type": "web"
   }
 }

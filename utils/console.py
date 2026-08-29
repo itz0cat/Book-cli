@@ -1,8 +1,9 @@
 """
-Console UI & Display Layer
-Clean terminal display with support for Rich formatting and plain text fallback.
+Console UI & Display Layer (v5)
+Clean terminal display with support for Rich formatting, screen clearing, and pagination.
 """
 
+import os
 import sys
 import shutil
 import re
@@ -10,7 +11,6 @@ import re
 try:
     from rich.console import Console
     from rich.panel import Panel
-    from rich.text import Text
     from rich.prompt import Prompt, Confirm
     RICH_AVAILABLE = True
 except ImportError:
@@ -28,6 +28,13 @@ class BookConsole:
             return shutil.get_terminal_size((80, 24)).columns
         except Exception:
             return 80
+
+    def clear(self):
+        """Clears the terminal screen cleanly."""
+        if not self.plain_mode and self.console:
+            self.console.clear()
+        else:
+            os.system('cls' if os.name == 'nt' else 'clear')
 
     def print(self, message="", style=None):
         if self.plain_mode or not self.console:
@@ -54,6 +61,7 @@ class BookConsole:
         fmt = str(result.get('format') or '—')
         read_url = result.get('read_online_url') or result.get('url') or 'N/A'
         download_url = result.get('download_url') or 'N/A'
+        breakdown = result.get('score_breakdown', {})
         
         legit_label = "Public/Official" if legitimate else "Mirror"
 
@@ -70,6 +78,8 @@ class BookConsole:
                 print(f"    Read:      {read_url}")
             if download_url and download_url != 'N/A':
                 print(f"    Download:  {download_url}")
+            if breakdown:
+                print(f"    Score Details: {breakdown}")
             print(sep)
         else:
             width = min(self.terminal_width, 72)
@@ -85,6 +95,8 @@ class BookConsole:
                 card_lines.append(f"[dim]Read Online:[/dim] [underline blue]{read_url}[/underline blue]")
             if download_url and download_url != 'N/A':
                 card_lines.append(f"[dim]Download:[/dim]    [underline green]{download_url}[/underline green]")
+            if breakdown:
+                card_lines.append(f"[dim]Match Factors:[/dim] [italic yellow]{breakdown}[/italic yellow]")
 
             count_str = f" ({index}/{total_count})" if total_count else ""
             panel_title = f"[{conf_color}][{index}]{count_str} {confidence}% match[/{conf_color}]"
