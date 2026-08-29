@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-cli"
+version = "3.0.0"
+description = "General-Purpose Book & Media OSINT Search Tool (Mobile-Optimized for Termux)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "itz0cat", email = "itz0cat@users.noreply.github.com" }
+]
+keywords = ["book", "osint", "search", "cli", "termux", "light-novel", "manga", "pdf-downloader", "archive"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Android",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Utilities"
+]
+requires-python = ">=3.8"
+dependencies = [
+    "rich>=13.0.0",
+    "pypdf>=4.0.0"
+]
+
+[project.optional-dependencies]
+autocomplete = ["prompt_toolkit>=3.0.0"]
+tui = ["textual>=0.40.0"]
+all = ["prompt_toolkit>=3.0.0", "textual>=0.40.0"]
+
+[project.scripts]
+book = "main:main"
+book-cli = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["core", "utils"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"*" = ["sites.json", "config.json", "config.example.json", "data/*.json"]

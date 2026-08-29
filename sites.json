@@ -1,0 +1,5906 @@
+{
+  "archive.org": {
+    "name": "Internet Archive",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://archive.org/advancedsearch.php?q={query}&output=json",
+    "home_url": "https://archive.org",
+    "type": "api"
+  },
+  "openlibrary.org": {
+    "name": "Open Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://openlibrary.org/search.json?q={query}",
+    "home_url": "https://openlibrary.org",
+    "type": "api"
+  },
+  "gutenberg.org": {
+    "name": "Project Gutenberg",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://gutendex.com/books/?search={query}",
+    "home_url": "https://gutenberg.org",
+    "type": "api"
+  },
+  "googlebooks": {
+    "name": "Google Books",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.googleapis.com/books/v1/volumes?q={query}",
+    "home_url": "https://googlebooks",
+    "type": "api"
+  },
+  "standardebooks.org": {
+    "name": "Standard Ebooks",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://standardebooks.org/opds/all?query={query}",
+    "home_url": "https://standardebooks.org",
+    "type": "web"
+  },
+  "hathitrust.org": {
+    "name": "HathiTrust Digital Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://catalog.hathitrust.org/Search/Home?lookfor={query}&searchtype=all",
+    "home_url": "https://hathitrust.org",
+    "type": "web"
+  },
+  "worldcat.org": {
+    "name": "WorldCat",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.worldcat.org/search?q={query}",
+    "home_url": "https://worldcat.org",
+    "type": "web"
+  },
+  "onlinebooks.library.upenn.edu": {
+    "name": "The Online Books Page (UPenn)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://onlinebooks.library.upenn.edu/webbin/book/search?title={query}",
+    "home_url": "https://onlinebooks.library.upenn.edu",
+    "type": "web"
+  },
+  "digital.library.unt.edu": {
+    "name": "UNT Digital Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://digital.library.unt.edu/search/?q={query}",
+    "home_url": "https://digital.library.unt.edu",
+    "type": "web"
+  },
+  "loc.gov": {
+    "name": "Library of Congress",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.loc.gov/search/?q={query}&fo=json",
+    "home_url": "https://loc.gov",
+    "type": "api"
+  },
+  "europeana.eu": {
+    "name": "Europeana",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.europeana.eu/en/search?query={query}",
+    "home_url": "https://europeana.eu",
+    "type": "web"
+  },
+  "digitale-sammlungen.de": {
+    "name": "Munich Digitization Center (MDZ)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.digitale-sammlungen.de/en/search?query={query}",
+    "home_url": "https://digitale-sammlungen.de",
+    "type": "web"
+  },
+  "gallica.bnf.fr": {
+    "name": "Gallica (BnF)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=gallica%20all%20%22{query}%22",
+    "home_url": "https://gallica.bnf.fr",
+    "type": "web"
+  },
+  "wikisource.org": {
+    "name": "Wikisource",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://en.wikisource.org/w/api.php?action=opensearch&search={query}&limit=10&format=json",
+    "home_url": "https://wikisource.org",
+    "type": "api"
+  },
+  "sacred-texts.com": {
+    "name": "Internet Sacred Text Archive",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://sacred-texts.com/search.htm?q={query}",
+    "home_url": "https://sacred-texts.com",
+    "type": "web"
+  },
+  "bodeleian.ox.ac.uk": {
+    "name": "Bodleian Digital Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://digital.bodleian.ox.ac.uk/search/?query={query}",
+    "home_url": "https://bodeleian.ox.ac.uk",
+    "type": "web"
+  },
+  "bl.uk": {
+    "name": "British Library Digital Collections",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://explore.bl.uk/primo_library/libweb/action/search.do?vl(freeText0)={query}",
+    "home_url": "https://bl.uk",
+    "type": "web"
+  },
+  "dpla.org": {
+    "name": "Digital Public Library of America",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://dp.la/search?q={query}",
+    "home_url": "https://dpla.org",
+    "type": "web"
+  },
+  "bpl.org": {
+    "name": "Boston Public Library Collections",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bpl.bibliocommons.com/v2/search?query={query}",
+    "home_url": "https://bpl.org",
+    "type": "web"
+  },
+  "nypl.org": {
+    "name": "NYPL Digital Collections",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://digitalcollections.nypl.org/search/index?utf8=%E2%9C%93&keywords={query}",
+    "home_url": "https://nypl.org",
+    "type": "web"
+  },
+  "trove.nla.gov.au": {
+    "name": "Trove (National Library of Australia)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://trove.nla.gov.au/search/category/books?keyword={query}",
+    "home_url": "https://trove.nla.gov.au",
+    "type": "web"
+  },
+  "bac-lac.gc.ca": {
+    "name": "Library and Archives Canada",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.bac-lac.gc.ca/eng/search/Pages/results.aspx?k={query}",
+    "home_url": "https://bac-lac.gc.ca",
+    "type": "web"
+  },
+  "bne.es": {
+    "name": "Biblioteca Nacional de España",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://datos.bne.es/search?q={query}",
+    "home_url": "https://bne.es",
+    "type": "web"
+  },
+  "bncf.firenze.sbn.it": {
+    "name": "National Central Library of Florence",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://www.bncf.firenze.sbn.it/?s={query}",
+    "home_url": "https://bncf.firenze.sbn.it",
+    "type": "web"
+  },
+  "ndl.go.jp": {
+    "name": "National Diet Library Japan",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://dl.ndl.go.jp/en/search/searchResult?keyword={query}",
+    "home_url": "https://ndl.go.jp",
+    "type": "web"
+  },
+  "jstor.org": {
+    "name": "JSTOR",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.jstor.org/action/doBasicSearch?Query={query}",
+    "home_url": "https://jstor.org",
+    "type": "web"
+  },
+  "core.ac.uk": {
+    "name": "CORE",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://core.ac.uk/search?q={query}",
+    "home_url": "https://core.ac.uk",
+    "type": "web"
+  },
+  "semanticscholar.org": {
+    "name": "Semantic Scholar",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://api.semanticscholar.org/graph/v1/paper/search?query={query}&limit=10&fields=title,authors,year,url,openAccessPdf",
+    "home_url": "https://semanticscholar.org",
+    "type": "api"
+  },
+  "researchgate.net": {
+    "name": "ResearchGate",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.researchgate.net/search/publication?q={query}",
+    "home_url": "https://researchgate.net",
+    "type": "web"
+  },
+  "academia.edu": {
+    "name": "Academia.edu",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.academia.edu/search?q={query}",
+    "home_url": "https://academia.edu",
+    "type": "web"
+  },
+  "ssrn.com": {
+    "name": "SSRN",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://papers.ssrn.com/sol3/results.cfm?txtKey_Words={query}",
+    "home_url": "https://ssrn.com",
+    "type": "web"
+  },
+  "arxiv.org": {
+    "name": "arXiv",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "http://export.arxiv.org/api/query?search_query=all:{query}&start=0&max_results=10",
+    "home_url": "https://arxiv.org",
+    "type": "api"
+  },
+  "crossref.org": {
+    "name": "CrossRef",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://api.crossref.org/works?query.bibliographic={query}&rows=10",
+    "home_url": "https://crossref.org",
+    "type": "api"
+  },
+  "doabooks.org": {
+    "name": "Directory of Open Access Books (DOAB)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://directory.doabooks.org/discover?query={query}",
+    "home_url": "https://doabooks.org",
+    "type": "web"
+  },
+  "oapen.org": {
+    "name": "OAPEN Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://library.oapen.org/discover?query={query}",
+    "home_url": "https://oapen.org",
+    "type": "web"
+  },
+  "biorxiv.org": {
+    "name": "bioRxiv",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.biorxiv.org/search/{query}",
+    "home_url": "https://biorxiv.org",
+    "type": "web"
+  },
+  "medrxiv.org": {
+    "name": "medRxiv",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.medrxiv.org/search/{query}",
+    "home_url": "https://medrxiv.org",
+    "type": "web"
+  },
+  "ncbi.nlm.nih.gov": {
+    "name": "PubMed Central",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&term={query}&retmode=json",
+    "home_url": "https://ncbi.nlm.nih.gov",
+    "type": "api"
+  },
+  "sciencedirect.com": {
+    "name": "ScienceDirect (Elsevier)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.sciencedirect.com/search?qs={query}",
+    "home_url": "https://sciencedirect.com",
+    "type": "web"
+  },
+  "springerlink.com": {
+    "name": "SpringerLink Academic",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://link.springer.com/search?query={query}",
+    "home_url": "https://springerlink.com",
+    "type": "web"
+  },
+  "wileyonlinelibrary.com": {
+    "name": "Wiley Online Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://onlinelibrary.wiley.com/action/doSearch?AllField={query}",
+    "home_url": "https://wileyonlinelibrary.com",
+    "type": "web"
+  },
+  "tandfonline.com": {
+    "name": "Taylor & Francis Online",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.tandfonline.com/action/doSearch?AllField={query}",
+    "home_url": "https://tandfonline.com",
+    "type": "web"
+  },
+  "cambridge.org/core": {
+    "name": "Cambridge Core",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.cambridge.org/core/search?q={query}",
+    "home_url": "https://cambridge.org",
+    "type": "web"
+  },
+  "academic.oup.com": {
+    "name": "Oxford Academic",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://academic.oup.com/search-results?page=1&q={query}",
+    "home_url": "https://academic.oup.com",
+    "type": "web"
+  },
+  "sagepub.com": {
+    "name": "SAGE Journals & Books",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://journals.sagepub.com/action/doSearch?AllField={query}",
+    "home_url": "https://sagepub.com",
+    "type": "web"
+  },
+  "ieeexplore.ieee.org": {
+    "name": "IEEE Xplore",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&queryText={query}",
+    "home_url": "https://ieeexplore.ieee.org",
+    "type": "web"
+  },
+  "dl.acm.org": {
+    "name": "ACM Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dl.acm.org/action/doSearch?AllField={query}",
+    "home_url": "https://dl.acm.org",
+    "type": "web"
+  },
+  "scopus.com": {
+    "name": "Scopus",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.scopus.com/results/results.uri?src=s&s={query}",
+    "home_url": "https://scopus.com",
+    "type": "web"
+  },
+  "webofscience.com": {
+    "name": "Web of Science",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.webofscience.com/wos/woscc/basic-search?q={query}",
+    "home_url": "https://webofscience.com",
+    "type": "web"
+  },
+  "base-search.net": {
+    "name": "Bielefeld Academic Search Engine (BASE)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.base-search.net/Search/Results?lookfor={query}",
+    "home_url": "https://base-search.net",
+    "type": "web"
+  },
+  "citeseerx.ist.psu.edu": {
+    "name": "CiteSeerX",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://citeseerx.ist.psu.edu/search?q={query}",
+    "home_url": "https://citeseerx.ist.psu.edu",
+    "type": "web"
+  },
+  "eric.ed.gov": {
+    "name": "ERIC (Education Resources Information)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://eric.ed.gov/?q={query}",
+    "home_url": "https://eric.ed.gov",
+    "type": "web"
+  },
+  "philpapers.org": {
+    "name": "PhilPapers",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://philpapers.org/s/{query}",
+    "home_url": "https://philpapers.org",
+    "type": "web"
+  },
+  "hal.science": {
+    "name": "HAL Open Science",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hal.science/search/index/?q={query}",
+    "home_url": "https://hal.science",
+    "type": "web"
+  },
+  "zenodo.org": {
+    "name": "Zenodo",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://zenodo.org/api/records?q={query}",
+    "home_url": "https://zenodo.org",
+    "type": "api"
+  },
+  "figshare.com": {
+    "name": "Figshare",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://figshare.com/search?q={query}",
+    "home_url": "https://figshare.com",
+    "type": "web"
+  },
+  "osf.io": {
+    "name": "Open Science Framework (OSF)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://osf.io/search/?q={query}",
+    "home_url": "https://osf.io",
+    "type": "web"
+  },
+  "persee.fr": {
+    "name": "Persée",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.persee.fr/search?ta=article&q={query}",
+    "home_url": "https://persee.fr",
+    "type": "web"
+  },
+  "cairn.info": {
+    "name": "Cairn.info",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.cairn.info/recherche.php?searchTerm={query}",
+    "home_url": "https://cairn.info",
+    "type": "web"
+  },
+  "redalyc.org": {
+    "name": "Redalyc",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.redalyc.org/busquedaArticuloFiltros.oa?q={query}",
+    "home_url": "https://redalyc.org",
+    "type": "web"
+  },
+  "scielo.org": {
+    "name": "SciELO",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://search.scielo.org/?q={query}",
+    "home_url": "https://scielo.org",
+    "type": "web"
+  },
+  "dialnet.unirioja.es": {
+    "name": "Dialnet",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dialnet.unirioja.es/buscar/documentos?querys_Dismax_documentos={query}",
+    "home_url": "https://dialnet.unirioja.es",
+    "type": "web"
+  },
+  "neliti.com": {
+    "name": "Neliti (Asian Research)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.neliti.com/search?q={query}",
+    "home_url": "https://neliti.com",
+    "type": "web"
+  },
+  "cnki.net": {
+    "name": "CNKI (China National Knowledge Infrastructure)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://oversea.cnki.net/kns/defaultresult/index?kw={query}",
+    "home_url": "https://cnki.net",
+    "type": "web"
+  },
+  "ci.nii.ac.jp": {
+    "name": "CiNii Research Japan",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cir.nii.ac.jp/all?q={query}",
+    "home_url": "https://ci.nii.ac.jp",
+    "type": "web"
+  },
+  "novelupdates.com": {
+    "name": "Novel Updates",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.novelupdates.com/?s={query}&post_type=seriesposts",
+    "home_url": "https://novelupdates.com",
+    "type": "web"
+  },
+  "readlightnovel.me": {
+    "name": "Read Light Novel",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://readlightnovel.me/search/autocomplete?q={query}",
+    "home_url": "https://readlightnovel.me",
+    "type": "web"
+  },
+  "lightnovelworld.com": {
+    "name": "Light Novel World",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.lightnovelworld.com/search?keyword={query}",
+    "home_url": "https://lightnovelworld.com",
+    "type": "web"
+  },
+  "lightnovelpub.com": {
+    "name": "Light Novel Pub",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://lightnovelpub.com/search?keyword={query}",
+    "home_url": "https://lightnovelpub.com",
+    "type": "web"
+  },
+  "wuxiaworld.com": {
+    "name": "Wuxiaworld",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.wuxiaworld.com/novels?search={query}",
+    "home_url": "https://wuxiaworld.com",
+    "type": "web"
+  },
+  "boxnovel.com": {
+    "name": "BoxNovel",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://boxnovel.com/?s={query}&post_type=wp-manga",
+    "home_url": "https://boxnovel.com",
+    "type": "web"
+  },
+  "novelfull.com": {
+    "name": "NovelFull",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://novelfull.com/search?keyword={query}",
+    "home_url": "https://novelfull.com",
+    "type": "web"
+  },
+  "novelbin.com": {
+    "name": "NovelBin",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://novelbin.com/search?keyword={query}",
+    "home_url": "https://novelbin.com",
+    "type": "web"
+  },
+  "mtlnovel.com": {
+    "name": "MTLNovel",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.mtlnovel.com/search/?q={query}",
+    "home_url": "https://mtlnovel.com",
+    "type": "web"
+  },
+  "asianovel.net": {
+    "name": "AsiaNovel",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://asianovel.net/search?q={query}",
+    "home_url": "https://asianovel.net",
+    "type": "web"
+  },
+  "bakatsuki.org": {
+    "name": "Baka-Tsuki",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.baka-tsuki.org/project/index.php?title=Special%3ASearch&search={query}",
+    "home_url": "https://bakatsuki.org",
+    "type": "web"
+  },
+  "j-novel.club": {
+    "name": "J-Novel Club",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://j-novel.club/search?term={query}",
+    "home_url": "https://j-novel.club",
+    "type": "web"
+  },
+  "yenpress.com": {
+    "name": "Yen Press",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://yenpress.com/search?q={query}",
+    "home_url": "https://yenpress.com",
+    "type": "web"
+  },
+  "sevenseasentertainment.com": {
+    "name": "Seven Seas Entertainment",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://sevenseasentertainment.com/?s={query}",
+    "home_url": "https://sevenseasentertainment.com",
+    "type": "web"
+  },
+  "vertical-inc.com": {
+    "name": "Vertical Inc",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://vertical-inc.com/?s={query}",
+    "home_url": "https://vertical-inc.com",
+    "type": "web"
+  },
+  "kodansha.us": {
+    "name": "Kodansha USA",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://kodansha.us/search/?q={query}",
+    "home_url": "https://kodansha.us",
+    "type": "web"
+  },
+  "viz.com": {
+    "name": "VIZ Media",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.viz.com/search?search={query}",
+    "home_url": "https://viz.com",
+    "type": "web"
+  },
+  "sekaiproject.com": {
+    "name": "Sekai Project",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://sekaiproject.com/?s={query}",
+    "home_url": "https://sekaiproject.com",
+    "type": "web"
+  },
+  "animenewsnetwork.com": {
+    "name": "Anime News Network",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.animenewsnetwork.com/search?q={query}",
+    "home_url": "https://animenewsnetwork.com",
+    "type": "web"
+  },
+  "myanimelist.net": {
+    "name": "MyAnimeList",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://myanimelist.net/manga.php?q={query}",
+    "home_url": "https://myanimelist.net",
+    "type": "web"
+  },
+  "anilist.co": {
+    "name": "AniList",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://anilist.co/search/manga?search={query}",
+    "home_url": "https://anilist.co",
+    "type": "web"
+  },
+  "mangadex.org": {
+    "name": "MangaDex",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://mangadex.org/search?q={query}",
+    "home_url": "https://mangadex.org",
+    "type": "api"
+  },
+  "mangakakalot.com": {
+    "name": "MangaKakalot",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangakakalot.com/search/story/{query}",
+    "home_url": "https://mangakakalot.com",
+    "type": "web"
+  },
+  "manganato.com": {
+    "name": "MangaNato",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manganato.com/search/story/{query}",
+    "home_url": "https://manganato.com",
+    "type": "web"
+  },
+  "mangareader.to": {
+    "name": "MangaReader",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangareader.to/search?keyword={query}",
+    "home_url": "https://mangareader.to",
+    "type": "web"
+  },
+  "mangaowl.io": {
+    "name": "MangaOwl",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangaowl.io/search/{query}",
+    "home_url": "https://mangaowl.io",
+    "type": "web"
+  },
+  "mangafreak.net": {
+    "name": "MangaFreak",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangafreak.net/Search/{query}",
+    "home_url": "https://mangafreak.net",
+    "type": "web"
+  },
+  "mangago.me": {
+    "name": "MangaGo",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://www.mangago.me/r/l_search/?name={query}",
+    "home_url": "https://mangago.me",
+    "type": "web"
+  },
+  "tcbscans.com": {
+    "name": "TCB Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://tcbscans.com/search?q={query}",
+    "home_url": "https://tcbscans.com",
+    "type": "web"
+  },
+  "asurascans.com": {
+    "name": "Asura Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://asuracomics.com/?s={query}",
+    "home_url": "https://asurascans.com",
+    "type": "web"
+  },
+  "reaperscans.com": {
+    "name": "Reaper Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://reaperscans.com/search?q={query}",
+    "home_url": "https://reaperscans.com",
+    "type": "web"
+  },
+  "flamescans.org": {
+    "name": "Flame Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://flamecomics.com/?s={query}",
+    "home_url": "https://flamescans.org",
+    "type": "web"
+  },
+  "mangapill.com": {
+    "name": "MangaPill",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangapill.com/search?q={query}",
+    "home_url": "https://mangapill.com",
+    "type": "web"
+  },
+  "comick.io": {
+    "name": "ComicK",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://comick.io/search?q={query}",
+    "home_url": "https://comick.io",
+    "type": "web"
+  },
+  "batotoo.com": {
+    "name": "Bato.to",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://battwo.com/search?word={query}",
+    "home_url": "https://batotoo.com",
+    "type": "web"
+  },
+  "weebcentral.com": {
+    "name": "Weeb Central",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://weebcentral.com/search?query={query}",
+    "home_url": "https://weebcentral.com",
+    "type": "web"
+  },
+  "cubari.moe": {
+    "name": "Cubari",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://cubari.moe/search?q={query}",
+    "home_url": "https://cubari.moe",
+    "type": "web"
+  },
+  "kissmanga.in": {
+    "name": "KissManga",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://kissmanga.in/?s={query}&post_type=wp-manga",
+    "home_url": "https://kissmanga.in",
+    "type": "web"
+  },
+  "mangahere.cc": {
+    "name": "MangaHere",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://www.mangahere.cc/search?title={query}",
+    "home_url": "https://mangahere.cc",
+    "type": "web"
+  },
+  "mangapark.net": {
+    "name": "MangaPark",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangapark.net/search?word={query}",
+    "home_url": "https://mangapark.net",
+    "type": "web"
+  },
+  "readmanganato.com": {
+    "name": "ReadMangaNato",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://readmanganato.com/search/story/{query}",
+    "home_url": "https://readmanganato.com",
+    "type": "web"
+  },
+  "lhtranslation.net": {
+    "name": "LHTranslation",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://lhtranslation.net/?s={query}",
+    "home_url": "https://lhtranslation.net",
+    "type": "web"
+  },
+  "foxaholic.com": {
+    "name": "Foxaholic",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.foxaholic.com/?s={query}&post_type=wp-manga",
+    "home_url": "https://foxaholic.com",
+    "type": "web"
+  },
+  "gravitytales.com": {
+    "name": "Gravity Tales",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://gravitytales.com/search?q={query}",
+    "home_url": "https://gravitytales.com",
+    "type": "web"
+  },
+  "volarenovels.com": {
+    "name": "Volare Novels",
+    "category": "anime & light novels",
+    "legitimate": true,
+    "search_url": "https://www.volarenovels.com/search?query={query}",
+    "home_url": "https://volarenovels.com",
+    "type": "web"
+  },
+  "readwn.com": {
+    "name": "ReadWN",
+    "category": "anime & light novels",
+    "legitimate": false,
+    "search_url": "https://www.readwn.com/search/{query}/",
+    "home_url": "https://readwn.com",
+    "type": "web"
+  },
+  "novelhi.com": {
+    "name": "NovelHi",
+    "category": "anime & light novels",
+    "legitimate": false,
+    "search_url": "https://novelhi.com/search?keyword={query}",
+    "home_url": "https://novelhi.com",
+    "type": "web"
+  },
+  "allnovel.org": {
+    "name": "AllNovel",
+    "category": "anime & light novels",
+    "legitimate": false,
+    "search_url": "https://allnovel.org/search?keyword={query}",
+    "home_url": "https://allnovel.org",
+    "type": "web"
+  },
+  "freewebnovel.com": {
+    "name": "FreeWebNovel",
+    "category": "anime & light novels",
+    "legitimate": false,
+    "search_url": "https://freewebnovel.com/search?keyword={query}",
+    "home_url": "https://freewebnovel.com",
+    "type": "web"
+  },
+  "novelraw.online": {
+    "name": "NovelRaw",
+    "category": "anime & light novels",
+    "legitimate": false,
+    "search_url": "https://novelraw.online/?s={query}",
+    "home_url": "https://novelraw.online",
+    "type": "web"
+  },
+  "librivox.org": {
+    "name": "LibriVox",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://librivox.org/api/feed/audiobooks/?title={query}&format=json",
+    "home_url": "https://librivox.org",
+    "type": "api"
+  },
+  "audible.com": {
+    "name": "Audible",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.audible.com/search?keywords={query}",
+    "home_url": "https://audible.com",
+    "type": "web"
+  },
+  "audiobooks.com": {
+    "name": "Audiobooks.com",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.audiobooks.com/search/book/{query}",
+    "home_url": "https://audiobooks.com",
+    "type": "web"
+  },
+  "downpour.com": {
+    "name": "Downpour",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.downpour.com/catalogsearch/result/?q={query}",
+    "home_url": "https://downpour.com",
+    "type": "web"
+  },
+  "learnoutloud.com": {
+    "name": "LearnOutLoud",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.learnoutloud.com/Catalog/search?search_text={query}",
+    "home_url": "https://learnoutloud.com",
+    "type": "web"
+  },
+  "loyalbooks.com": {
+    "name": "Loyal Books",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "http://www.loyalbooks.com/search?q={query}",
+    "home_url": "https://loyalbooks.com",
+    "type": "web"
+  },
+  "openculture.com": {
+    "name": "Open Culture Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.openculture.com/?s={query}",
+    "home_url": "https://openculture.com",
+    "type": "web"
+  },
+  "storynory.com": {
+    "name": "Storynory",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.storynory.com/?s={query}",
+    "home_url": "https://storynory.com",
+    "type": "web"
+  },
+  "audiobooksnow.com": {
+    "name": "AudiobooksNow",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.audiobooksnow.com/search/{query}/",
+    "home_url": "https://audiobooksnow.com",
+    "type": "web"
+  },
+  "libro.fm": {
+    "name": "Libro.fm",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://libro.fm/search?q={query}",
+    "home_url": "https://libro.fm",
+    "type": "web"
+  },
+  "audiobookbay.se": {
+    "name": "AudiobookBay",
+    "category": "audiobooks",
+    "legitimate": false,
+    "search_url": "https://audiobookbay.lu/?s={query}",
+    "home_url": "https://audiobookbay.se",
+    "type": "web"
+  },
+  "chirpbooks.com": {
+    "name": "Chirp Books",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.chirpbooks.com/search?q={query}",
+    "home_url": "https://chirpbooks.com",
+    "type": "web"
+  },
+  "googleplay.audiobooks": {
+    "name": "Google Play Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://play.google.com/store/search?q={query}&c=books",
+    "home_url": "https://googleplay.audiobooks",
+    "type": "web"
+  },
+  "spotify.audiobooks": {
+    "name": "Spotify Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://open.spotify.com/search/{query}/audiobooks",
+    "home_url": "https://spotify.audiobooks",
+    "type": "web"
+  },
+  "everand.com": {
+    "name": "Everand Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.everand.com/search?query={query}",
+    "home_url": "https://everand.com",
+    "type": "web"
+  },
+  "bookbeat.com": {
+    "name": "BookBeat",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.bookbeat.com/search?q={query}",
+    "home_url": "https://bookbeat.com",
+    "type": "web"
+  },
+  "kobo.audiobooks": {
+    "name": "Kobo Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.kobo.com/us/en/search?query={query}&fclanguages=en&fcmedia=AudioBook",
+    "home_url": "https://kobo.audiobooks",
+    "type": "web"
+  },
+  "storytel.com": {
+    "name": "Storytel",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.storytel.com/search?query={query}",
+    "home_url": "https://storytel.com",
+    "type": "web"
+  },
+  "audiobooktreasury.com": {
+    "name": "Audiobook Treasury",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "https://www.audiobooktreasury.com/?s={query}",
+    "home_url": "https://audiobooktreasury.com",
+    "type": "web"
+  },
+  "freeclassicaudiobooks.com": {
+    "name": "Free Classic Audiobooks",
+    "category": "audiobooks",
+    "legitimate": true,
+    "search_url": "http://freeclassicaudiobooks.com/search.cgi?zoom_query={query}",
+    "home_url": "https://freeclassicaudiobooks.com",
+    "type": "web"
+  },
+  "digitalcomicmuseum.com": {
+    "name": "Digital Comic Museum",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://digitalcomicmuseum.com/index.php?ACTION=search&searchterm={query}",
+    "home_url": "https://digitalcomicmuseum.com",
+    "type": "web"
+  },
+  "comicextra.com": {
+    "name": "ComicExtra",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://comicextra.org/comic-search?key={query}",
+    "home_url": "https://comicextra.com",
+    "type": "web"
+  },
+  "readcomiconline.li": {
+    "name": "ReadComicOnline",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://readcomiconline.li/Search/Comic?keyword={query}",
+    "home_url": "https://readcomiconline.li",
+    "type": "web"
+  },
+  "getcomics.org": {
+    "name": "GetComics",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://getcomics.org/?s={query}",
+    "home_url": "https://getcomics.org",
+    "type": "web"
+  },
+  "comicvine.gamespot.com": {
+    "name": "Comic Vine",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://comicvine.gamespot.com/search/?q={query}",
+    "home_url": "https://comicvine.gamespot.com",
+    "type": "web"
+  },
+  "marvel.com/comics": {
+    "name": "Marvel Unlimited",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.marvel.com/search?limit=20&query={query}",
+    "home_url": "https://marvel.com",
+    "type": "web"
+  },
+  "dc.com/comics": {
+    "name": "DC Comics",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.dc.com/search?q={query}",
+    "home_url": "https://dc.com",
+    "type": "web"
+  },
+  "darkhorse.com": {
+    "name": "Dark Horse Comics",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.darkhorse.com/Search/{query}",
+    "home_url": "https://darkhorse.com",
+    "type": "web"
+  },
+  "imagecomics.com": {
+    "name": "Image Comics",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://imagecomics.com/search?query={query}",
+    "home_url": "https://imagecomics.com",
+    "type": "web"
+  },
+  "boom-studios.com": {
+    "name": "BOOM! Studios",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.boom-studios.com/search?q={query}",
+    "home_url": "https://boom-studios.com",
+    "type": "web"
+  },
+  "comixology.com": {
+    "name": "Comixology (Amazon)",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.amazon.com/s?k={query}&i=comics-manga",
+    "home_url": "https://comixology.com",
+    "type": "web"
+  },
+  "izneo.com": {
+    "name": "Izneo",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.izneo.com/en/search?term={query}",
+    "home_url": "https://izneo.com",
+    "type": "web"
+  },
+  "comicbookplus.com": {
+    "name": "Comic Book Plus",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://comicbookplus.com/?cbp=search&q={query}",
+    "home_url": "https://comicbookplus.com",
+    "type": "web"
+  },
+  "comicskingdom.com": {
+    "name": "Comics Kingdom",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://comicskingdom.com/search?q={query}",
+    "home_url": "https://comicskingdom.com",
+    "type": "web"
+  },
+  "gocomics.com": {
+    "name": "GoComics",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.gocomics.com/search/results?utf8=%E2%9C%93&terms={query}",
+    "home_url": "https://gocomics.com",
+    "type": "web"
+  },
+  "webtoons.com": {
+    "name": "Webtoons",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.webtoons.com/en/search?keyword={query}",
+    "home_url": "https://webtoons.com",
+    "type": "web"
+  },
+  "tapas.io": {
+    "name": "Tapas",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://tapas.io/search?q={query}",
+    "home_url": "https://tapas.io",
+    "type": "web"
+  },
+  "tappytoon.com": {
+    "name": "Tappytoon",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.tappytoon.com/en/search?queryString={query}",
+    "home_url": "https://tappytoon.com",
+    "type": "web"
+  },
+  "lezhin.com": {
+    "name": "Lezhin Comics",
+    "category": "comics & manga",
+    "legitimate": true,
+    "search_url": "https://www.lezhinus.com/en/search?q={query}",
+    "home_url": "https://lezhin.com",
+    "type": "web"
+  },
+  "internationalchildrensdigitallibrary.org": {
+    "name": "ICDL - Children's Digital Library",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "http://en.childrenslibrary.org/search/simple_search.php?query={query}",
+    "home_url": "https://internationalchildrensdigitallibrary.org",
+    "type": "web"
+  },
+  "storylineonline.net": {
+    "name": "Storyline Online",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://storylineonline.net/?s={query}",
+    "home_url": "https://storylineonline.net",
+    "type": "web"
+  },
+  "freekidsbooks.org": {
+    "name": "Free Kids Books",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://freekidsbooks.org/?s={query}",
+    "home_url": "https://freekidsbooks.org",
+    "type": "web"
+  },
+  "oxfordowl.co.uk": {
+    "name": "Oxford Owl",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.oxfordowl.co.uk/?s={query}",
+    "home_url": "https://oxfordowl.co.uk",
+    "type": "web"
+  },
+  "readingrockets.org": {
+    "name": "Reading Rockets",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.readingrockets.org/search?search_api_views_fulltext={query}",
+    "home_url": "https://readingrockets.org",
+    "type": "web"
+  },
+  "epicbooks.com": {
+    "name": "Epic! Kids Books",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.getepic.com/search?query={query}",
+    "home_url": "https://epicbooks.com",
+    "type": "web"
+  },
+  "scholastic.com": {
+    "name": "Scholastic",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.scholastic.com/home/search-results.html?query={query}",
+    "home_url": "https://scholastic.com",
+    "type": "web"
+  },
+  "worldofdavidwalliams.com": {
+    "name": "World of David Walliams",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.worldofdavidwalliams.com/?s={query}",
+    "home_url": "https://worldofdavidwalliams.com",
+    "type": "web"
+  },
+  "seussville.com": {
+    "name": "Seussville",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.seussville.com/?s={query}",
+    "home_url": "https://seussville.com",
+    "type": "web"
+  },
+  "childrenslibrary.org": {
+    "name": "Children's Library",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "http://www.childrenslibrary.org/search?q={query}",
+    "home_url": "https://childrenslibrary.org",
+    "type": "web"
+  },
+  "magickeys.com": {
+    "name": "Magic Keys Children Books",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "http://www.magickeys.com/books/search?q={query}",
+    "home_url": "https://magickeys.com",
+    "type": "web"
+  },
+  "kidsbookseries.com": {
+    "name": "Kids Book Series",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://kidsbookseries.com/search/{query}",
+    "home_url": "https://kidsbookseries.com",
+    "type": "web"
+  },
+  "storyberries.com": {
+    "name": "Storyberries",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://www.storyberries.com/?s={query}",
+    "home_url": "https://storyberries.com",
+    "type": "web"
+  },
+  "booksforkidsonline.com": {
+    "name": "Books For Kids Online",
+    "category": "children's books",
+    "legitimate": true,
+    "search_url": "https://booksforkidsonline.com/?s={query}",
+    "home_url": "https://booksforkidsonline.com",
+    "type": "web"
+  },
+  "poetryfoundation.org": {
+    "name": "Poetry Foundation",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://www.poetryfoundation.org/search?query={query}",
+    "home_url": "https://poetryfoundation.org",
+    "type": "web"
+  },
+  "poets.org": {
+    "name": "Academy of American Poets",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://poets.org/search?keywords={query}",
+    "home_url": "https://poets.org",
+    "type": "web"
+  },
+  "allpoetry.com": {
+    "name": "AllPoetry",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://allpoetry.com/search?query={query}",
+    "home_url": "https://allpoetry.com",
+    "type": "web"
+  },
+  "poemhunter.com": {
+    "name": "PoemHunter",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://www.poemhunter.com/search/?q={query}",
+    "home_url": "https://poemhunter.com",
+    "type": "web"
+  },
+  "poetry.com": {
+    "name": "Poetry.com",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://www.poetry.com/search/{query}",
+    "home_url": "https://poetry.com",
+    "type": "web"
+  },
+  "hellopoetry.com": {
+    "name": "Hello Poetry",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://hellopoetry.com/search/?q={query}",
+    "home_url": "https://hellopoetry.com",
+    "type": "web"
+  },
+  "bartleby.com/poetry": {
+    "name": "Bartleby Poetry Archive",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://www.bartleby.com/search?q={query}",
+    "home_url": "https://bartleby.com",
+    "type": "web"
+  },
+  "poetrysoup.com": {
+    "name": "PoetrySoup",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://www.poetrysoup.com/search/all/{query}",
+    "home_url": "https://poetrysoup.com",
+    "type": "web"
+  },
+  "best-poems.net": {
+    "name": "Best Poems",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "https://best-poems.net/search/{query}",
+    "home_url": "https://best-poems.net",
+    "type": "web"
+  },
+  "famouspoetsandpoems.com": {
+    "name": "Famous Poets and Poems",
+    "category": "poetry",
+    "legitimate": true,
+    "search_url": "http://famouspoetsandpoems.com/search.php?q={query}",
+    "home_url": "https://famouspoetsandpoems.com",
+    "type": "web"
+  },
+  "ccel.org": {
+    "name": "Christian Classics Ethereal Library (CCEL)",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.ccel.org/search/fulltext/{query}",
+    "home_url": "https://ccel.org",
+    "type": "web"
+  },
+  "bible.com": {
+    "name": "YouVersion Bible",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.bible.com/search/bible?q={query}",
+    "home_url": "https://bible.com",
+    "type": "web"
+  },
+  "quran.com": {
+    "name": "Quran.com",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://quran.com/search?q={query}",
+    "home_url": "https://quran.com",
+    "type": "web"
+  },
+  "torahdb.org": {
+    "name": "Torah Database",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://torahdb.org/search?q={query}",
+    "home_url": "https://torahdb.org",
+    "type": "web"
+  },
+  "dharmanet.org": {
+    "name": "DharmaNet",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://dharmanet.org/search.html?q={query}",
+    "home_url": "https://dharmanet.org",
+    "type": "web"
+  },
+  "buddhanet.net": {
+    "name": "BuddhaNet",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.buddhanet.net/search.htm?q={query}",
+    "home_url": "https://buddhanet.net",
+    "type": "web"
+  },
+  "earlychristianwritings.com": {
+    "name": "Early Christian Writings",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.earlychristianwritings.com/search.html?q={query}",
+    "home_url": "https://earlychristianwritings.com",
+    "type": "web"
+  },
+  "newadvent.org": {
+    "name": "New Advent Catholic Encyclopedia",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.newadvent.org/utility/search.htm?safe=active&cx=000299817170865749242%3Abxvg-xydyna&q={query}",
+    "home_url": "https://newadvent.org",
+    "type": "web"
+  },
+  "tanakh.org": {
+    "name": "Tanakh Online",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.tanakh.org/search?q={query}",
+    "home_url": "https://tanakh.org",
+    "type": "web"
+  },
+  "hindubooks.org": {
+    "name": "Hindu Books",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.hindubooks.org/?s={query}",
+    "home_url": "https://hindubooks.org",
+    "type": "web"
+  },
+  "vedabase.io": {
+    "name": "Vedabase (Bhaktivedanta)",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://vedabase.io/en/search/?query={query}",
+    "home_url": "https://vedabase.io",
+    "type": "web"
+  },
+  "iskconbooks.org": {
+    "name": "ISKCON Books",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.iskconbooks.org/?s={query}",
+    "home_url": "https://iskconbooks.org",
+    "type": "web"
+  },
+  "sriaurobindoashram.org": {
+    "name": "Sri Aurobindo Ashram Library",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.sriaurobindoashram.org/search.php?query={query}",
+    "home_url": "https://sriaurobindoashram.org",
+    "type": "web"
+  },
+  "wisdomlib.org": {
+    "name": "Wisdom Library",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.wisdomlib.org/search?q={query}",
+    "home_url": "https://wisdomlib.org",
+    "type": "web"
+  },
+  "gita-society.com": {
+    "name": "Gita Society",
+    "category": "religious & philosophical",
+    "legitimate": true,
+    "search_url": "https://www.gita-society.com/?s={query}",
+    "home_url": "https://gita-society.com",
+    "type": "web"
+  },
+  "oreilly.com": {
+    "name": "O'Reilly Media",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://www.oreilly.com/search/?query={query}",
+    "home_url": "https://oreilly.com",
+    "type": "web"
+  },
+  "manning.com": {
+    "name": "Manning Publications",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://www.manning.com/search?q={query}",
+    "home_url": "https://manning.com",
+    "type": "web"
+  },
+  "packtpub.com": {
+    "name": "Packt Publishing",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://www.packtpub.com/search?query={query}",
+    "home_url": "https://packtpub.com",
+    "type": "web"
+  },
+  "nostarch.com": {
+    "name": "No Starch Press",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://nostarch.com/search/{query}",
+    "home_url": "https://nostarch.com",
+    "type": "web"
+  },
+  "apress.com": {
+    "name": "Apress",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://www.apress.com/gp/search?query={query}",
+    "home_url": "https://apress.com",
+    "type": "web"
+  },
+  "pragprog.com": {
+    "name": "The Pragmatic Bookshelf",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://pragprog.com/search/?q={query}",
+    "home_url": "https://pragprog.com",
+    "type": "web"
+  },
+  "leanpub.com": {
+    "name": "Leanpub",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://leanpub.com/bookstore?search={query}",
+    "home_url": "https://leanpub.com",
+    "type": "web"
+  },
+  "freecomputerbooks.com": {
+    "name": "Free Computer Books",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://freecomputerbooks.com/search.html?q={query}",
+    "home_url": "https://freecomputerbooks.com",
+    "type": "web"
+  },
+  "programmingbooks.io": {
+    "name": "ProgrammingBooks.io",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://programmingbooks.io/?s={query}",
+    "home_url": "https://programmingbooks.io",
+    "type": "web"
+  },
+  "ebookee.com": {
+    "name": "eBookee",
+    "category": "technical & programming",
+    "legitimate": false,
+    "search_url": "https://ebookee.com/search.php?q={query}",
+    "home_url": "https://ebookee.com",
+    "type": "web"
+  },
+  "it-ebooks.info": {
+    "name": "IT eBooks Archive",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://it-ebooks.info/search/?q={query}",
+    "home_url": "https://it-ebooks.info",
+    "type": "web"
+  },
+  "computer-books.us": {
+    "name": "Computer Books US",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "http://www.computer-books.us/search.php?q={query}",
+    "home_url": "https://computer-books.us",
+    "type": "web"
+  },
+  "allitebooks.in": {
+    "name": "All IT eBooks",
+    "category": "technical & programming",
+    "legitimate": false,
+    "search_url": "https://allitebooks.in/?s={query}",
+    "home_url": "https://allitebooks.in",
+    "type": "web"
+  },
+  "bookflare.net": {
+    "name": "BookFlare Tech",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://bookflare.net/?s={query}",
+    "home_url": "https://bookflare.net",
+    "type": "web"
+  },
+  "techbooksforfree.com": {
+    "name": "Tech Books For Free",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "http://www.techbooksforfree.com/search?q={query}",
+    "home_url": "https://techbooksforfree.com",
+    "type": "web"
+  },
+  "syncfusion.com/succinctly": {
+    "name": "Syncfusion Succinctly Series",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://www.syncfusion.com/succinctly-free-ebooks?search={query}",
+    "home_url": "https://syncfusion.com",
+    "type": "web"
+  },
+  "goalkicker.com": {
+    "name": "GoalKicker Programming Notes",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://goalkicker.com/",
+    "home_url": "https://goalkicker.com",
+    "type": "web"
+  },
+  "riptutorial.com": {
+    "name": "RIP Tutorial Books",
+    "category": "technical & programming",
+    "legitimate": true,
+    "search_url": "https://riptutorial.com/",
+    "home_url": "https://riptutorial.com",
+    "type": "web"
+  },
+  "blinkist.com": {
+    "name": "Blinkist",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.blinkist.com/en/search?q={query}",
+    "home_url": "https://blinkist.com",
+    "type": "web"
+  },
+  "getabstract.com": {
+    "name": "getAbstract",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.getabstract.com/en/search?query={query}",
+    "home_url": "https://getabstract.com",
+    "type": "web"
+  },
+  "sparknotes.com": {
+    "name": "SparkNotes",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.sparknotes.com/search?q={query}",
+    "home_url": "https://sparknotes.com",
+    "type": "web"
+  },
+  "shortform.com": {
+    "name": "Shortform Book Guides",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.shortform.com/search?q={query}",
+    "home_url": "https://shortform.com",
+    "type": "web"
+  },
+  "businessbookreview.com": {
+    "name": "Business Book Review",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.businessbookreview.com/search?q={query}",
+    "home_url": "https://businessbookreview.com",
+    "type": "web"
+  },
+  "12min.com": {
+    "name": "12min Microbooks",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://12min.com/en/search?q={query}",
+    "home_url": "https://12min.com",
+    "type": "web"
+  },
+  "headway.app": {
+    "name": "Headway App",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://makeheadway.com/search?q={query}",
+    "home_url": "https://headway.app",
+    "type": "web"
+  },
+  "actionablebooks.com": {
+    "name": "Actionable Books",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://www.actionablebooks.com/?s={query}",
+    "home_url": "https://actionablebooks.com",
+    "type": "web"
+  },
+  "fourminutebooks.com": {
+    "name": "Four Minute Books",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "https://fourminutebooks.com/?s={query}",
+    "home_url": "https://fourminutebooks.com",
+    "type": "web"
+  },
+  "wikisummaries.org": {
+    "name": "WikiSummaries",
+    "category": "self-help & business",
+    "legitimate": true,
+    "search_url": "http://www.wikisummaries.org/index.php?title=Special%3ASearch&search={query}",
+    "home_url": "https://wikisummaries.org",
+    "type": "web"
+  },
+  "elejandria.com": {
+    "name": "Elejandría (Spanish PD)",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "https://www.elejandria.com/buscar?q={query}",
+    "home_url": "https://elejandria.com",
+    "type": "web"
+  },
+  "freeditorial.com": {
+    "name": "Freeditorial Spanish",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "https://freeditorial.com/es/books/search?q={query}",
+    "home_url": "https://freeditorial.com",
+    "type": "web"
+  },
+  "biblioteca.org.ar": {
+    "name": "Biblioteca Digital Argentina",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "http://www.biblioteca.org.ar/catalogo.asp?texto={query}",
+    "home_url": "https://biblioteca.org.ar",
+    "type": "web"
+  },
+  "cervantesvirtual.com": {
+    "name": "Biblioteca Virtual Miguel de Cervantes",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "https://www.cervantesvirtual.com/buscador/?q={query}",
+    "home_url": "https://cervantesvirtual.com",
+    "type": "web"
+  },
+  "lecturalia.com": {
+    "name": "Lecturalia",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "https://www.lecturalia.com/buscar?q={query}",
+    "home_url": "https://lecturalia.com",
+    "type": "web"
+  },
+  "epublibre.org": {
+    "name": "EpubLibre",
+    "category": "regional - spanish",
+    "legitimate": false,
+    "search_url": "https://www.epublibre.org/catalogo/index/0/0/0/0/{query}",
+    "home_url": "https://epublibre.org",
+    "type": "web"
+  },
+  "ebiblioteca.org": {
+    "name": "eBiblioteca",
+    "category": "regional - spanish",
+    "legitimate": false,
+    "search_url": "https://ebiblioteca.org/?/buscar/{query}",
+    "home_url": "https://ebiblioteca.org",
+    "type": "web"
+  },
+  "lelibros.online": {
+    "name": "LeLibros",
+    "category": "regional - spanish",
+    "legitimate": false,
+    "search_url": "https://lelibros.online/?s={query}",
+    "home_url": "https://lelibros.online",
+    "type": "web"
+  },
+  "holaebook.com": {
+    "name": "HolaEbook",
+    "category": "regional - spanish",
+    "legitimate": false,
+    "search_url": "https://holaebook.com/?s={query}",
+    "home_url": "https://holaebook.com",
+    "type": "web"
+  },
+  "librodot.com": {
+    "name": "LibroDot",
+    "category": "regional - spanish",
+    "legitimate": true,
+    "search_url": "https://librodot.com/?s={query}",
+    "home_url": "https://librodot.com",
+    "type": "web"
+  },
+  "dominiopublico.gov.br": {
+    "name": "Domínio Público Brasil",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "http://www.dominiopublico.gov.br/pesquisa/PesquisaObraForm.do?select_action=&co_autor=&no_autor=&co_categoria=&co_idioma=&nome_obra={query}",
+    "home_url": "https://dominiopublico.gov.br",
+    "type": "web"
+  },
+  "ebooksbrasil.org": {
+    "name": "eBooksBrasil",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "http://www.ebooksbrasil.org/busca.html?q={query}",
+    "home_url": "https://ebooksbrasil.org",
+    "type": "web"
+  },
+  "luso-livros.net": {
+    "name": "Luso Livros",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "https://www.luso-livros.net/?s={query}",
+    "home_url": "https://luso-livros.net",
+    "type": "web"
+  },
+  "skoob.com.br": {
+    "name": "Skoob",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "https://www.skoob.com.br/livro/lista/busca:{query}",
+    "home_url": "https://skoob.com.br",
+    "type": "web"
+  },
+  "biblioteca-digital.pt": {
+    "name": "Biblioteca Nacional Digital Portugal",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "http://purl.pt/index/geral/PT/pesquisa.html?query={query}",
+    "home_url": "https://biblioteca-digital.pt",
+    "type": "web"
+  },
+  "baixelivros.com.br": {
+    "name": "Baixe Livros",
+    "category": "regional - portuguese",
+    "legitimate": true,
+    "search_url": "https://www.baixelivros.com.br/?s={query}",
+    "home_url": "https://baixelivros.com.br",
+    "type": "web"
+  },
+  "lelivros.love": {
+    "name": "Le Livros BR",
+    "category": "regional - portuguese",
+    "legitimate": false,
+    "search_url": "https://lelivros.love/?s={query}",
+    "home_url": "https://lelivros.love",
+    "type": "web"
+  },
+  "ebooksgratuits.com": {
+    "name": "Ebooks Gratuits",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://www.ebooksgratuits.com/search.php?q={query}",
+    "home_url": "https://ebooksgratuits.com",
+    "type": "web"
+  },
+  "atramenta.net": {
+    "name": "Atramenta",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://www.atramenta.net/search/?q={query}",
+    "home_url": "https://atramenta.net",
+    "type": "web"
+  },
+  "bibebook.com": {
+    "name": "Bibebook",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://www.bibebook.com/search/node/{query}",
+    "home_url": "https://bibebook.com",
+    "type": "web"
+  },
+  "ligaros.fr": {
+    "name": "Ligaros",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://ligaros.fr/?s={query}",
+    "home_url": "https://ligaros.fr",
+    "type": "web"
+  },
+  "beq.ebooksgratuits.com": {
+    "name": "Bibliothèque Électronique du Québec",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://beq.ebooksgratuits.com/search.php?q={query}",
+    "home_url": "https://beq.ebooksgratuits.com",
+    "type": "web"
+  },
+  "livreslib.com": {
+    "name": "LivresLib",
+    "category": "regional - french",
+    "legitimate": true,
+    "search_url": "https://www.livreslib.com/?s={query}",
+    "home_url": "https://livreslib.com",
+    "type": "web"
+  },
+  "vosbooks.me": {
+    "name": "Vosbooks",
+    "category": "regional - french",
+    "legitimate": false,
+    "search_url": "https://vosbooks.me/?s={query}",
+    "home_url": "https://vosbooks.me",
+    "type": "web"
+  },
+  "fourtoutici.click": {
+    "name": "Fourtoutici",
+    "category": "regional - french",
+    "legitimate": false,
+    "search_url": "https://fourtoutici.click/search.php?q={query}",
+    "home_url": "https://fourtoutici.click",
+    "type": "web"
+  },
+  "projekt-gutenberg.org": {
+    "name": "Projekt Gutenberg DE",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "https://www.projekt-gutenberg.org/info/suche.html?q={query}",
+    "home_url": "https://projekt-gutenberg.org",
+    "type": "web"
+  },
+  "zvab.com": {
+    "name": "ZVAB (Zentrales Verzeichnis Antiquarischer Bücher)",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "https://www.zvab.com/servlet/SearchResults?kn={query}",
+    "home_url": "https://zvab.com",
+    "type": "web"
+  },
+  "gutenberg.spiegel.de": {
+    "name": "Gutenberg Spiegel DE",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "https://www.spiegel.de/kultur/literatur/?q={query}",
+    "home_url": "https://gutenberg.spiegel.de",
+    "type": "web"
+  },
+  "zeno.org": {
+    "name": "Zeno.org Volltextbibliothek",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "http://www.zeno.org/Zeno/0/Suche?q={query}",
+    "home_url": "https://zeno.org",
+    "type": "web"
+  },
+  "onleihe.de": {
+    "name": "Onleihe",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "https://www.onleihe.de/search?q={query}",
+    "home_url": "https://onleihe.de",
+    "type": "web"
+  },
+  "bookrix.de": {
+    "name": "BookRix DE",
+    "category": "regional - german",
+    "legitimate": true,
+    "search_url": "https://www.bookrix.de/search;keywords:{query}.html",
+    "home_url": "https://bookrix.de",
+    "type": "web"
+  },
+  "dokumen.de": {
+    "name": "Dokumen DE",
+    "category": "regional - german",
+    "legitimate": false,
+    "search_url": "https://dokumen.pub/search/{query}.html",
+    "home_url": "https://dokumen.de",
+    "type": "web"
+  },
+  "liberliber.it": {
+    "name": "Liber Liber",
+    "category": "regional - italian",
+    "legitimate": true,
+    "search_url": "https://www.liberliber.it/?s={query}",
+    "home_url": "https://liberliber.it",
+    "type": "web"
+  },
+  "atuttascuola.it": {
+    "name": "Atuttascuola",
+    "category": "regional - italian",
+    "legitimate": true,
+    "search_url": "https://www.atuttascuola.it/?s={query}",
+    "home_url": "https://atuttascuola.it",
+    "type": "web"
+  },
+  "bibliotecaitaliana.it": {
+    "name": "Biblioteca Italiana",
+    "category": "regional - italian",
+    "legitimate": true,
+    "search_url": "http://www.bibliotecaitaliana.it/search?q={query}",
+    "home_url": "https://bibliotecaitaliana.it",
+    "type": "web"
+  },
+  "feedbooks.it": {
+    "name": "Feedbooks IT",
+    "category": "regional - italian",
+    "legitimate": true,
+    "search_url": "https://www.feedbooks.com/it/search?query={query}",
+    "home_url": "https://feedbooks.it",
+    "type": "web"
+  },
+  "letteraturaitaliana.net": {
+    "name": "Letteratura Italiana",
+    "category": "regional - italian",
+    "legitimate": true,
+    "search_url": "http://www.letteraturaitaliana.net/opere/search.html?q={query}",
+    "home_url": "https://letteraturaitaliana.net",
+    "type": "web"
+  },
+  "qidian.com": {
+    "name": "Qidian",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://www.qidian.com/so/{query}.html",
+    "home_url": "https://qidian.com",
+    "type": "web"
+  },
+  "zongheng.com": {
+    "name": "Zongheng",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://search.zongheng.com/s?keyword={query}",
+    "home_url": "https://zongheng.com",
+    "type": "web"
+  },
+  "jjwxc.net": {
+    "name": "JJWXC (Jinjiang)",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://www.jjwxc.net/search.php?kw={query}",
+    "home_url": "https://jjwxc.net",
+    "type": "web"
+  },
+  "ptt.cc": {
+    "name": "PTT Novel Boards",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://www.google.com/search?q=site:ptt.cc+CFantasy+{query}",
+    "home_url": "https://ptt.cc",
+    "type": "web"
+  },
+  "readnovel.com": {
+    "name": "ReadNovel China",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://www.readnovel.com/search?kw={query}",
+    "home_url": "https://readnovel.com",
+    "type": "web"
+  },
+  "99lib.net": {
+    "name": "99Lib",
+    "category": "regional - chinese",
+    "legitimate": false,
+    "search_url": "https://www.99lib.net/book/search.php?type=all&word={query}",
+    "home_url": "https://99lib.net",
+    "type": "web"
+  },
+  "duokan.com": {
+    "name": "DuoKan Ebooks",
+    "category": "regional - chinese",
+    "legitimate": true,
+    "search_url": "https://www.duokan.com/search/{query}",
+    "home_url": "https://duokan.com",
+    "type": "web"
+  },
+  "zlibrary.cn": {
+    "name": "Z-Library China",
+    "category": "regional - chinese",
+    "legitimate": false,
+    "search_url": "https://zlibrary.cn/s/{query}",
+    "home_url": "https://zlibrary.cn",
+    "type": "web"
+  },
+  "biquge.tv": {
+    "name": "Biquge",
+    "category": "regional - chinese",
+    "legitimate": false,
+    "search_url": "https://www.biquge.tv/modules/article/search.php?searchkey={query}",
+    "home_url": "https://biquge.tv",
+    "type": "web"
+  },
+  "sto520.com": {
+    "name": "Sto520",
+    "category": "regional - chinese",
+    "legitimate": false,
+    "search_url": "https://www.sto520.com/s/{query}",
+    "home_url": "https://sto520.com",
+    "type": "web"
+  },
+  "shubaow.net": {
+    "name": "Shubaow",
+    "category": "regional - chinese",
+    "legitimate": false,
+    "search_url": "https://www.shubaow.net/search/?searchkey={query}",
+    "home_url": "https://shubaow.net",
+    "type": "web"
+  },
+  "aozora.gr.jp": {
+    "name": "Aozora Bunko (Public Domain)",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://www.aozora.gr.jp/index_pages/search?query={query}",
+    "home_url": "https://aozora.gr.jp",
+    "type": "web"
+  },
+  "syosetu.com": {
+    "name": "Shousetsuka ni Narou",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://yomou.syosetu.com/search.php?word={query}",
+    "home_url": "https://syosetu.com",
+    "type": "web"
+  },
+  "kakuyomu.jp": {
+    "name": "Kakuyomu",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://kakuyomu.jp/search?q={query}",
+    "home_url": "https://kakuyomu.jp",
+    "type": "web"
+  },
+  "alphapolis.co.jp": {
+    "name": "Alphapolis",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://www.alphapolis.co.jp/novel/search?query={query}",
+    "home_url": "https://alphapolis.co.jp",
+    "type": "web"
+  },
+  "hameln.syosetu.com": {
+    "name": "Hameln Japanese Novels",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://syosetu.org/search/?word={query}",
+    "home_url": "https://hameln.syosetu.com",
+    "type": "web"
+  },
+  "novel18.syosetu.com": {
+    "name": "Nocturne Novels",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://novel18.syosetu.com/search.php?word={query}",
+    "home_url": "https://novel18.syosetu.com",
+    "type": "web"
+  },
+  "bookwalker.jp": {
+    "name": "BookWalker JP",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://bookwalker.jp/search/?q={query}",
+    "home_url": "https://bookwalker.jp",
+    "type": "web"
+  },
+  "ebookjapan.yahoo.co.jp": {
+    "name": "eBookJapan",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://ebookjapan.yahoo.co.jp/search/?q={query}",
+    "home_url": "https://ebookjapan.yahoo.co.jp",
+    "type": "web"
+  },
+  "cmoa.jp": {
+    "name": "Comic Cmoa JP",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://www.cmoa.jp/search/result/?header_word={query}",
+    "home_url": "https://cmoa.jp",
+    "type": "web"
+  },
+  "renta.papy.co.jp": {
+    "name": "Renta JP",
+    "category": "regional - japanese",
+    "legitimate": true,
+    "search_url": "https://renta.papy.co.jp/renta/sc/frm/search.jsp?word={query}",
+    "home_url": "https://renta.papy.co.jp",
+    "type": "web"
+  },
+  "ridibooks.com": {
+    "name": "RidiBooks",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://ridibooks.com/search?q={query}",
+    "home_url": "https://ridibooks.com",
+    "type": "web"
+  },
+  "munpia.com": {
+    "name": "Munpia",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://www.munpia.com/page/search?keyword={query}",
+    "home_url": "https://munpia.com",
+    "type": "web"
+  },
+  "novelpia.com": {
+    "name": "Novelpia",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://novelpia.com/search/{query}",
+    "home_url": "https://novelpia.com",
+    "type": "web"
+  },
+  "kyobobook.co.kr": {
+    "name": "Kyobo Book Centre",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://search.kyobobook.co.kr/search?keyword={query}",
+    "home_url": "https://kyobobook.co.kr",
+    "type": "web"
+  },
+  "yes24.com": {
+    "name": "Yes24",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://www.yes24.com/Product/Search?domain=ALL&query={query}",
+    "home_url": "https://yes24.com",
+    "type": "web"
+  },
+  "joara.com": {
+    "name": "Joara",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://www.joara.com/search/search_result.html?search_type=all&search_text={query}",
+    "home_url": "https://joara.com",
+    "type": "web"
+  },
+  "aladin.co.kr": {
+    "name": "Aladin Korea",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={query}",
+    "home_url": "https://aladin.co.kr",
+    "type": "web"
+  },
+  "kakaopage.com": {
+    "name": "KakaoPage",
+    "category": "regional - korean",
+    "legitimate": true,
+    "search_url": "https://page.kakao.com/search/result?word={query}",
+    "home_url": "https://kakaopage.com",
+    "type": "web"
+  },
+  "shamela.ws": {
+    "name": "Al-Maktaba Al-Shamela",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://shamela.ws/search?q={query}",
+    "home_url": "https://shamela.ws",
+    "type": "web"
+  },
+  "waqfeya.net": {
+    "name": "Al-Waqfeya Library",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://waqfeya.net/search.php?q={query}",
+    "home_url": "https://waqfeya.net",
+    "type": "web"
+  },
+  "noor-book.com": {
+    "name": "Noor Book",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://www.noor-book.com/en/search/{query}",
+    "home_url": "https://noor-book.com",
+    "type": "web"
+  },
+  "hindawi.org": {
+    "name": "Hindawi Foundation (Arabic Books)",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://www.hindawi.org/books/search/{query}/",
+    "home_url": "https://hindawi.org",
+    "type": "web"
+  },
+  "kotobati.com": {
+    "name": "Kotobati",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://www.kotobati.com/search?q={query}",
+    "home_url": "https://kotobati.com",
+    "type": "web"
+  },
+  "arabicbookshop.net": {
+    "name": "Arabic Bookshop",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://www.arabicbookshop.net/search/{query}",
+    "home_url": "https://arabicbookshop.net",
+    "type": "web"
+  },
+  "alfeker.net": {
+    "name": "Al-Feker Islamic Library",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "http://alfeker.net/search.php?q={query}",
+    "home_url": "https://alfeker.net",
+    "type": "web"
+  },
+  "neelwafurat.com": {
+    "name": "Neel wa Furat",
+    "category": "regional - arabic",
+    "legitimate": true,
+    "search_url": "https://www.neelwafurat.com/search.aspx?search={query}",
+    "home_url": "https://neelwafurat.com",
+    "type": "web"
+  },
+  "rekhta.org": {
+    "name": "Rekhta Urdu E-Books",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "https://www.rekhta.org/ebooks?keyword={query}",
+    "home_url": "https://rekhta.org",
+    "type": "web"
+  },
+  "kitabosunnat.com": {
+    "name": "KitaboSunnat Urdu Library",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "https://kitabosunnat.com/search?q={query}",
+    "home_url": "https://kitabosunnat.com",
+    "type": "web"
+  },
+  "urducentre.com": {
+    "name": "Urdu Centre",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "https://urducentre.com/?s={query}",
+    "home_url": "https://urducentre.com",
+    "type": "web"
+  },
+  "iqbalcyberlibrary.net": {
+    "name": "Iqbal Cyber Library",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "http://www.iqbalcyberlibrary.net/search.php?q={query}",
+    "home_url": "https://iqbalcyberlibrary.net",
+    "type": "web"
+  },
+  "urdupoint.com/books": {
+    "name": "UrduPoint Books",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "https://www.urdupoint.com/books/search.php?q={query}",
+    "home_url": "https://urdupoint.com",
+    "type": "web"
+  },
+  "punjnud.com": {
+    "name": "Punjnud Urdu Library",
+    "category": "regional - urdu",
+    "legitimate": true,
+    "search_url": "https://www.punjnud.com/search.aspx?q={query}",
+    "home_url": "https://punjnud.com",
+    "type": "web"
+  },
+  "ebanglalibrary.com": {
+    "name": "E-Bangla Library",
+    "category": "regional - bengali",
+    "legitimate": true,
+    "search_url": "https://ebanglalibrary.com/?s={query}",
+    "home_url": "https://ebanglalibrary.com",
+    "type": "web"
+  },
+  "amarboi.com": {
+    "name": "Amar Boi",
+    "category": "regional - bengali",
+    "legitimate": true,
+    "search_url": "https://amarboi.com/?s={query}",
+    "home_url": "https://amarboi.com",
+    "type": "web"
+  },
+  "boierhaat.com": {
+    "name": "Boier Haat",
+    "category": "regional - bengali",
+    "legitimate": true,
+    "search_url": "https://boierhaat.com/?s={query}",
+    "home_url": "https://boierhaat.com",
+    "type": "web"
+  },
+  "rokomari.com": {
+    "name": "Rokomari Books",
+    "category": "regional - bengali",
+    "legitimate": true,
+    "search_url": "https://www.rokomari.com/book/search?term={query}",
+    "home_url": "https://rokomari.com",
+    "type": "web"
+  },
+  "banglabooks.in": {
+    "name": "Bangla Books PDF",
+    "category": "regional - bengali",
+    "legitimate": true,
+    "search_url": "https://banglabooks.in/?s={query}",
+    "home_url": "https://banglabooks.in",
+    "type": "web"
+  },
+  "tamilvu.org": {
+    "name": "Tamil Virtual Academy",
+    "category": "regional - tamil",
+    "legitimate": true,
+    "search_url": "http://www.tamilvu.org/library/search.php?q={query}",
+    "home_url": "https://tamilvu.org",
+    "type": "web"
+  },
+  "projectmadurai.org": {
+    "name": "Project Madurai (Tamil PD)",
+    "category": "regional - tamil",
+    "legitimate": true,
+    "search_url": "https://projectmadurai.org/search.php?q={query}",
+    "home_url": "https://projectmadurai.org",
+    "type": "web"
+  },
+  "tamildigitallibrary.in": {
+    "name": "Tamil Digital Library",
+    "category": "regional - tamil",
+    "legitimate": true,
+    "search_url": "http://tamildigitallibrary.in/search?q={query}",
+    "home_url": "https://tamildigitallibrary.in",
+    "type": "web"
+  },
+  "noolaham.org": {
+    "name": "Noolaham Digital Archive",
+    "category": "regional - tamil",
+    "legitimate": true,
+    "search_url": "http://noolaham.org/wiki/index.php?search={query}",
+    "home_url": "https://noolaham.org",
+    "type": "web"
+  },
+  "tamilbrahmins.com/books": {
+    "name": "Tamil Heritage Books",
+    "category": "regional - tamil",
+    "legitimate": true,
+    "search_url": "https://tamilbrahmins.com/search?q={query}",
+    "home_url": "https://tamilbrahmins.com",
+    "type": "web"
+  },
+  "kitapyurdu.com": {
+    "name": "Kitapyurdu",
+    "category": "regional - turkish",
+    "legitimate": true,
+    "search_url": "https://www.kitapyurdu.com/index.php?route=product/search&filter_name={query}",
+    "home_url": "https://kitapyurdu.com",
+    "type": "web"
+  },
+  "idefix.com": {
+    "name": "Idefix",
+    "category": "regional - turkish",
+    "legitimate": true,
+    "search_url": "https://www.idefix.com/search/?q={query}",
+    "home_url": "https://idefix.com",
+    "type": "web"
+  },
+  "dr.com.tr": {
+    "name": "D&R Turkey",
+    "category": "regional - turkish",
+    "legitimate": true,
+    "search_url": "https://www.dr.com.tr/search?q={query}",
+    "home_url": "https://dr.com.tr",
+    "type": "web"
+  },
+  "babil.com": {
+    "name": "Babil Turkey",
+    "category": "regional - turkish",
+    "legitimate": true,
+    "search_url": "https://www.babil.com/arama?q={query}",
+    "home_url": "https://babil.com",
+    "type": "web"
+  },
+  "bkmkitap.com": {
+    "name": "BKM Kitap",
+    "category": "regional - turkish",
+    "legitimate": true,
+    "search_url": "https://www.bkmkitap.com/arama?q={query}",
+    "home_url": "https://bkmkitap.com",
+    "type": "web"
+  },
+  "wolnelektury.pl": {
+    "name": "Wolne Lektury (Polish PD)",
+    "category": "regional - polish",
+    "legitimate": true,
+    "search_url": "https://wolnelektury.pl/katalog/szukaj/?q={query}",
+    "home_url": "https://wolnelektury.pl",
+    "type": "web"
+  },
+  "e-biblioteka.com": {
+    "name": "E-Biblioteka Polska",
+    "category": "regional - polish",
+    "legitimate": true,
+    "search_url": "https://e-biblioteka.com/?s={query}",
+    "home_url": "https://e-biblioteka.com",
+    "type": "web"
+  },
+  "legimi.pl": {
+    "name": "Legimi",
+    "category": "regional - polish",
+    "legitimate": true,
+    "search_url": "https://www.legimi.pl/szukaj/?q={query}",
+    "home_url": "https://legimi.pl",
+    "type": "web"
+  },
+  "empik.com": {
+    "name": "Empik Ebooks",
+    "category": "regional - polish",
+    "legitimate": true,
+    "search_url": "https://www.empik.com/szukaj/produkt?q={query}",
+    "home_url": "https://empik.com",
+    "type": "web"
+  },
+  "woblink.com": {
+    "name": "Woblink",
+    "category": "regional - polish",
+    "legitimate": true,
+    "search_url": "https://woblink.com/szukaj?q={query}",
+    "home_url": "https://woblink.com",
+    "type": "web"
+  },
+  "dbnl.org": {
+    "name": "Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)",
+    "category": "regional - dutch",
+    "legitimate": true,
+    "search_url": "https://www.dbnl.org/zoeken/zoeken.php?q={query}",
+    "home_url": "https://dbnl.org",
+    "type": "web"
+  },
+  "ebooks.nl": {
+    "name": "eBooks.nl",
+    "category": "regional - dutch",
+    "legitimate": true,
+    "search_url": "https://www.ebooks.nl/zoeken?q={query}",
+    "home_url": "https://ebooks.nl",
+    "type": "web"
+  },
+  "bol.com/nl/ebooks": {
+    "name": "Bol.com Ebooks",
+    "category": "regional - dutch",
+    "legitimate": true,
+    "search_url": "https://www.bol.com/nl/nl/s/?searchtext={query}",
+    "home_url": "https://bol.com",
+    "type": "web"
+  },
+  "kobo.nl": {
+    "name": "Kobo Nederland",
+    "category": "regional - dutch",
+    "legitimate": true,
+    "search_url": "https://www.kobo.com/nl/nl/search?query={query}",
+    "home_url": "https://kobo.nl",
+    "type": "web"
+  },
+  "bibliotheek.nl": {
+    "name": "De Online Bibliotheek",
+    "category": "regional - dutch",
+    "legitimate": true,
+    "search_url": "https://www.onlinebibliotheek.nl/zoeken.html?q={query}",
+    "home_url": "https://bibliotheek.nl",
+    "type": "web"
+  },
+  "ganjoor.net": {
+    "name": "Ganjoor (Persian Poetry & Literature)",
+    "category": "regional - persian",
+    "legitimate": true,
+    "search_url": "https://ganjoor.net/index.php?s={query}",
+    "home_url": "https://ganjoor.net",
+    "type": "web"
+  },
+  "iranketab.ir": {
+    "name": "IranKetab",
+    "category": "regional - persian",
+    "legitimate": true,
+    "search_url": "https://www.iranketab.ir/search?q={query}",
+    "home_url": "https://iranketab.ir",
+    "type": "web"
+  },
+  "pdfbook.ir": {
+    "name": "PDFBook IR",
+    "category": "regional - persian",
+    "legitimate": true,
+    "search_url": "https://pdfbook.ir/search/{query}",
+    "home_url": "https://pdfbook.ir",
+    "type": "web"
+  },
+  "fidibo.com": {
+    "name": "Fidibo Persian Ebooks",
+    "category": "regional - persian",
+    "legitimate": true,
+    "search_url": "https://fidibo.com/search?q={query}",
+    "home_url": "https://fidibo.com",
+    "type": "web"
+  },
+  "taaghche.com": {
+    "name": "Taaghche Books",
+    "category": "regional - persian",
+    "legitimate": true,
+    "search_url": "https://taaghche.com/search?query={query}",
+    "home_url": "https://taaghche.com",
+    "type": "web"
+  },
+  "44books.com": {
+    "name": "44Books (Hindi Literature)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://44books.com/?s={query}",
+    "home_url": "https://44books.com",
+    "type": "web"
+  },
+  "tantramantra.in": {
+    "name": "Tantra Mantra In",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://tantramantra.in/?s={query}",
+    "home_url": "https://tantramantra.in",
+    "type": "web"
+  },
+  "hindipdffile.com": {
+    "name": "Hindi PDF File",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://hindipdffile.com/?s={query}",
+    "home_url": "https://hindipdffile.com",
+    "type": "web"
+  },
+  "hindisahity.com": {
+    "name": "Hindi Sahitya",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://hindisahity.com/?s={query}",
+    "home_url": "https://hindisahity.com",
+    "type": "web"
+  },
+  "pustakalay.com": {
+    "name": "Pustakalay (Hindi Books)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://pustakalay.com/?s={query}",
+    "home_url": "https://pustakalay.com",
+    "type": "web"
+  },
+  "hindibookslibrary.com": {
+    "name": "Hindi Books Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://hindibookslibrary.com/?s={query}",
+    "home_url": "https://hindibookslibrary.com",
+    "type": "web"
+  },
+  "gyanibook.com": {
+    "name": "Gyani Book",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://gyanibook.com/?s={query}",
+    "home_url": "https://gyanibook.com",
+    "type": "web"
+  },
+  "bhagwatkathamrit.com": {
+    "name": "Bhagwat Kathamrit",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://bhagwatkathamrit.com/?s={query}",
+    "home_url": "https://bhagwatkathamrit.com",
+    "type": "web"
+  },
+  "shabdankan.com": {
+    "name": "Shabdankan",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://shabdankan.com/?s={query}",
+    "home_url": "https://shabdankan.com",
+    "type": "web"
+  },
+  "hindustanibooks.org": {
+    "name": "Hindustani Books",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://hindustanibooks.org/?s={query}",
+    "home_url": "https://hindustanibooks.org",
+    "type": "web"
+  },
+  "matrubharti.com": {
+    "name": "Matrubharti",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://www.matrubharti.com/search?q={query}",
+    "home_url": "https://matrubharti.com",
+    "type": "web"
+  },
+  "pratilipi.com": {
+    "name": "Pratilipi",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://hindi.pratilipi.com/search?q={query}",
+    "home_url": "https://pratilipi.com",
+    "type": "web"
+  },
+  "smriti.com": {
+    "name": "Smriti Hindi Heritage",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "http://www.smriti.com/hindi/?s={query}",
+    "home_url": "https://smriti.com",
+    "type": "web"
+  },
+  "epustakalay.com": {
+    "name": "ePustakalay",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://epustakalay.com/?s={query}",
+    "home_url": "https://epustakalay.com",
+    "type": "web"
+  },
+  "anbooks.co.in": {
+    "name": "AnBooks Hindi",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://anbooks.co.in/?s={query}",
+    "home_url": "https://anbooks.co.in",
+    "type": "web"
+  },
+  "geetapress.org": {
+    "name": "Gita Press Gorakhpur",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://gitapress.org/search?q={query}",
+    "home_url": "https://geetapress.org",
+    "type": "web"
+  },
+  "adhyatmikpustake.com": {
+    "name": "Adhyatmik Pustake",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://adhyatmikpustake.com/?s={query}",
+    "home_url": "https://adhyatmikpustake.com",
+    "type": "web"
+  },
+  "sanskritdocuments.org": {
+    "name": "Sanskrit Documents Archive",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://sanskritdocuments.org/search/?q={query}",
+    "home_url": "https://sanskritdocuments.org",
+    "type": "web"
+  },
+  "dli.ernet.in": {
+    "name": "Digital Library of India (Archive Mirror)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://archive.org/details/digitallibraryindia?query={query}",
+    "home_url": "https://dli.ernet.in",
+    "type": "web"
+  },
+  "ignca.gov.in": {
+    "name": "IGNCA Digital Heritage",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "http://ignca.gov.in/search/?q={query}",
+    "home_url": "https://ignca.gov.in",
+    "type": "web"
+  },
+  "rulit.me": {
+    "name": "RuLit",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://www.rulit.me/books-search?search_type=1&q={query}",
+    "home_url": "https://rulit.me",
+    "type": "web"
+  },
+  "flibusta.is": {
+    "name": "Flibusta",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://flibusta.is/booksearch?ask={query}",
+    "home_url": "https://flibusta.is",
+    "type": "web"
+  },
+  "litres.ru": {
+    "name": "LitRes",
+    "category": "regional - russian",
+    "legitimate": true,
+    "search_url": "https://www.litres.ru/search/?q={query}",
+    "home_url": "https://litres.ru",
+    "type": "web"
+  },
+  "skachatknigi.info": {
+    "name": "SkachatKnigi",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://skachatknigi.info/?s={query}",
+    "home_url": "https://skachatknigi.info",
+    "type": "web"
+  },
+  "e-kniga.org": {
+    "name": "E-Kniga",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://e-kniga.org/index.php?do=search&subaction=search&story={query}",
+    "home_url": "https://e-kniga.org",
+    "type": "web"
+  },
+  "readli.net": {
+    "name": "ReadLi",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://readli.net/search/?q={query}",
+    "home_url": "https://readli.net",
+    "type": "web"
+  },
+  "bookmate.com": {
+    "name": "Bookmate",
+    "category": "regional - russian",
+    "legitimate": true,
+    "search_url": "https://bookmate.com/search/{query}",
+    "home_url": "https://bookmate.com",
+    "type": "web"
+  },
+  "royallib.com": {
+    "name": "RoyalLib",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://royallib.com/search/{query}",
+    "home_url": "https://royallib.com",
+    "type": "web"
+  },
+  "aldebaran.ru": {
+    "name": "Aldebaran",
+    "category": "regional - russian",
+    "legitimate": true,
+    "search_url": "https://aldebaran.ru/pages/biblio_search/?q={query}",
+    "home_url": "https://aldebaran.ru",
+    "type": "web"
+  },
+  "fb2books.info": {
+    "name": "FB2Books",
+    "category": "regional - russian",
+    "legitimate": false,
+    "search_url": "https://fb2books.info/search/{query}",
+    "home_url": "https://fb2books.info",
+    "type": "web"
+  },
+  "govinfo.gov": {
+    "name": "US Government Publishing Office (GovInfo)",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.govinfo.gov/app/search/%7B%22query%22%3A%22{query}%22%7D",
+    "home_url": "https://govinfo.gov",
+    "type": "web"
+  },
+  "legislation.gov.uk": {
+    "name": "UK Legislation Archive",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.legislation.gov.uk/all?title={query}",
+    "home_url": "https://legislation.gov.uk",
+    "type": "web"
+  },
+  "india.gov.in": {
+    "name": "National Portal of India",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.india.gov.in/search/node/{query}",
+    "home_url": "https://india.gov.in",
+    "type": "web"
+  },
+  "nationalarchives.gov.uk": {
+    "name": "The National Archives UK",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://discovery.nationalarchives.gov.uk/results/r?_q={query}",
+    "home_url": "https://nationalarchives.gov.uk",
+    "type": "web"
+  },
+  "digitallibrary.un.org": {
+    "name": "United Nations Digital Library",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://digitallibrary.un.org/search?p={query}",
+    "home_url": "https://digitallibrary.un.org",
+    "type": "web"
+  },
+  "congress.gov": {
+    "name": "Congress.gov",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.congress.gov/search?q={query}",
+    "home_url": "https://congress.gov",
+    "type": "web"
+  },
+  "courtlistener.com": {
+    "name": "CourtListener Free Law Project",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.courtlistener.com/?q={query}",
+    "home_url": "https://courtlistener.com",
+    "type": "web"
+  },
+  "justia.com": {
+    "name": "Justia Law",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://law.justia.com/search?q={query}",
+    "home_url": "https://justia.com",
+    "type": "web"
+  },
+  "findlaw.com": {
+    "name": "FindLaw",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://search.findlaw.com/findlaw/search.html?query={query}",
+    "home_url": "https://findlaw.com",
+    "type": "web"
+  },
+  "un.org/publications": {
+    "name": "UN Publications",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://shop.un.org/search?q={query}",
+    "home_url": "https://un.org",
+    "type": "web"
+  },
+  "who.int/publications": {
+    "name": "World Health Organization Publications",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.who.int/publications/i?search={query}",
+    "home_url": "https://who.int",
+    "type": "web"
+  },
+  "worldbank.org/publications": {
+    "name": "World Bank Open Knowledge",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://openknowledge.worldbank.org/discover?query={query}",
+    "home_url": "https://worldbank.org",
+    "type": "web"
+  },
+  "imf.org/publications": {
+    "name": "IMF eLibrary",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.elibrary.imf.org/search?q={query}",
+    "home_url": "https://imf.org",
+    "type": "web"
+  },
+  "oecd.org/publications": {
+    "name": "OECD iLibrary",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.oecd-ilibrary.org/search?value1={query}",
+    "home_url": "https://oecd.org",
+    "type": "web"
+  },
+  "europarl.europa.eu": {
+    "name": "European Parliament Documents",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.europarl.europa.eu/search/en?q={query}",
+    "home_url": "https://europarl.europa.eu",
+    "type": "web"
+  },
+  "austlii.edu.au": {
+    "name": "AustLII (Australasian Legal Information)",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "http://www.austlii.edu.au/cgi-bin/sinosrch.cgi?query={query}",
+    "home_url": "https://austlii.edu.au",
+    "type": "web"
+  },
+  "canlii.org": {
+    "name": "CanLII (Canadian Legal Information)",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.canlii.org/en/#search/type=decision&text={query}",
+    "home_url": "https://canlii.org",
+    "type": "web"
+  },
+  "saflii.org": {
+    "name": "SAFLII (Southern African Legal)",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "http://www.saflii.org/cgi-bin/sinosrch.cgi?query={query}",
+    "home_url": "https://saflii.org",
+    "type": "web"
+  },
+  "commonlii.org": {
+    "name": "CommonLII (Commonwealth Legal)",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "http://www.commonlii.org/cgi-bin/sinosrch.cgi?query={query}",
+    "home_url": "https://commonlii.org",
+    "type": "web"
+  },
+  "judgments.fedcourt.gov.au": {
+    "name": "Federal Court of Australia",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.judgments.fedcourt.gov.au/search?q={query}",
+    "home_url": "https://judgments.fedcourt.gov.au",
+    "type": "web"
+  },
+  "overdrive.com": {
+    "name": "OverDrive (Library Lending)",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.overdrive.com/search?q={query}",
+    "home_url": "https://overdrive.com",
+    "type": "web"
+  },
+  "libbyapp.com": {
+    "name": "Libby by OverDrive",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://libbyapp.com/search/query-{query}/page-1",
+    "home_url": "https://libbyapp.com",
+    "type": "web"
+  },
+  "hoopladigital.com": {
+    "name": "Hoopla Digital",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.hoopladigital.com/search?q={query}&type=everything",
+    "home_url": "https://hoopladigital.com",
+    "type": "web"
+  },
+  "librarything.com": {
+    "name": "LibraryThing",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.librarything.com/search.php?search={query}",
+    "home_url": "https://librarything.com",
+    "type": "web"
+  },
+  "goodreads.com": {
+    "name": "Goodreads",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.goodreads.com/search?q={query}",
+    "home_url": "https://goodreads.com",
+    "type": "web"
+  },
+  "isbndb.com": {
+    "name": "ISBNdb",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://isbndb.com/search/books/{query}",
+    "home_url": "https://isbndb.com",
+    "type": "web"
+  },
+  "bookfinder.com": {
+    "name": "BookFinder.com",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.bookfinder.com/search/?keywords={query}&mode=basic",
+    "home_url": "https://bookfinder.com",
+    "type": "web"
+  },
+  "abebooks.com": {
+    "name": "AbeBooks",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.abebooks.com/servlet/SearchResults?kn={query}",
+    "home_url": "https://abebooks.com",
+    "type": "web"
+  },
+  "biblio.com": {
+    "name": "Biblio Rare Books",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.biblio.com/search.php?keyquery={query}",
+    "home_url": "https://biblio.com",
+    "type": "web"
+  },
+  "alibris.com": {
+    "name": "Alibris",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.alibris.com/booksearch?keyword={query}",
+    "home_url": "https://alibris.com",
+    "type": "web"
+  },
+  "betterworldbooks.com": {
+    "name": "Better World Books",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.betterworldbooks.com/search/results?q={query}",
+    "home_url": "https://betterworldbooks.com",
+    "type": "web"
+  },
+  "thriftbooks.com": {
+    "name": "ThriftBooks",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.thriftbooks.com/browse/?b.search={query}",
+    "home_url": "https://thriftbooks.com",
+    "type": "web"
+  },
+  "paperbackswap.com": {
+    "name": "PaperBack Swap",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.paperbackswap.com/book/browser.php?k={query}",
+    "home_url": "https://paperbackswap.com",
+    "type": "web"
+  },
+  "bookmooch.com": {
+    "name": "BookMooch",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "http://bookmooch.com/m/search?text={query}",
+    "home_url": "https://bookmooch.com",
+    "type": "web"
+  },
+  "bookbub.com": {
+    "name": "BookBub",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.bookbub.com/search/books?q={query}",
+    "home_url": "https://bookbub.com",
+    "type": "web"
+  },
+  "libraryextension.com": {
+    "name": "Library Extension Catalog",
+    "category": "library aggregators",
+    "legitimate": true,
+    "search_url": "https://www.libraryextension.com/",
+    "home_url": "https://libraryextension.com",
+    "type": "web"
+  },
+  "penguinrandomhouse.com": {
+    "name": "Penguin Random House",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.penguinrandomhouse.com/search/{query}",
+    "home_url": "https://penguinrandomhouse.com",
+    "type": "web"
+  },
+  "harpercollins.com": {
+    "name": "HarperCollins",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.harpercollins.com/search?q={query}",
+    "home_url": "https://harpercollins.com",
+    "type": "web"
+  },
+  "simonandschuster.com": {
+    "name": "Simon & Schuster",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.simonandschuster.com/search/books?q={query}",
+    "home_url": "https://simonandschuster.com",
+    "type": "web"
+  },
+  "macmillan.com": {
+    "name": "Macmillan Publishers",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://us.macmillan.com/search?q={query}",
+    "home_url": "https://macmillan.com",
+    "type": "web"
+  },
+  "hachettebookgroup.com": {
+    "name": "Hachette Book Group",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.hachettebookgroup.com/?s={query}",
+    "home_url": "https://hachettebookgroup.com",
+    "type": "web"
+  },
+  "bloomsbury.com": {
+    "name": "Bloomsbury Publishing",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.bloomsbury.com/us/search/?q={query}",
+    "home_url": "https://bloomsbury.com",
+    "type": "web"
+  },
+  "faber.co.uk": {
+    "name": "Faber & Faber",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.faber.co.uk/search?q={query}",
+    "home_url": "https://faber.co.uk",
+    "type": "web"
+  },
+  "panmacmillan.com": {
+    "name": "Pan Macmillan",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.panmacmillan.com/search?searchtext={query}",
+    "home_url": "https://panmacmillan.com",
+    "type": "web"
+  },
+  "harperteen.com": {
+    "name": "HarperTeen",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.epicreads.com/search/?q={query}",
+    "home_url": "https://harperteen.com",
+    "type": "web"
+  },
+  "candlewick.com": {
+    "name": "Candlewick Press",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.candlewick.com/search/results?q={query}",
+    "home_url": "https://candlewick.com",
+    "type": "web"
+  },
+  "dk.com": {
+    "name": "DK (Dorling Kindersley)",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.dk.com/us/search/{query}/",
+    "home_url": "https://dk.com",
+    "type": "web"
+  },
+  "usborne.com": {
+    "name": "Usborne Publishing",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://usborne.com/us/search/?q={query}",
+    "home_url": "https://usborne.com",
+    "type": "web"
+  },
+  "walkerbooks.com.au": {
+    "name": "Walker Books",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.walkerbooks.com.au/search?q={query}",
+    "home_url": "https://walkerbooks.com.au",
+    "type": "web"
+  },
+  "scholastic.pub": {
+    "name": "Scholastic Publisher",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://shop.scholastic.com/parent-store/search-results.html?query={query}",
+    "home_url": "https://scholastic.pub",
+    "type": "web"
+  },
+  "hayhouse.com": {
+    "name": "Hay House Publishing",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.hayhouse.com/search?q={query}",
+    "home_url": "https://hayhouse.com",
+    "type": "web"
+  },
+  "chroniclebooks.com": {
+    "name": "Chronicle Books",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.chroniclebooks.com/search?q={query}",
+    "home_url": "https://chroniclebooks.com",
+    "type": "web"
+  },
+  "abramsbooks.com": {
+    "name": "Abrams Books",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.abramsbooks.com/?s={query}",
+    "home_url": "https://abramsbooks.com",
+    "type": "web"
+  },
+  "sourcebooks.com": {
+    "name": "Sourcebooks",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.sourcebooks.com/search.php?search_query={query}",
+    "home_url": "https://sourcebooks.com",
+    "type": "web"
+  },
+  "torforgeblog.com": {
+    "name": "Tor Books (Macmillan)",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.torforgeblog.com/?s={query}",
+    "home_url": "https://torforgeblog.com",
+    "type": "web"
+  },
+  "workman.com": {
+    "name": "Workman Publishing",
+    "category": "publisher direct",
+    "legitimate": true,
+    "search_url": "https://www.workman.com/search?q={query}",
+    "home_url": "https://workman.com",
+    "type": "web"
+  },
+  "annas-archive.org": {
+    "name": "Anna's Archive",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://annas-archive.org/search?q={query}",
+    "home_url": "https://annas-archive.org",
+    "type": "web"
+  },
+  "libgen.is": {
+    "name": "Library Genesis (.is)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://libgen.is/search.php?req={query}&open=0&res=25&view=simple&phrase=1&column=def",
+    "home_url": "https://libgen.is",
+    "type": "web"
+  },
+  "libgen.rs": {
+    "name": "Library Genesis (.rs)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://libgen.rs/search.php?req={query}",
+    "home_url": "https://libgen.rs",
+    "type": "web"
+  },
+  "libgen.st": {
+    "name": "Library Genesis (.st)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://libgen.st/search.php?req={query}",
+    "home_url": "https://libgen.st",
+    "type": "web"
+  },
+  "libgen.gs": {
+    "name": "Library Genesis (.gs)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://libgen.gs/index.php?req={query}",
+    "home_url": "https://libgen.gs",
+    "type": "web"
+  },
+  "libgen.li": {
+    "name": "Library Genesis (.li)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://libgen.li/index.php?req={query}",
+    "home_url": "https://libgen.li",
+    "type": "web"
+  },
+  "z-lib.org": {
+    "name": "Z-Library",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://z-lib.org/s/{query}",
+    "home_url": "https://z-lib.org",
+    "type": "web"
+  },
+  "z-library.sk": {
+    "name": "Z-Library (.sk)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://z-library.sk/s/{query}",
+    "home_url": "https://z-library.sk",
+    "type": "web"
+  },
+  "1lib.sk": {
+    "name": "1Lib (.sk)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://1lib.sk/s/{query}",
+    "home_url": "https://1lib.sk",
+    "type": "web"
+  },
+  "b-ok.cc": {
+    "name": "B-OK",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://b-ok.cc/s/{query}",
+    "home_url": "https://b-ok.cc",
+    "type": "web"
+  },
+  "sci-hub.se": {
+    "name": "Sci-Hub (SE)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://sci-hub.se/{query}",
+    "home_url": "https://sci-hub.se",
+    "type": "web"
+  },
+  "sci-hub.st": {
+    "name": "Sci-Hub (ST)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://sci-hub.st/{query}",
+    "home_url": "https://sci-hub.st",
+    "type": "web"
+  },
+  "sci-hub.ru": {
+    "name": "Sci-Hub (RU)",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://sci-hub.ru/{query}",
+    "home_url": "https://sci-hub.ru",
+    "type": "web"
+  },
+  "oceanofpdf.com": {
+    "name": "Ocean of PDF",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://oceanofpdf.com/?s={query}",
+    "home_url": "https://oceanofpdf.com",
+    "type": "web"
+  },
+  "pdfdrive.com": {
+    "name": "PDF Drive",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://www.pdfdrive.com/search?q={query}",
+    "home_url": "https://pdfdrive.com",
+    "type": "web"
+  },
+  "freebookspot.club": {
+    "name": "FreeBookSpot",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "http://www.freebookspot.club/search.aspx?q={query}",
+    "home_url": "https://freebookspot.club",
+    "type": "web"
+  },
+  "ebook3000.com": {
+    "name": "eBook3000",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "http://www.ebook3000.com/search.php?q={query}",
+    "home_url": "https://ebook3000.com",
+    "type": "web"
+  },
+  "bookza.info": {
+    "name": "Bookza",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "http://bookza.info/s/{query}",
+    "home_url": "https://bookza.info",
+    "type": "web"
+  },
+  "freefullpdf.com": {
+    "name": "FreeFullPDF",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "http://www.freefullpdf.com/#gsc.q={query}",
+    "home_url": "https://freefullpdf.com",
+    "type": "web"
+  },
+  "epdf.tips": {
+    "name": "ePDF.tips",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://epdf.tips/search/{query}",
+    "home_url": "https://epdf.tips",
+    "type": "web"
+  },
+  "ebook777.com": {
+    "name": "eBook777",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://www.ebook777.com/?s={query}",
+    "home_url": "https://ebook777.com",
+    "type": "web"
+  },
+  "pdfroom.com": {
+    "name": "PDF Room",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://pdfroom.com/search?q={query}",
+    "home_url": "https://pdfroom.com",
+    "type": "web"
+  },
+  "pdfcoffee.com": {
+    "name": "PDF Coffee",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://pdfcoffee.com/search?q={query}",
+    "home_url": "https://pdfcoffee.com",
+    "type": "web"
+  },
+  "vdoc.pub": {
+    "name": "VDoc.pub",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://vdoc.pub/search/{query}",
+    "home_url": "https://vdoc.pub",
+    "type": "web"
+  },
+  "everybooks.net": {
+    "name": "EveryBooks",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://everybooks.net/?s={query}",
+    "home_url": "https://everybooks.net",
+    "type": "web"
+  },
+  "dokumen.pub": {
+    "name": "Dokumen.pub",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://dokumen.pub/search/{query}.html",
+    "home_url": "https://dokumen.pub",
+    "type": "web"
+  },
+  "bookfrom.net": {
+    "name": "BookFrom.net",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://bookfrom.net/search/{query}",
+    "home_url": "https://bookfrom.net",
+    "type": "web"
+  },
+  "readanybook.com": {
+    "name": "ReadAnyBook",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://readanybook.com/search?q={query}",
+    "home_url": "https://readanybook.com",
+    "type": "web"
+  },
+  "bookzz.org": {
+    "name": "BookZZ",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://bookzz.org/s/{query}",
+    "home_url": "https://bookzz.org",
+    "type": "web"
+  },
+  "solutionmanual.net": {
+    "name": "SolutionManual",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://solutionmanual.net/?s={query}",
+    "home_url": "https://solutionmanual.net",
+    "type": "web"
+  },
+  "testbanku.eu": {
+    "name": "TestBankU",
+    "category": "shadow-library",
+    "legitimate": false,
+    "search_url": "https://testbanku.eu/?s={query}",
+    "home_url": "https://testbanku.eu",
+    "type": "web"
+  },
+  "free-ebooks.net": {
+    "name": "Free-eBooks.net",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.free-ebooks.net/search/{query}",
+    "home_url": "https://free-ebooks.net",
+    "type": "web"
+  },
+  "forgottenbooks.com": {
+    "name": "Forgotten Books",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.forgottenbooks.com/en/search?q={query}",
+    "home_url": "https://forgottenbooks.com",
+    "type": "web"
+  },
+  "questia.com": {
+    "name": "Questia Online Library",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.cengage.com/search/showresults.do?Ntt={query}",
+    "home_url": "https://questia.com",
+    "type": "web"
+  },
+  "gutenberg.net.au": {
+    "name": "Project Gutenberg Australia",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "http://gutenberg.net.au/plus50-a-m.html",
+    "home_url": "https://gutenberg.net.au",
+    "type": "web"
+  },
+  "fadedpage.com": {
+    "name": "Faded Page (Canadian Public Domain)",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.fadedpage.com/csearch.php?author={query}&title={query}",
+    "home_url": "https://fadedpage.com",
+    "type": "web"
+  },
+  "readprint.com": {
+    "name": "Read Print",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "http://www.readprint.com/search.php?q={query}",
+    "home_url": "https://readprint.com",
+    "type": "web"
+  },
+  "bookrix.com": {
+    "name": "BookRix",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.bookrix.com/search;keywords:{query}.html",
+    "home_url": "https://bookrix.com",
+    "type": "web"
+  },
+  "inkitt.com": {
+    "name": "Inkitt",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.inkitt.com/search?q={query}",
+    "home_url": "https://inkitt.com",
+    "type": "web"
+  },
+  "radishfiction.com": {
+    "name": "Radish Fiction",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://radishfiction.com/search?query={query}",
+    "home_url": "https://radishfiction.com",
+    "type": "web"
+  },
+  "tapread.com": {
+    "name": "TapRead",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.tapread.com/search/result?keyword={query}",
+    "home_url": "https://tapread.com",
+    "type": "web"
+  },
+  "channillo.com": {
+    "name": "Channillo",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://channillo.com/search/?q={query}",
+    "home_url": "https://channillo.com",
+    "type": "web"
+  },
+  "dreame.com": {
+    "name": "Dreame",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.dreame.com/search?keyword={query}",
+    "home_url": "https://dreame.com",
+    "type": "web"
+  },
+  "goodnovel.com": {
+    "name": "GoodNovel",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.goodnovel.com/search?keyword={query}",
+    "home_url": "https://goodnovel.com",
+    "type": "web"
+  },
+  "fictionpress.com": {
+    "name": "FictionPress",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://www.fictionpress.com/search/?keywords={query}&ready=1&type=story",
+    "home_url": "https://fictionpress.com",
+    "type": "web"
+  },
+  "storiesspace.com": {
+    "name": "Stories Space",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://storiesspace.com/search.aspx?q={query}",
+    "home_url": "https://storiesspace.com",
+    "type": "web"
+  },
+  "litnet.com": {
+    "name": "Litnet",
+    "category": "misc & specialty",
+    "legitimate": true,
+    "search_url": "https://litnet.com/en/search?q={query}",
+    "home_url": "https://litnet.com",
+    "type": "web"
+  },
+  "wattpad.com": {
+    "name": "Wattpad",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.wattpad.com/search/{query}",
+    "home_url": "https://wattpad.com",
+    "type": "web"
+  },
+  "royalroad.com": {
+    "name": "Royal Road",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.royalroad.com/fictions/search?title={query}",
+    "home_url": "https://royalroad.com",
+    "type": "web"
+  },
+  "webnovel.com": {
+    "name": "Webnovel",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.webnovel.com/search?keywords={query}",
+    "home_url": "https://webnovel.com",
+    "type": "web"
+  },
+  "smashwords.com": {
+    "name": "Smashwords",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.smashwords.com/books/search?query={query}",
+    "home_url": "https://smashwords.com",
+    "type": "web"
+  },
+  "manybooks.net": {
+    "name": "ManyBooks",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://manybooks.net/search-book?search={query}",
+    "home_url": "https://manybooks.net",
+    "type": "web"
+  },
+  "feedbooks.com": {
+    "name": "Feedbooks",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.feedbooks.com/search?query={query}",
+    "home_url": "https://feedbooks.com",
+    "type": "web"
+  },
+  "epubbooks.com": {
+    "name": "EpubBooks",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.epubbooks.com/search?q={query}",
+    "home_url": "https://epubbooks.com",
+    "type": "web"
+  },
+  "bookboon.com": {
+    "name": "Bookboon",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://bookboon.com/en/search?q={query}",
+    "home_url": "https://bookboon.com",
+    "type": "web"
+  },
+  "freebooksy.com": {
+    "name": "Freebooksy",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.freebooksy.com/?s={query}",
+    "home_url": "https://freebooksy.com",
+    "type": "web"
+  },
+  "bookyards.com": {
+    "name": "Bookyards",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.bookyards.com/en/welcome?query={query}",
+    "home_url": "https://bookyards.com",
+    "type": "web"
+  },
+  "planetebook.com": {
+    "name": "Planet eBook",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.planetebook.com/?s={query}",
+    "home_url": "https://planetebook.com",
+    "type": "web"
+  },
+  "globalgreyebooks.com": {
+    "name": "Global Grey Ebooks",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.globalgreyebooks.com/search.html?q={query}",
+    "home_url": "https://globalgreyebooks.com",
+    "type": "web"
+  },
+  "ebooks.com": {
+    "name": "eBooks.com",
+    "category": "fiction & ebooks",
+    "legitimate": true,
+    "search_url": "https://www.ebooks.com/en-us/search/?term={query}",
+    "home_url": "https://ebooks.com",
+    "type": "web"
+  },
+  "slideshare.net": {
+    "name": "SlideShare",
+    "category": "documents & pdfs",
+    "legitimate": true,
+    "search_url": "https://www.slideshare.net/search?searchfrom=header&q={query}",
+    "home_url": "https://slideshare.net",
+    "type": "web"
+  },
+  "scribd.com": {
+    "name": "Scribd",
+    "category": "documents & pdfs",
+    "legitimate": true,
+    "search_url": "https://www.scribd.com/search?query={query}",
+    "home_url": "https://scribd.com",
+    "type": "web"
+  },
+  "studocu.com": {
+    "name": "StuDocu",
+    "category": "documents & pdfs",
+    "legitimate": true,
+    "search_url": "https://www.studocu.com/en-us/search/{query}",
+    "home_url": "https://studocu.com",
+    "type": "web"
+  },
+  "coursehero.com": {
+    "name": "Course Hero",
+    "category": "documents & pdfs",
+    "legitimate": true,
+    "search_url": "https://www.coursehero.com/search/results/search/?q={query}",
+    "home_url": "https://coursehero.com",
+    "type": "web"
+  },
+  "quizlet.com": {
+    "name": "Quizlet",
+    "category": "documents & pdfs",
+    "legitimate": true,
+    "search_url": "https://quizlet.com/search?query={query}",
+    "home_url": "https://quizlet.com",
+    "type": "web"
+  },
+  "patents.google.com": {
+    "name": "Google Patents",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://patents.google.com/?q={query}",
+    "home_url": "https://patents.google.com",
+    "type": "web"
+  },
+  "uspto.gov": {
+    "name": "USPTO Patent Search",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://ppubs.uspto.gov/pubwebapp/static/pages/ppubsbasic.html?q={query}",
+    "home_url": "https://uspto.gov",
+    "type": "web"
+  },
+  "wipo.int": {
+    "name": "WIPO PATENTSCOPE",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://patentscope.wipo.int/search/en/result.jsf?query={query}",
+    "home_url": "https://wipo.int",
+    "type": "web"
+  },
+  "epo.org": {
+    "name": "European Patent Office (Espacenet)",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://worldwide.espacenet.com/patent/search?q={query}",
+    "home_url": "https://epo.org",
+    "type": "web"
+  },
+  "freepatentsonline.com": {
+    "name": "FreePatentsOnline",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://www.freepatentsonline.com/result.html?query_txt={query}",
+    "home_url": "https://freepatentsonline.com",
+    "type": "web"
+  },
+  "iso.org": {
+    "name": "ISO Standards Catalogue",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://www.iso.org/search.html?q={query}",
+    "home_url": "https://iso.org",
+    "type": "web"
+  },
+  "ansi.org": {
+    "name": "ANSI Standards Store",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://webstore.ansi.org/search/searchresults?searchtext={query}",
+    "home_url": "https://ansi.org",
+    "type": "web"
+  },
+  "standards.ieee.org": {
+    "name": "IEEE Standards Association",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://standards.ieee.org/search/?q={query}",
+    "home_url": "https://standards.ieee.org",
+    "type": "web"
+  },
+  "astm.org": {
+    "name": "ASTM International Standards",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://www.astm.org/search/fullsite-search.html?query={query}",
+    "home_url": "https://astm.org",
+    "type": "web"
+  },
+  "dinmedia.de": {
+    "name": "DIN German Standards",
+    "category": "patents & standards",
+    "legitimate": true,
+    "search_url": "https://www.dinmedia.de/en/search?query={query}",
+    "home_url": "https://dinmedia.de",
+    "type": "web"
+  },
+  "newspapers.com": {
+    "name": "Newspapers.com",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.newspapers.com/search/?query={query}",
+    "home_url": "https://newspapers.com",
+    "type": "web"
+  },
+  "chroniclingamerica.loc.gov": {
+    "name": "Chronicling America (LOC)",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://chroniclingamerica.loc.gov/search/pages/results/?andtext={query}",
+    "home_url": "https://chroniclingamerica.loc.gov",
+    "type": "web"
+  },
+  "britishnewspaperarchive.co.uk": {
+    "name": "British Newspaper Archive",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.britishnewspaperarchive.co.uk/search/results?basicsearch={query}",
+    "home_url": "https://britishnewspaperarchive.co.uk",
+    "type": "web"
+  },
+  "elephind.com": {
+    "name": "Elephind Historic Newspapers",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://elephind.com/?a=q&r=1&results=1&txq={query}",
+    "home_url": "https://elephind.com",
+    "type": "web"
+  },
+  "europeana-newspapers.eu": {
+    "name": "Europeana Newspapers",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.europeana.eu/en/collections/topic/18-newspapers?query={query}",
+    "home_url": "https://europeana-newspapers.eu",
+    "type": "web"
+  },
+  "magzter.com": {
+    "name": "Magzter Digital Magazines",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.magzter.com/search/{query}",
+    "home_url": "https://magzter.com",
+    "type": "web"
+  },
+  "readly.com": {
+    "name": "Readly Magazines",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.readly.com/search?query={query}",
+    "home_url": "https://readly.com",
+    "type": "web"
+  },
+  "pressreader.com": {
+    "name": "PressReader",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.pressreader.com/search?query={query}",
+    "home_url": "https://pressreader.com",
+    "type": "web"
+  },
+  "zinio.com": {
+    "name": "Zinio Digital Magazines",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://www.zinio.com/search?q={query}",
+    "home_url": "https://zinio.com",
+    "type": "web"
+  },
+  "issuu.com": {
+    "name": "Issuu Digital Publications",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "https://issuu.com/search?q={query}",
+    "home_url": "https://issuu.com",
+    "type": "web"
+  },
+  "oldmagazinearticles.com": {
+    "name": "Old Magazine Articles",
+    "category": "magazines & newspapers",
+    "legitimate": true,
+    "search_url": "http://www.oldmagazinearticles.com/search-results.php?q={query}",
+    "home_url": "https://oldmagazinearticles.com",
+    "type": "web"
+  },
+  "harvard.edu": {
+    "name": "Harvard Library Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://library.harvard.edu/search?q={query}",
+    "home_url": "https://harvard.edu",
+    "type": "web"
+  },
+  "yale.edu": {
+    "name": "Yale University Library Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://collections.library.yale.edu/catalog?search_field=all_fields&q={query}",
+    "home_url": "https://yale.edu",
+    "type": "web"
+  },
+  "princeton.edu": {
+    "name": "Princeton Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dpul.princeton.edu/catalog?q={query}",
+    "home_url": "https://princeton.edu",
+    "type": "web"
+  },
+  "columbia.edu": {
+    "name": "Columbia University Libraries",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://clio.columbia.edu/quicksearch?q={query}",
+    "home_url": "https://columbia.edu",
+    "type": "web"
+  },
+  "stanford.edu": {
+    "name": "Stanford University Digital Repository (SDR)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://searchworks.stanford.edu/?q={query}",
+    "home_url": "https://stanford.edu",
+    "type": "web"
+  },
+  "berkeley.edu": {
+    "name": "UC Berkeley Library Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.lib.berkeley.edu/search?q={query}",
+    "home_url": "https://berkeley.edu",
+    "type": "web"
+  },
+  "mit.edu": {
+    "name": "MIT Libraries & DSpace",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dspace.mit.edu/discover?query={query}",
+    "home_url": "https://mit.edu",
+    "type": "web"
+  },
+  "uchicago.edu": {
+    "name": "University of Chicago Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://catalog.lib.uchicago.edu/vufind/Search/Results?lookfor={query}",
+    "home_url": "https://uchicago.edu",
+    "type": "web"
+  },
+  "ucla.edu": {
+    "name": "UCLA Library Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://digital.library.ucla.edu/catalog?q={query}",
+    "home_url": "https://ucla.edu",
+    "type": "web"
+  },
+  "ox.ac.uk": {
+    "name": "University of Oxford Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://solo.bodleian.ox.ac.uk/primo-explore/search?query=any,contains,{query}&vid=SOLO",
+    "home_url": "https://ox.ac.uk",
+    "type": "web"
+  },
+  "cam.ac.uk": {
+    "name": "University of Cambridge Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cudl.lib.cam.ac.uk/search?keyword={query}",
+    "home_url": "https://cam.ac.uk",
+    "type": "web"
+  },
+  "ed.ac.uk": {
+    "name": "University of Edinburgh Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://collections.ed.ac.uk/search/*:{query}",
+    "home_url": "https://ed.ac.uk",
+    "type": "web"
+  },
+  "ucl.ac.uk": {
+    "name": "UCL Digital Collections",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ucl.primo.exlibrisgroup.com/discovery/search?query=any,contains,{query}&vid=44UCL_INST:UCL_VU2",
+    "home_url": "https://ucl.ac.uk",
+    "type": "web"
+  },
+  "toronto.edu": {
+    "name": "University of Toronto Libraries",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://search.library.utoronto.ca/search?N=0&Ntk=Anywhere&Ntt={query}",
+    "home_url": "https://toronto.edu",
+    "type": "web"
+  },
+  "mcgill.ca": {
+    "name": "McGill University Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://mcgill.on.worldcat.org/search?queryString={query}",
+    "home_url": "https://mcgill.ca",
+    "type": "web"
+  },
+  "anu.edu.au": {
+    "name": "ANU Open Research (Australia)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://openresearch-repository.anu.edu.au/discover?query={query}",
+    "home_url": "https://anu.edu.au",
+    "type": "web"
+  },
+  "unimelb.edu.au": {
+    "name": "University of Melbourne Archives",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://digitised-collections.unimelb.edu.au/discover?query={query}",
+    "home_url": "https://unimelb.edu.au",
+    "type": "web"
+  },
+  "nus.edu.sg": {
+    "name": "National University of Singapore ScholarBank",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://scholarbank.nus.edu.sg/discover?query={query}",
+    "home_url": "https://nus.edu.sg",
+    "type": "web"
+  },
+  "hku.hk": {
+    "name": "HKU Scholars Hub (Hong Kong)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hub.hku.hk/cris/search/all.list?query={query}",
+    "home_url": "https://hku.hk",
+    "type": "web"
+  },
+  "ethz.ch": {
+    "name": "ETH Zurich Research Collection",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.research-collection.ethz.ch/discover?query={query}",
+    "home_url": "https://ethz.ch",
+    "type": "web"
+  },
+  "epfl.ch": {
+    "name": "EPFL Infoscience (Switzerland)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://infoscience.epfl.ch/search?p={query}",
+    "home_url": "https://epfl.ch",
+    "type": "web"
+  },
+  "tudelft.nl": {
+    "name": "TU Delft Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://repository.tudelft.nl/islandora/search/{query}",
+    "home_url": "https://tudelft.nl",
+    "type": "web"
+  },
+  "ku.dk": {
+    "name": "University of Copenhagen Research",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://curis.ku.dk/portal/en/publications/search.html?search={query}",
+    "home_url": "https://ku.dk",
+    "type": "web"
+  },
+  "uu.se": {
+    "name": "Uppsala University DiVA Portal",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uu.diva-portal.org/smash/resultList.jsf?query={query}",
+    "home_url": "https://uu.se",
+    "type": "web"
+  },
+  "helsinki.fi": {
+    "name": "University of Helsinki Digital Repository (Helda)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://helda.helsinki.fi/discover?query={query}",
+    "home_url": "https://helsinki.fi",
+    "type": "web"
+  },
+  "uio.no": {
+    "name": "University of Oslo DUO Research Archive",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.duo.uio.no/discover?query={query}",
+    "home_url": "https://uio.no",
+    "type": "web"
+  },
+  "univie.ac.at": {
+    "name": "University of Vienna e-Theses & Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ubsearch.univie.ac.at/primo-explore/search?query=any,contains,{query}&vid=UVIE",
+    "home_url": "https://univie.ac.at",
+    "type": "web"
+  },
+  "unibo.it": {
+    "name": "University of Bologna Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://alma-dl.unibo.it/search?q={query}",
+    "home_url": "https://unibo.it",
+    "type": "web"
+  },
+  "uam.es": {
+    "name": "Universidad Autónoma de Madrid Repository",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://repositorio.uam.es/discover?query={query}",
+    "home_url": "https://uam.es",
+    "type": "web"
+  },
+  "usp.br": {
+    "name": "Universidade de São Paulo Biblioteca Digital",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.teses.usp.br/index.php?option=com_jumi&fileid=11&Itemid=86&lang=pt-br&q={query}",
+    "home_url": "https://usp.br",
+    "type": "web"
+  },
+  "unam.mx": {
+    "name": "UNAM Repositorio Institucional (Mexico)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://repositorio.unam.mx/contenidos?k={query}",
+    "home_url": "https://unam.mx",
+    "type": "web"
+  },
+  "iisc.ac.in": {
+    "name": "IISc ePrints India",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://eprints.iisc.ac.in/cgi/search/archive/simple?q={query}",
+    "home_url": "https://iisc.ac.in",
+    "type": "web"
+  },
+  "iitb.ac.in": {
+    "name": "IIT Bombay Central Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.library.iitb.ac.in/search?q={query}",
+    "home_url": "https://iitb.ac.in",
+    "type": "web"
+  },
+  "iitd.ac.in": {
+    "name": "IIT Delhi e-Resources",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://library.iitd.ac.in/search?q={query}",
+    "home_url": "https://iitd.ac.in",
+    "type": "web"
+  },
+  "iitm.ac.in": {
+    "name": "IIT Madras Digital Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.lib.iitm.ac.in/search?q={query}",
+    "home_url": "https://iitm.ac.in",
+    "type": "web"
+  },
+  "iitk.ac.in": {
+    "name": "IIT Kanpur PK Kelkar Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://pkklib.iitk.ac.in/search?q={query}",
+    "home_url": "https://iitk.ac.in",
+    "type": "web"
+  },
+  "jnu.ac.in": {
+    "name": "Jawaharlal Nehru University e-Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.jnu.ac.in/library/search?q={query}",
+    "home_url": "https://jnu.ac.in",
+    "type": "web"
+  },
+  "bhu.ac.in": {
+    "name": "Banaras Hindu University Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.bhu.ac.in/library/search?q={query}",
+    "home_url": "https://bhu.ac.in",
+    "type": "web"
+  },
+  "du.ac.in": {
+    "name": "Delhi University Central Library",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "http://crl.du.ac.in/search?q={query}",
+    "home_url": "https://du.ac.in",
+    "type": "web"
+  },
+  "caluniv.ac.in": {
+    "name": "University of Calcutta Digital Archives",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://www.caluniv.ac.in/library/search?q={query}",
+    "home_url": "https://caluniv.ac.in",
+    "type": "web"
+  },
+  "statelibrary.alabama.gov": {
+    "name": "Alabama State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.alabama.gov/library/search?q={query}",
+    "home_url": "https://www.alabama.gov",
+    "type": "web"
+  },
+  "statelibrary.alaska.gov": {
+    "name": "Alaska State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.alaska.gov/library/search?q={query}",
+    "home_url": "https://www.alaska.gov",
+    "type": "web"
+  },
+  "statelibrary.arizona.gov": {
+    "name": "Arizona State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.arizona.gov/library/search?q={query}",
+    "home_url": "https://www.arizona.gov",
+    "type": "web"
+  },
+  "statelibrary.arkansas.gov": {
+    "name": "Arkansas State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.arkansas.gov/library/search?q={query}",
+    "home_url": "https://www.arkansas.gov",
+    "type": "web"
+  },
+  "statelibrary.california.gov": {
+    "name": "California State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.california.gov/library/search?q={query}",
+    "home_url": "https://www.california.gov",
+    "type": "web"
+  },
+  "statelibrary.colorado.gov": {
+    "name": "Colorado State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.colorado.gov/library/search?q={query}",
+    "home_url": "https://www.colorado.gov",
+    "type": "web"
+  },
+  "statelibrary.connecticut.gov": {
+    "name": "Connecticut State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.connecticut.gov/library/search?q={query}",
+    "home_url": "https://www.connecticut.gov",
+    "type": "web"
+  },
+  "statelibrary.delaware.gov": {
+    "name": "Delaware State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.delaware.gov/library/search?q={query}",
+    "home_url": "https://www.delaware.gov",
+    "type": "web"
+  },
+  "statelibrary.florida.gov": {
+    "name": "Florida State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.florida.gov/library/search?q={query}",
+    "home_url": "https://www.florida.gov",
+    "type": "web"
+  },
+  "statelibrary.georgia.gov": {
+    "name": "Georgia State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.georgia.gov/library/search?q={query}",
+    "home_url": "https://www.georgia.gov",
+    "type": "web"
+  },
+  "statelibrary.hawaii.gov": {
+    "name": "Hawaii State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.hawaii.gov/library/search?q={query}",
+    "home_url": "https://www.hawaii.gov",
+    "type": "web"
+  },
+  "statelibrary.idaho.gov": {
+    "name": "Idaho State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.idaho.gov/library/search?q={query}",
+    "home_url": "https://www.idaho.gov",
+    "type": "web"
+  },
+  "statelibrary.illinois.gov": {
+    "name": "Illinois State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.illinois.gov/library/search?q={query}",
+    "home_url": "https://www.illinois.gov",
+    "type": "web"
+  },
+  "statelibrary.indiana.gov": {
+    "name": "Indiana State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.indiana.gov/library/search?q={query}",
+    "home_url": "https://www.indiana.gov",
+    "type": "web"
+  },
+  "statelibrary.iowa.gov": {
+    "name": "Iowa State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.iowa.gov/library/search?q={query}",
+    "home_url": "https://www.iowa.gov",
+    "type": "web"
+  },
+  "statelibrary.kansas.gov": {
+    "name": "Kansas State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.kansas.gov/library/search?q={query}",
+    "home_url": "https://www.kansas.gov",
+    "type": "web"
+  },
+  "statelibrary.kentucky.gov": {
+    "name": "Kentucky State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.kentucky.gov/library/search?q={query}",
+    "home_url": "https://www.kentucky.gov",
+    "type": "web"
+  },
+  "statelibrary.louisiana.gov": {
+    "name": "Louisiana State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.louisiana.gov/library/search?q={query}",
+    "home_url": "https://www.louisiana.gov",
+    "type": "web"
+  },
+  "statelibrary.maine.gov": {
+    "name": "Maine State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.maine.gov/library/search?q={query}",
+    "home_url": "https://www.maine.gov",
+    "type": "web"
+  },
+  "statelibrary.maryland.gov": {
+    "name": "Maryland State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.maryland.gov/library/search?q={query}",
+    "home_url": "https://www.maryland.gov",
+    "type": "web"
+  },
+  "statelibrary.massachusetts.gov": {
+    "name": "Massachusetts State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.massachusetts.gov/library/search?q={query}",
+    "home_url": "https://www.massachusetts.gov",
+    "type": "web"
+  },
+  "statelibrary.michigan.gov": {
+    "name": "Michigan State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.michigan.gov/library/search?q={query}",
+    "home_url": "https://www.michigan.gov",
+    "type": "web"
+  },
+  "statelibrary.minnesota.gov": {
+    "name": "Minnesota State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.minnesota.gov/library/search?q={query}",
+    "home_url": "https://www.minnesota.gov",
+    "type": "web"
+  },
+  "statelibrary.mississippi.gov": {
+    "name": "Mississippi State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.mississippi.gov/library/search?q={query}",
+    "home_url": "https://www.mississippi.gov",
+    "type": "web"
+  },
+  "statelibrary.missouri.gov": {
+    "name": "Missouri State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.missouri.gov/library/search?q={query}",
+    "home_url": "https://www.missouri.gov",
+    "type": "web"
+  },
+  "statelibrary.montana.gov": {
+    "name": "Montana State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.montana.gov/library/search?q={query}",
+    "home_url": "https://www.montana.gov",
+    "type": "web"
+  },
+  "statelibrary.nebraska.gov": {
+    "name": "Nebraska State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.nebraska.gov/library/search?q={query}",
+    "home_url": "https://www.nebraska.gov",
+    "type": "web"
+  },
+  "statelibrary.nevada.gov": {
+    "name": "Nevada State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.nevada.gov/library/search?q={query}",
+    "home_url": "https://www.nevada.gov",
+    "type": "web"
+  },
+  "statelibrary.newhampshire.gov": {
+    "name": "Newhampshire State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.newhampshire.gov/library/search?q={query}",
+    "home_url": "https://www.newhampshire.gov",
+    "type": "web"
+  },
+  "statelibrary.newjersey.gov": {
+    "name": "Newjersey State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.newjersey.gov/library/search?q={query}",
+    "home_url": "https://www.newjersey.gov",
+    "type": "web"
+  },
+  "statelibrary.newmexico.gov": {
+    "name": "Newmexico State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.newmexico.gov/library/search?q={query}",
+    "home_url": "https://www.newmexico.gov",
+    "type": "web"
+  },
+  "statelibrary.newyork.gov": {
+    "name": "Newyork State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.newyork.gov/library/search?q={query}",
+    "home_url": "https://www.newyork.gov",
+    "type": "web"
+  },
+  "statelibrary.northcarolina.gov": {
+    "name": "Northcarolina State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.northcarolina.gov/library/search?q={query}",
+    "home_url": "https://www.northcarolina.gov",
+    "type": "web"
+  },
+  "statelibrary.northdakota.gov": {
+    "name": "Northdakota State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.northdakota.gov/library/search?q={query}",
+    "home_url": "https://www.northdakota.gov",
+    "type": "web"
+  },
+  "statelibrary.ohio.gov": {
+    "name": "Ohio State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.ohio.gov/library/search?q={query}",
+    "home_url": "https://www.ohio.gov",
+    "type": "web"
+  },
+  "statelibrary.oklahoma.gov": {
+    "name": "Oklahoma State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.oklahoma.gov/library/search?q={query}",
+    "home_url": "https://www.oklahoma.gov",
+    "type": "web"
+  },
+  "statelibrary.oregon.gov": {
+    "name": "Oregon State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.oregon.gov/library/search?q={query}",
+    "home_url": "https://www.oregon.gov",
+    "type": "web"
+  },
+  "statelibrary.pennsylvania.gov": {
+    "name": "Pennsylvania State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.pennsylvania.gov/library/search?q={query}",
+    "home_url": "https://www.pennsylvania.gov",
+    "type": "web"
+  },
+  "statelibrary.rhodeisland.gov": {
+    "name": "Rhodeisland State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.rhodeisland.gov/library/search?q={query}",
+    "home_url": "https://www.rhodeisland.gov",
+    "type": "web"
+  },
+  "statelibrary.southcarolina.gov": {
+    "name": "Southcarolina State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.southcarolina.gov/library/search?q={query}",
+    "home_url": "https://www.southcarolina.gov",
+    "type": "web"
+  },
+  "statelibrary.southdakota.gov": {
+    "name": "Southdakota State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.southdakota.gov/library/search?q={query}",
+    "home_url": "https://www.southdakota.gov",
+    "type": "web"
+  },
+  "statelibrary.tennessee.gov": {
+    "name": "Tennessee State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.tennessee.gov/library/search?q={query}",
+    "home_url": "https://www.tennessee.gov",
+    "type": "web"
+  },
+  "statelibrary.texas.gov": {
+    "name": "Texas State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.texas.gov/library/search?q={query}",
+    "home_url": "https://www.texas.gov",
+    "type": "web"
+  },
+  "statelibrary.utah.gov": {
+    "name": "Utah State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.utah.gov/library/search?q={query}",
+    "home_url": "https://www.utah.gov",
+    "type": "web"
+  },
+  "statelibrary.vermont.gov": {
+    "name": "Vermont State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.vermont.gov/library/search?q={query}",
+    "home_url": "https://www.vermont.gov",
+    "type": "web"
+  },
+  "statelibrary.virginia.gov": {
+    "name": "Virginia State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.virginia.gov/library/search?q={query}",
+    "home_url": "https://www.virginia.gov",
+    "type": "web"
+  },
+  "statelibrary.washington.gov": {
+    "name": "Washington State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.washington.gov/library/search?q={query}",
+    "home_url": "https://www.washington.gov",
+    "type": "web"
+  },
+  "statelibrary.westvirginia.gov": {
+    "name": "Westvirginia State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.westvirginia.gov/library/search?q={query}",
+    "home_url": "https://www.westvirginia.gov",
+    "type": "web"
+  },
+  "statelibrary.wisconsin.gov": {
+    "name": "Wisconsin State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.wisconsin.gov/library/search?q={query}",
+    "home_url": "https://www.wisconsin.gov",
+    "type": "web"
+  },
+  "statelibrary.wyoming.gov": {
+    "name": "Wyoming State Digital Library & Archives",
+    "category": "government & legal",
+    "legitimate": true,
+    "search_url": "https://www.wyoming.gov/library/search?q={query}",
+    "home_url": "https://www.wyoming.gov",
+    "type": "web"
+  },
+  "torontopubliclibrary.ca": {
+    "name": "Toronto Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://torontopubliclibrary.ca/search?q={query}",
+    "home_url": "https://torontopubliclibrary.ca",
+    "type": "web"
+  },
+  "chipublib.org": {
+    "name": "Chicago Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://chipublib.org/search?q={query}",
+    "home_url": "https://chipublib.org",
+    "type": "web"
+  },
+  "lapl.org": {
+    "name": "Los Angeles Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://lapl.org/search?q={query}",
+    "home_url": "https://lapl.org",
+    "type": "web"
+  },
+  "sfpl.org": {
+    "name": "San Francisco Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://sfpl.org/search?q={query}",
+    "home_url": "https://sfpl.org",
+    "type": "web"
+  },
+  "seattle.bibliocommons.com": {
+    "name": "Seattle Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://seattle.bibliocommons.com/search?q={query}",
+    "home_url": "https://seattle.bibliocommons.com",
+    "type": "web"
+  },
+  "multcolib.org": {
+    "name": "Multnomah County Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://multcolib.org/search?q={query}",
+    "home_url": "https://multcolib.org",
+    "type": "web"
+  },
+  "hpl.ca": {
+    "name": "Hamilton Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://hpl.ca/search?q={query}",
+    "home_url": "https://hpl.ca",
+    "type": "web"
+  },
+  "vpl.ca": {
+    "name": "Vancouver Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://vpl.ca/search?q={query}",
+    "home_url": "https://vpl.ca",
+    "type": "web"
+  },
+  "epl.ca": {
+    "name": "Edmonton Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://epl.ca/search?q={query}",
+    "home_url": "https://epl.ca",
+    "type": "web"
+  },
+  "calgarylibrary.ca": {
+    "name": "Calgary Public Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://calgarylibrary.ca/search?q={query}",
+    "home_url": "https://calgarylibrary.ca",
+    "type": "web"
+  },
+  "slq.qld.gov.au": {
+    "name": "State Library of Queensland",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://slq.qld.gov.au/search?q={query}",
+    "home_url": "https://slq.qld.gov.au",
+    "type": "web"
+  },
+  "slv.vic.gov.au": {
+    "name": "State Library Victoria",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://slv.vic.gov.au/search?q={query}",
+    "home_url": "https://slv.vic.gov.au",
+    "type": "web"
+  },
+  "sl.nsw.gov.au": {
+    "name": "State Library of New South Wales",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://sl.nsw.gov.au/search?q={query}",
+    "home_url": "https://sl.nsw.gov.au",
+    "type": "web"
+  },
+  "slwa.wa.gov.au": {
+    "name": "State Library of Western Australia",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://slwa.wa.gov.au/search?q={query}",
+    "home_url": "https://slwa.wa.gov.au",
+    "type": "web"
+  },
+  "natlib.govt.nz": {
+    "name": "National Library of New Zealand",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://natlib.govt.nz/search?q={query}",
+    "home_url": "https://natlib.govt.nz",
+    "type": "web"
+  },
+  "kb.se": {
+    "name": "National Library of Sweden (Kungliga Biblioteket)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://kb.se/search?q={query}",
+    "home_url": "https://kb.se",
+    "type": "web"
+  },
+  "kb.dk": {
+    "name": "Royal Danish Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://kb.dk/search?q={query}",
+    "home_url": "https://kb.dk",
+    "type": "web"
+  },
+  "nb.no": {
+    "name": "National Library of Norway (Nasjonalbiblioteket)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nb.no/search?q={query}",
+    "home_url": "https://nb.no",
+    "type": "web"
+  },
+  "kbr.be": {
+    "name": "Royal Library of Belgium",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://kbr.be/search?q={query}",
+    "home_url": "https://kbr.be",
+    "type": "web"
+  },
+  "onb.ac.at": {
+    "name": "Austrian National Library (Österreichische Nationalbibliothek)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://onb.ac.at/search?q={query}",
+    "home_url": "https://onb.ac.at",
+    "type": "web"
+  },
+  "nb.admin.ch": {
+    "name": "Swiss National Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nb.admin.ch/search?q={query}",
+    "home_url": "https://nb.admin.ch",
+    "type": "web"
+  },
+  "nlr.ru": {
+    "name": "National Library of Russia",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlr.ru/search?q={query}",
+    "home_url": "https://nlr.ru",
+    "type": "web"
+  },
+  "rsl.ru": {
+    "name": "Russian State Library (Leninka)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://rsl.ru/search?q={query}",
+    "home_url": "https://rsl.ru",
+    "type": "web"
+  },
+  "nlc.cn": {
+    "name": "National Library of China",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlc.cn/search?q={query}",
+    "home_url": "https://nlc.cn",
+    "type": "web"
+  },
+  "nl.go.kr": {
+    "name": "National Library of Korea",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nl.go.kr/search?q={query}",
+    "home_url": "https://nl.go.kr",
+    "type": "web"
+  },
+  "nlb.gov.sg": {
+    "name": "National Library Board Singapore",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlb.gov.sg/search?q={query}",
+    "home_url": "https://nlb.gov.sg",
+    "type": "web"
+  },
+  "pnm.gov.my": {
+    "name": "National Library of Malaysia",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://pnm.gov.my/search?q={query}",
+    "home_url": "https://pnm.gov.my",
+    "type": "web"
+  },
+  "nlp.gov.ph": {
+    "name": "National Library of the Philippines",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlp.gov.ph/search?q={query}",
+    "home_url": "https://nlp.gov.ph",
+    "type": "web"
+  },
+  "nln.gov.np": {
+    "name": "National Library of Nepal",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nln.gov.np/search?q={query}",
+    "home_url": "https://nln.gov.np",
+    "type": "web"
+  },
+  "nls.gov.bt": {
+    "name": "National Library & Archives of Bhutan",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nls.gov.bt/search?q={query}",
+    "home_url": "https://nls.gov.bt",
+    "type": "web"
+  },
+  "bap.gov.bd": {
+    "name": "National Library of Bangladesh",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bap.gov.bd/search?q={query}",
+    "home_url": "https://bap.gov.bd",
+    "type": "web"
+  },
+  "natlib.gov.lk": {
+    "name": "National Library of Sri Lanka",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://natlib.gov.lk/search?q={query}",
+    "home_url": "https://natlib.gov.lk",
+    "type": "web"
+  },
+  "nlpi.gov.tw": {
+    "name": "National Library of Public Information Taiwan",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlpi.gov.tw/search?q={query}",
+    "home_url": "https://nlpi.gov.tw",
+    "type": "web"
+  },
+  "ncl.edu.tw": {
+    "name": "National Central Library Taiwan",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://ncl.edu.tw/search?q={query}",
+    "home_url": "https://ncl.edu.tw",
+    "type": "web"
+  },
+  "bn.gov.br": {
+    "name": "Fundação Biblioteca Nacional (Brazil)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bn.gov.br/search?q={query}",
+    "home_url": "https://bn.gov.br",
+    "type": "web"
+  },
+  "bn.gov.ar": {
+    "name": "Biblioteca Nacional Mariano Moreno (Argentina)",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bn.gov.ar/search?q={query}",
+    "home_url": "https://bn.gov.ar",
+    "type": "web"
+  },
+  "bnm.gov.ma": {
+    "name": "Bibliothèque Nationale du Royaume du Maroc",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bnm.gov.ma/search?q={query}",
+    "home_url": "https://bnm.gov.ma",
+    "type": "web"
+  },
+  "nl.gov.eg": {
+    "name": "Egyptian National Library and Archives",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nl.gov.eg/search?q={query}",
+    "home_url": "https://nl.gov.eg",
+    "type": "web"
+  },
+  "nlsa.ac.za": {
+    "name": "National Library of South Africa",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nlsa.ac.za/search?q={query}",
+    "home_url": "https://nlsa.ac.za",
+    "type": "web"
+  },
+  "nln.gov.ng": {
+    "name": "National Library of Nigeria",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nln.gov.ng/search?q={query}",
+    "home_url": "https://nln.gov.ng",
+    "type": "web"
+  },
+  "kenyalibrary.or.ke": {
+    "name": "Kenya National Library Service",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://kenyalibrary.or.ke/search?q={query}",
+    "home_url": "https://kenyalibrary.or.ke",
+    "type": "web"
+  },
+  "nla.gov.gh": {
+    "name": "National Library Authority Ghana",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nla.gov.gh/search?q={query}",
+    "home_url": "https://nla.gov.gh",
+    "type": "web"
+  },
+  "bnrm.ma": {
+    "name": "Bibliothèque Nationale de Rabat",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bnrm.ma/search?q={query}",
+    "home_url": "https://bnrm.ma",
+    "type": "web"
+  },
+  "nli.org.il": {
+    "name": "National Library of Israel",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://nli.org.il/search?q={query}",
+    "home_url": "https://nli.org.il",
+    "type": "web"
+  },
+  "dubaiculture.gov.ae/en/libraries": {
+    "name": "Dubai Public Libraries",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://dubaiculture.gov.ae/en/libraries/search?q={query}",
+    "home_url": "https://dubaiculture.gov.ae/en/libraries",
+    "type": "web"
+  },
+  "qnl.qa": {
+    "name": "Qatar National Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://qnl.qa/search?q={query}",
+    "home_url": "https://qnl.qa",
+    "type": "web"
+  },
+  "kfnl.gov.sa": {
+    "name": "King Fahd National Library Saudi Arabia",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://kfnl.gov.sa/search?q={query}",
+    "home_url": "https://kfnl.gov.sa",
+    "type": "web"
+  },
+  "bav.vatican.va": {
+    "name": "Vatican Apostolic Library",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bav.vatican.va/search?q={query}",
+    "home_url": "https://bav.vatican.va",
+    "type": "web"
+  },
+  "bncf.firenze.it": {
+    "name": "Biblioteca Nazionale Centrale di Firenze",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bncf.firenze.it/search?q={query}",
+    "home_url": "https://bncf.firenze.it",
+    "type": "web"
+  },
+  "bnc.cat": {
+    "name": "Biblioteca de Catalunya",
+    "category": "archival",
+    "legitimate": true,
+    "search_url": "https://bnc.cat/search?q={query}",
+    "home_url": "https://bnc.cat",
+    "type": "web"
+  },
+  "press.uchicago.edu": {
+    "name": "University of Chicago Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://press.uchicago.edu/search?q={query}",
+    "home_url": "https://press.uchicago.edu",
+    "type": "web"
+  },
+  "mitpress.mit.edu": {
+    "name": "MIT Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://mitpress.mit.edu/search?q={query}",
+    "home_url": "https://mitpress.mit.edu",
+    "type": "web"
+  },
+  "hup.harvard.edu": {
+    "name": "Harvard University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hup.harvard.edu/search?q={query}",
+    "home_url": "https://hup.harvard.edu",
+    "type": "web"
+  },
+  "yalebooks.yale.edu": {
+    "name": "Yale University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://yalebooks.yale.edu/search?q={query}",
+    "home_url": "https://yalebooks.yale.edu",
+    "type": "web"
+  },
+  "press.princeton.edu": {
+    "name": "Princeton University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://press.princeton.edu/search?q={query}",
+    "home_url": "https://press.princeton.edu",
+    "type": "web"
+  },
+  "cup.columbia.edu": {
+    "name": "Columbia University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cup.columbia.edu/search?q={query}",
+    "home_url": "https://cup.columbia.edu",
+    "type": "web"
+  },
+  "sup.org": {
+    "name": "Stanford University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://sup.org/search?q={query}",
+    "home_url": "https://sup.org",
+    "type": "web"
+  },
+  "ucpress.edu": {
+    "name": "University of California Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ucpress.edu/search?q={query}",
+    "home_url": "https://ucpress.edu",
+    "type": "web"
+  },
+  "cornellpress.cornell.edu": {
+    "name": "Cornell University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cornellpress.cornell.edu/search?q={query}",
+    "home_url": "https://cornellpress.cornell.edu",
+    "type": "web"
+  },
+  "dukeupress.edu": {
+    "name": "Duke University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://dukeupress.edu/search?q={query}",
+    "home_url": "https://dukeupress.edu",
+    "type": "web"
+  },
+  "press.jhu.edu": {
+    "name": "Johns Hopkins University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://press.jhu.edu/search?q={query}",
+    "home_url": "https://press.jhu.edu",
+    "type": "web"
+  },
+  "upenn.edu/pennpress": {
+    "name": "University of Pennsylvania Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://upenn.edu/pennpress/search?q={query}",
+    "home_url": "https://upenn.edu/pennpress",
+    "type": "web"
+  },
+  "upress.umn.edu": {
+    "name": "University of Minnesota Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://upress.umn.edu/search?q={query}",
+    "home_url": "https://upress.umn.edu",
+    "type": "web"
+  },
+  "uwapress.washington.edu": {
+    "name": "University of Washington Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uwapress.washington.edu/search?q={query}",
+    "home_url": "https://uwapress.washington.edu",
+    "type": "web"
+  },
+  "iupress.org": {
+    "name": "Indiana University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://iupress.org/search?q={query}",
+    "home_url": "https://iupress.org",
+    "type": "web"
+  },
+  "press.uillinois.edu": {
+    "name": "University of Illinois Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://press.uillinois.edu/search?q={query}",
+    "home_url": "https://press.uillinois.edu",
+    "type": "web"
+  },
+  "utexaspress.org": {
+    "name": "University of Texas Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://utexaspress.org/search?q={query}",
+    "home_url": "https://utexaspress.org",
+    "type": "web"
+  },
+  "ugapress.org": {
+    "name": "University of Georgia Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ugapress.org/search?q={query}",
+    "home_url": "https://ugapress.org",
+    "type": "web"
+  },
+  "uncpress.org": {
+    "name": "University of North Carolina Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://uncpress.org/search?q={query}",
+    "home_url": "https://uncpress.org",
+    "type": "web"
+  },
+  "ndpress.nd.edu": {
+    "name": "University of Notre Dame Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://ndpress.nd.edu/search?q={query}",
+    "home_url": "https://ndpress.nd.edu",
+    "type": "web"
+  },
+  "oup.com": {
+    "name": "Oxford University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://oup.com/search?q={query}",
+    "home_url": "https://oup.com",
+    "type": "web"
+  },
+  "cambridge.org/academic": {
+    "name": "Cambridge University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://cambridge.org/academic/search?q={query}",
+    "home_url": "https://cambridge.org/academic",
+    "type": "web"
+  },
+  "euppublishing.com": {
+    "name": "Edinburgh University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://euppublishing.com/search?q={query}",
+    "home_url": "https://euppublishing.com",
+    "type": "web"
+  },
+  "mup.manchester.ac.uk": {
+    "name": "Manchester University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://mup.manchester.ac.uk/search?q={query}",
+    "home_url": "https://mup.manchester.ac.uk",
+    "type": "web"
+  },
+  "amsterdamuniversitypress.com": {
+    "name": "Amsterdam University Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://amsterdamuniversitypress.com/search?q={query}",
+    "home_url": "https://amsterdamuniversitypress.com",
+    "type": "web"
+  },
+  "degruyter.com": {
+    "name": "De Gruyter Academic",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://degruyter.com/search?q={query}",
+    "home_url": "https://degruyter.com",
+    "type": "web"
+  },
+  "brill.com": {
+    "name": "Brill Publishers",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://brill.com/search?q={query}",
+    "home_url": "https://brill.com",
+    "type": "web"
+  },
+  "bloomsburyacademic.com": {
+    "name": "Bloomsbury Academic",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://bloomsburyacademic.com/search?q={query}",
+    "home_url": "https://bloomsburyacademic.com",
+    "type": "web"
+  },
+  "peterlang.com": {
+    "name": "Peter Lang International Academic",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://peterlang.com/search?q={query}",
+    "home_url": "https://peterlang.com",
+    "type": "web"
+  },
+  "routledge.com": {
+    "name": "Routledge (Taylor & Francis)",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://routledge.com/search?q={query}",
+    "home_url": "https://routledge.com",
+    "type": "web"
+  },
+  "palgrave.com": {
+    "name": "Palgrave Macmillan",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://palgrave.com/search?q={query}",
+    "home_url": "https://palgrave.com",
+    "type": "web"
+  },
+  "iospress.nl": {
+    "name": "IOS Press",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://iospress.nl/search?q={query}",
+    "home_url": "https://iospress.nl",
+    "type": "web"
+  },
+  "intechopen.com": {
+    "name": "IntechOpen Open Access Books",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://intechopen.com/search?q={query}",
+    "home_url": "https://intechopen.com",
+    "type": "web"
+  },
+  "hindawi.com": {
+    "name": "Hindawi Academic Publishing",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://hindawi.com/search?q={query}",
+    "home_url": "https://hindawi.com",
+    "type": "web"
+  },
+  "mdpi.com/books": {
+    "name": "MDPI Books",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://mdpi.com/books/search?q={query}",
+    "home_url": "https://mdpi.com/books",
+    "type": "web"
+  },
+  "frontiersin.org/books": {
+    "name": "Frontiers Research Topics & Books",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://frontiersin.org/books/search?q={query}",
+    "home_url": "https://frontiersin.org/books",
+    "type": "web"
+  },
+  "plos.org": {
+    "name": "PLOS Open Access",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://plos.org/search?q={query}",
+    "home_url": "https://plos.org",
+    "type": "web"
+  },
+  "biomedcentral.com": {
+    "name": "BioMed Central",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://biomedcentral.com/search?q={query}",
+    "home_url": "https://biomedcentral.com",
+    "type": "web"
+  },
+  "springeropen.com": {
+    "name": "SpringerOpen Books",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://springeropen.com/search?q={query}",
+    "home_url": "https://springeropen.com",
+    "type": "web"
+  },
+  "elife.org": {
+    "name": "eLife Sciences",
+    "category": "academic",
+    "legitimate": true,
+    "search_url": "https://elife.org/search?q={query}",
+    "home_url": "https://elife.org",
+    "type": "web"
+  },
+  "nationallibrary.gov.in": {
+    "name": "National Library of India (Kolkata)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://nationallibrary.gov.in/search?q={query}",
+    "home_url": "https://nationallibrary.gov.in",
+    "type": "web"
+  },
+  "connemaralibrary.tn.gov.in": {
+    "name": "Connemara Public Library (Chennai)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://connemaralibrary.tn.gov.in/search?q={query}",
+    "home_url": "https://connemaralibrary.tn.gov.in",
+    "type": "web"
+  },
+  "asiaticsociety.org.in": {
+    "name": "Asiatic Society of Mumbai",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://asiaticsociety.org.in/search?q={query}",
+    "home_url": "https://asiaticsociety.org.in",
+    "type": "web"
+  },
+  "khudabakhshlibrary.org": {
+    "name": "Khuda Bakhsh Oriental Public Library (Patna)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://khudabakhshlibrary.org/search?q={query}",
+    "home_url": "https://khudabakhshlibrary.org",
+    "type": "web"
+  },
+  "tmssmlibrary.com": {
+    "name": "Saraswathi Mahal Library (Thanjavur)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://tmssmlibrary.com/search?q={query}",
+    "home_url": "https://tmssmlibrary.com",
+    "type": "web"
+  },
+  "rampurraza.gov.in": {
+    "name": "Rampur Raza Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://rampurraza.gov.in/search?q={query}",
+    "home_url": "https://rampurraza.gov.in",
+    "type": "web"
+  },
+  "shridharmasthala.org": {
+    "name": "Manjusha Sanskrit Manuscript Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://shridharmasthala.org/search?q={query}",
+    "home_url": "https://shridharmasthala.org",
+    "type": "web"
+  },
+  "sanskrit.nic.in": {
+    "name": "Central Sanskrit University Digital Archive",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://sanskrit.nic.in/search?q={query}",
+    "home_url": "https://sanskrit.nic.in",
+    "type": "web"
+  },
+  "sanskritlibrary.org": {
+    "name": "The Sanskrit Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://sanskritlibrary.org/search?q={query}",
+    "home_url": "https://sanskritlibrary.org",
+    "type": "web"
+  },
+  "muktabodha.org": {
+    "name": "Muktabodha Indological Research Institute",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://muktabodha.org/search?q={query}",
+    "home_url": "https://muktabodha.org",
+    "type": "web"
+  },
+  "vedicheritage.gov.in": {
+    "name": "Vedic Heritage Portal (Govt of India)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://vedicheritage.gov.in/search?q={query}",
+    "home_url": "https://vedicheritage.gov.in",
+    "type": "web"
+  },
+  "rarebooksocietyofindia.org": {
+    "name": "Rare Book Society of India",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://rarebooksocietyofindia.org/search?q={query}",
+    "home_url": "https://rarebooksocietyofindia.org",
+    "type": "web"
+  },
+  "sanskritdocuments.org/scannedbooks": {
+    "name": "Scanned Sanskrit Books Archive",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://sanskritdocuments.org/scannedbooks/search?q={query}",
+    "home_url": "https://sanskritdocuments.org/scannedbooks",
+    "type": "web"
+  },
+  "indicethos.org": {
+    "name": "Indic Ethos Digital Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://indicethos.org/search?q={query}",
+    "home_url": "https://indicethos.org",
+    "type": "web"
+  },
+  "ignca.nic.in/manuscripts": {
+    "name": "Kalanidhi Manuscripts Archive (IGNCA)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://ignca.nic.in/manuscripts/search?q={query}",
+    "home_url": "https://ignca.nic.in/manuscripts",
+    "type": "web"
+  },
+  "ciil.org": {
+    "name": "Central Institute of Indian Languages",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://ciil.org/search?q={query}",
+    "home_url": "https://ciil.org",
+    "type": "web"
+  },
+  "cihts.ac.in": {
+    "name": "Central Institute of Higher Tibetan Studies Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://cihts.ac.in/search?q={query}",
+    "home_url": "https://cihts.ac.in",
+    "type": "web"
+  },
+  "smlibrary.org": {
+    "name": "State Central Library (Hyderabad)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://smlibrary.org/search?q={query}",
+    "home_url": "https://smlibrary.org",
+    "type": "web"
+  },
+  "statelibrary.kerala.gov.in": {
+    "name": "Kerala State Central Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://statelibrary.kerala.gov.in/search?q={query}",
+    "home_url": "https://statelibrary.kerala.gov.in",
+    "type": "web"
+  },
+  "dpl.gov.in": {
+    "name": "Delhi Public Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://dpl.gov.in/search?q={query}",
+    "home_url": "https://dpl.gov.in",
+    "type": "web"
+  },
+  "mumbaiuniversity.ac.in/library": {
+    "name": "Jawaharlal Nehru Library (University of Mumbai)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://mumbaiuniversity.ac.in/library/search?q={query}",
+    "home_url": "https://mumbaiuniversity.ac.in/library",
+    "type": "web"
+  },
+  "unom.ac.in/library": {
+    "name": "Madras University Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://unom.ac.in/library/search?q={query}",
+    "home_url": "https://unom.ac.in/library",
+    "type": "web"
+  },
+  "puchd.ac.in/library": {
+    "name": "Panjab University AC Joshi Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://puchd.ac.in/library/search?q={query}",
+    "home_url": "https://puchd.ac.in/library",
+    "type": "web"
+  },
+  "allduniv.ac.in/library": {
+    "name": "Allahabad University Library",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://allduniv.ac.in/library/search?q={query}",
+    "home_url": "https://allduniv.ac.in/library",
+    "type": "web"
+  },
+  "amu.ac.in/libraries": {
+    "name": "Maulana Azad Library (AMU)",
+    "category": "regional - hindi",
+    "legitimate": true,
+    "search_url": "https://amu.ac.in/libraries/search?q={query}",
+    "home_url": "https://amu.ac.in/libraries",
+    "type": "web"
+  },
+  "mangadex.cc": {
+    "name": "MangaDex Mirror",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangadex.cc/search?q={query}",
+    "home_url": "https://mangadex.cc",
+    "type": "web"
+  },
+  "mangasee123.com": {
+    "name": "MangaSee",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangasee123.com/search?q={query}",
+    "home_url": "https://mangasee123.com",
+    "type": "web"
+  },
+  "manga4life.com": {
+    "name": "MangaLife",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manga4life.com/search?q={query}",
+    "home_url": "https://manga4life.com",
+    "type": "web"
+  },
+  "bato.to": {
+    "name": "Bato.to Manga",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://bato.to/search?q={query}",
+    "home_url": "https://bato.to",
+    "type": "web"
+  },
+  "dynasty-scans.com": {
+    "name": "Dynasty Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://dynasty-scans.com/search?q={query}",
+    "home_url": "https://dynasty-scans.com",
+    "type": "web"
+  },
+  "mangakomi.io": {
+    "name": "MangaKomi",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangakomi.io/search?q={query}",
+    "home_url": "https://mangakomi.io",
+    "type": "web"
+  },
+  "mangastream.mobi": {
+    "name": "MangaStream",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangastream.mobi/search?q={query}",
+    "home_url": "https://mangastream.mobi",
+    "type": "web"
+  },
+  "readm.org": {
+    "name": "ReadM",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://readm.org/search?q={query}",
+    "home_url": "https://readm.org",
+    "type": "web"
+  },
+  "manganelo.com": {
+    "name": "MangaNelo",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manganelo.com/search?q={query}",
+    "home_url": "https://manganelo.com",
+    "type": "web"
+  },
+  "mangabuddy.com": {
+    "name": "MangaBuddy",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangabuddy.com/search?q={query}",
+    "home_url": "https://mangabuddy.com",
+    "type": "web"
+  },
+  "mangabat.com": {
+    "name": "MangaBat",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangabat.com/search?q={query}",
+    "home_url": "https://mangabat.com",
+    "type": "web"
+  },
+  "mangakik.com": {
+    "name": "MangaKik",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangakik.com/search?q={query}",
+    "home_url": "https://mangakik.com",
+    "type": "web"
+  },
+  "mangatx.com": {
+    "name": "MangaTX",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://mangatx.com/search?q={query}",
+    "home_url": "https://mangatx.com",
+    "type": "web"
+  },
+  "1stkissmanga.io": {
+    "name": "1stKissManga",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://1stkissmanga.io/search?q={query}",
+    "home_url": "https://1stkissmanga.io",
+    "type": "web"
+  },
+  "zinmanga.com": {
+    "name": "ZinManga",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://zinmanga.com/search?q={query}",
+    "home_url": "https://zinmanga.com",
+    "type": "web"
+  },
+  "manhuafast.com": {
+    "name": "ManhuaFast",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manhuafast.com/search?q={query}",
+    "home_url": "https://manhuafast.com",
+    "type": "web"
+  },
+  "manhuaplus.com": {
+    "name": "ManhuaPlus",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manhuaplus.com/search?q={query}",
+    "home_url": "https://manhuaplus.com",
+    "type": "web"
+  },
+  "topmanhua.com": {
+    "name": "TopManhua",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://topmanhua.com/search?q={query}",
+    "home_url": "https://topmanhua.com",
+    "type": "web"
+  },
+  "manhwaclan.com": {
+    "name": "ManhwaClan",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manhwaclan.com/search?q={query}",
+    "home_url": "https://manhwaclan.com",
+    "type": "web"
+  },
+  "manhwatop.com": {
+    "name": "ManhwaTop",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://manhwatop.com/search?q={query}",
+    "home_url": "https://manhwatop.com",
+    "type": "web"
+  },
+  "aquamanga.com": {
+    "name": "AquaManga",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://aquamanga.com/search?q={query}",
+    "home_url": "https://aquamanga.com",
+    "type": "web"
+  },
+  "zeroscans.com": {
+    "name": "ZeroScans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://zeroscans.com/search?q={query}",
+    "home_url": "https://zeroscans.com",
+    "type": "web"
+  },
+  "luminousscans.com": {
+    "name": "Luminous Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://luminousscans.com/search?q={query}",
+    "home_url": "https://luminousscans.com",
+    "type": "web"
+  },
+  "realmscans.to": {
+    "name": "Realm Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://realmscans.to/search?q={query}",
+    "home_url": "https://realmscans.to",
+    "type": "web"
+  },
+  "void-scans.com": {
+    "name": "Void Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://void-scans.com/search?q={query}",
+    "home_url": "https://void-scans.com",
+    "type": "web"
+  },
+  "alpha-scans.org": {
+    "name": "Alpha Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://alpha-scans.org/search?q={query}",
+    "home_url": "https://alpha-scans.org",
+    "type": "web"
+  },
+  "nightcomic.com": {
+    "name": "Night Comic",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://nightcomic.com/search?q={query}",
+    "home_url": "https://nightcomic.com",
+    "type": "web"
+  },
+  "nocturnescans.com": {
+    "name": "Nocturne Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://nocturnescans.com/search?q={query}",
+    "home_url": "https://nocturnescans.com",
+    "type": "web"
+  },
+  "immortalupdates.com": {
+    "name": "Immortal Updates",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://immortalupdates.com/search?q={query}",
+    "home_url": "https://immortalupdates.com",
+    "type": "web"
+  },
+  "skydark.org": {
+    "name": "SkyDark Scans",
+    "category": "comics & manga",
+    "legitimate": false,
+    "search_url": "https://skydark.org/search?q={query}",
+    "home_url": "https://skydark.org",
+    "type": "web"
+  }
+}

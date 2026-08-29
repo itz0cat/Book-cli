@@ -1,0 +1,12 @@
+{
+  "results_dir": "results",
+  "download_dir": "downloads",
+  "default_format": "json",
+  "include_shadow_libraries": false,
+  "plain_mode": false,
+  "max_results_per_source": 10,
+  "timeout": 15,
+  "user_agent": "Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36 Book-OSINT/1.0",
+  "deduplicate": true,
+  "confidence_threshold": 25
+}

@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Results and Downloads content
+results/*
+!results/.gitkeep
+downloads/*
+!downloads/.gitkeep
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE & system
+.vscode/
+.idea/
+.DS_Store
+.system_generated/
