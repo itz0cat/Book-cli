@@ -1,6 +1,6 @@
 """
-Search Autocomplete & Suggestion Engine (v3)
-Fetches and aggregates title suggestions from Local Cache, Open Library, Google Books, and AniList GraphQL.
+Multi-Source Suggestion & Autocomplete Engine
+Local cache, Open Library, Google Books, and AniList GraphQL suggestions.
 """
 
 import os
@@ -9,159 +9,138 @@ import urllib.request
 import urllib.parse
 import difflib
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import unicodedata
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_PATH = os.path.join(BASE_DIR, "data", "suggestion_cache.json")
+CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "suggestion_cache.json")
+
+
+def normalize_query(s):
+    if not s:
+        return ""
+    norm = unicodedata.normalize('NFKC', str(s))
+    # Replace alternate Indic vowels and anusvara variations
+    norm = norm.replace("ई", "इ").replace("ं", "न्")
+    clean = re.sub(r'[^\w\s]', '', norm, flags=re.UNICODE).lower()
+    # Also strip extra whitespace between words
+    return re.sub(r'\s+', '', clean)
 
 
 class SuggestionEngine:
-    def __init__(self, cache_file=None, timeout=5):
-        self.cache_file = cache_file or CACHE_PATH
-        self.timeout = timeout
-        self.session_cache = {}
-        self.local_items = self._load_cache()
+    def __init__(self, cache_path=None):
+        self.cache_path = cache_path or CACHE_PATH
+        self.cache = self._load_cache()
 
     def _load_cache(self):
-        if os.path.exists(self.cache_file):
+        if os.path.exists(self.cache_path):
             try:
-                with open(self.cache_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    return data.get("items", [])
+                with open(self.cache_path, "r", encoding="utf-8") as f:
+                    return json.load(f).get("items", [])
             except Exception:
                 pass
         return []
 
     def _save_cache(self):
-        os.makedirs(os.path.dirname(self.cache_file), exist_ok=True)
         try:
-            with open(self.cache_file, "w", encoding="utf-8") as f:
-                json.dump({"items": self.local_items}, f, indent=2, ensure_ascii=False)
+            os.makedirs(os.path.dirname(self.cache_path), exist_ok=True)
+            with open(self.cache_path, "w", encoding="utf-8") as f:
+                json.dump({"items": self.cache}, f, indent=2, ensure_ascii=False)
         except Exception:
             pass
 
-    def record_confirmed_search(self, title, author=None, category=None):
-        """Records a successful search into the local suggestion cache for future offline suggestions."""
-        if not title or len(title.strip()) < 2:
-            return
-
-        clean_title = title.strip()
-        found = False
-        for item in self.local_items:
-            if item.get("title", "").lower() == clean_title.lower():
-                item["hits"] = item.get("hits", 1) + 1
-                if author and not item.get("author"):
-                    item["author"] = author
-                found = True
-                break
-
-        if not found:
-            self.local_items.append({
-                "title": clean_title,
-                "alt_titles": [],
-                "author": author or "Unknown",
-                "category": category or "general",
-                "hits": 1
-            })
-
-        self._save_cache()
-
-    def _query_local_cache(self, query):
-        q_norm = query.lower().strip()
+    def _match_cache(self, query):
         matches = []
-        for item in self.local_items:
+        q_norm = normalize_query(query)
+        if not q_norm:
+            return matches
+
+        for item in self.cache:
             title = item.get("title", "")
-            t_norm = title.lower()
-            author = item.get("author", "Unknown")
-            alts = item.get("alt_titles", [])
-            hits = item.get("hits", 1)
+            t_norm = normalize_query(title)
+            alt_titles = item.get("alt_titles", [])
 
-            # Prefix match
             score = 0
-            if t_norm.startswith(q_norm):
-                score = 95 + min(hits, 5)
-            elif q_norm in t_norm:
-                score = 80 + min(hits, 5)
+            if q_norm == t_norm:
+                score = 100
+            elif q_norm in t_norm or t_norm in q_norm:
+                score = 88
             else:
-                # Check alternative names
-                alt_matched = False
-                for a in alts:
-                    if q_norm in a.lower():
-                        score = 85 + min(hits, 5)
-                        alt_matched = True
-                        break
-                if not alt_matched:
-                    # Fuzzy match
-                    ratio = difflib.SequenceMatcher(None, q_norm, t_norm).ratio()
-                    if ratio > 0.6:
-                        score = int(ratio * 75) + min(hits, 5)
+                ratio = difflib.SequenceMatcher(None, q_norm, t_norm).ratio()
+                if ratio > 0.6:
+                    score = int(ratio * 85)
 
-            if score > 50:
+            for alt in alt_titles:
+                a_norm = normalize_query(alt)
+                if not a_norm:
+                    continue
+                if q_norm == a_norm:
+                    score = max(score, 98)
+                elif q_norm in a_norm or a_norm in q_norm:
+                    score = max(score, 92)
+                else:
+                    alt_ratio = difflib.SequenceMatcher(None, q_norm, a_norm).ratio()
+                    if alt_ratio > 0.6:
+                        score = max(score, int(alt_ratio * 90))
+
+            if score >= 60:
                 matches.append({
                     "title": title,
-                    "author": author,
-                    "alt": ", ".join(alts) if alts else "",
+                    "author": item.get("author", "Unknown"),
                     "source": "Local Cache",
-                    "score": score
+                    "score": score,
+                    "alt_titles": alt_titles
                 })
         return matches
 
-    def _query_openlibrary(self, query):
-        encoded = urllib.parse.quote(query)
-        url = f"https://openlibrary.org/search.json?q={encoded}&limit=5"
-        req = urllib.request.Request(url, headers={"User-Agent": "Book-OSINT/1.0"})
-        suggestions = []
+    def _fetch_openlibrary(self, query, limit=3):
+        results = []
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                for doc in data.get("docs", [])[:5]:
+            encoded = urllib.parse.quote(query)
+            url = f"https://openlibrary.org/search.json?q={encoded}&limit={limit}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Book-CLI/3.0"})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                for doc in data.get("docs", []):
                     title = doc.get("title")
-                    authors = doc.get("author_name", [])
-                    author_str = authors[0] if authors else "Unknown"
+                    authors = doc.get("author_name", ["Unknown"])
                     if title:
-                        ratio = difflib.SequenceMatcher(None, query.lower(), title.lower()).ratio()
-                        suggestions.append({
+                        results.append({
                             "title": title,
-                            "author": author_str,
-                            "alt": "",
+                            "author": authors[0] if authors else "Unknown",
                             "source": "Open Library",
-                            "score": int(ratio * 80)
+                            "score": 75
                         })
         except Exception:
             pass
-        return suggestions
+        return results
 
-    def _query_google_books(self, query):
-        encoded = urllib.parse.quote(query)
-        url = f"https://www.googleapis.com/books/v1/volumes?q={encoded}&maxResults=5"
-        req = urllib.request.Request(url, headers={"User-Agent": "Book-OSINT/1.0"})
-        suggestions = []
+    def _fetch_google_books(self, query, limit=3):
+        results = []
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                for item in data.get("items", [])[:5]:
+            encoded = urllib.parse.quote(f"intitle:{query}")
+            url = f"https://www.googleapis.com/books/v1/volumes?q={encoded}&maxResults={limit}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Book-CLI/3.0"})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                for item in data.get("items", []):
                     info = item.get("volumeInfo", {})
                     title = info.get("title")
-                    authors = info.get("authors", [])
-                    author_str = authors[0] if authors else "Unknown"
+                    authors = info.get("authors", ["Unknown"])
                     if title:
-                        ratio = difflib.SequenceMatcher(None, query.lower(), title.lower()).ratio()
-                        suggestions.append({
+                        results.append({
                             "title": title,
-                            "author": author_str,
-                            "alt": "",
+                            "author": authors[0] if authors else "Unknown",
                             "source": "Google Books",
-                            "score": int(ratio * 80)
+                            "score": 70
                         })
         except Exception:
             pass
-        return suggestions
+        return results
 
-    def _query_anilist(self, query):
-        """Query AniList GraphQL API for light novels, manga, and alternate cross-referenced titles."""
-        graphql_query = """
+    def _fetch_anilist(self, query, limit=3):
+        results = []
+        graphql = """
         query ($search: String) {
-          Page(page: 1, perPage: 5) {
+          Page(page: 1, perPage: 3) {
             media(search: $search, type: MANGA) {
               title {
                 romaji
@@ -170,9 +149,7 @@ class SuggestionEngine:
               }
               staff(perPage: 1) {
                 nodes {
-                  name {
-                    full
-                  }
+                  name { full }
                 }
               }
               format
@@ -180,95 +157,79 @@ class SuggestionEngine:
           }
         }
         """
-        payload = json.dumps({"query": graphql_query, "variables": {"search": query}}).encode("utf-8")
-        req = urllib.request.Request(
-            "https://graphql.anilist.co",
-            data=payload,
-            headers={"Content-Type": "application/json", "User-Agent": "Book-OSINT/1.0"}
-        )
-        suggestions = []
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                media_list = data.get("data", {}).get("Page", {}).get("media", [])
-                for m in media_list:
-                    titles = m.get("title", {})
-                    eng = titles.get("english")
-                    romaji = titles.get("romaji")
-                    native = titles.get("native")
-                    fmt = m.get("format", "MANGA").lower().replace("_", " ")
+            payload = json.dumps({"query": graphql, "variables": {"search": query}}).encode("utf-8")
+            req = urllib.request.Request(
+                "https://graphql.anilist.co",
+                data=payload,
+                headers={"Content-Type": "application/json", "User-Agent": "Book-CLI/3.0"}
+            )
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                for m in data.get("data", {}).get("Page", {}).get("media", []):
+                    t = m.get("title", {})
+                    eng = t.get("english")
+                    romaji = t.get("romaji")
+                    native = t.get("native")
+                    staff = m.get("staff", {}).get("nodes", [])
+                    author = staff[0].get("name", {}).get("full") if staff else "Unknown"
+                    fmt = m.get("format", "MANGA").lower()
 
-                    # Author/Staff
-                    staff_nodes = m.get("staff", {}).get("nodes", [])
-                    author = staff_nodes[0].get("name", {}).get("full") if staff_nodes else "Various"
-
-                    # Primary title display
-                    if eng and romaji and eng.lower() != romaji.lower():
-                        display_title = f"{eng} ({romaji})"
-                        alt_str = native or ""
-                    elif eng:
-                        display_title = eng
-                        alt_str = romaji or native or ""
-                    else:
-                        display_title = romaji or native or "Unknown Title"
-                        alt_str = native or ""
-
-                    ratio = difflib.SequenceMatcher(None, query.lower(), (eng or romaji or "").lower()).ratio()
-                    suggestions.append({
-                        "title": f"{display_title} [{fmt}]",
-                        "author": author,
-                        "alt": alt_str,
-                        "source": "AniList (Manga/LN)",
-                        "score": int(ratio * 90) + 10
-                    })
+                    display_title = eng if eng else (romaji or native or "")
+                    if display_title:
+                        alt_str = f" ({romaji})" if romaji and romaji != display_title else ""
+                        results.append({
+                            "title": f"{display_title}{alt_str} [{fmt}]",
+                            "author": author,
+                            "source": "AniList (Manga/LN)",
+                            "score": 78
+                        })
         except Exception:
             pass
-        return suggestions
+        return results
 
-    def get_suggestions(self, query, limit=5):
-        """
-        Returns ranked and deduplicated suggestions across local cache and external APIs.
-        """
-        clean_q = query.strip()
-        if len(clean_q) < 2:
+    def get_suggestions(self, query, limit=4):
+        query = query.strip()
+        if not query or len(query) < 2:
             return []
 
-        if clean_q.lower() in self.session_cache:
-            return self.session_cache[clean_q.lower()]
-
         all_suggestions = []
-        # 1. Local Cache first (instant)
-        local_results = self._query_local_cache(clean_q)
-        all_suggestions.extend(local_results)
+        cache_matches = self._match_cache(query)
+        all_suggestions.extend(cache_matches)
 
-        # 2. Parallel fetch from Open Library, Google Books, and AniList
-        tasks = [
-            self._query_openlibrary,
-            self._query_google_books,
-            self._query_anilist
-        ]
+        if len(all_suggestions) < limit:
+            all_suggestions.extend(self._fetch_anilist(query, limit=2))
+        if len(all_suggestions) < limit:
+            all_suggestions.extend(self._fetch_openlibrary(query, limit=2))
+        if len(all_suggestions) < limit:
+            all_suggestions.extend(self._fetch_google_books(query, limit=2))
 
-        with ThreadPoolExecutor(max_workers=3) as executor:
-            future_to_func = {executor.submit(func, clean_q): func.__name__ for func in tasks}
-            for future in as_completed(future_to_func):
-                try:
-                    res = future.result()
-                    all_suggestions.extend(res)
-                except Exception:
-                    pass
-
-        # Deduplicate by normalized title
         seen = set()
         deduped = []
         for s in all_suggestions:
-            norm_t = re.sub(r'[^a-zA-Z0-9]', '', s["title"].lower())
-            if norm_t and norm_t not in seen:
-                seen.add(norm_t)
+            clean = normalize_query(s["title"])
+            if clean and clean not in seen:
+                seen.add(clean)
                 deduped.append(s)
 
-        # Sort by match score descending
         deduped.sort(key=lambda x: x.get("score", 0), reverse=True)
-        final_list = deduped[:limit]
+        return deduped[:limit]
 
-        self.session_cache[clean_q.lower()] = final_list
-        return final_list
+    def record_confirmed_search(self, title, author=None, category="general"):
+        if not title or len(title.strip()) < 2:
+            return
+        t_clean = title.strip()
+        for item in self.cache:
+            if item.get("title", "").lower() == t_clean.lower():
+                item["hits"] = item.get("hits", 1) + 1
+                self._save_cache()
+                return
+
+        self.cache.append({
+            "title": t_clean,
+            "alt_titles": [],
+            "author": author or "Unknown",
+            "category": category,
+            "hits": 1
+        })
+        self._save_cache()

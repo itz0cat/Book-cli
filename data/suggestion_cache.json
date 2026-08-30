@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "title": "Maha Indrajal (महा इन्द्रजाल)",
+      "alt_titles": [
+        "महा ईन्द्र जाल",
+        "महा इंद्रजाल",
+        "महाइन्द्रजाल",
+        "महाईन्द्रजाल",
+        "इन्द्रजाल",
+        "इंद्रजाल",
+        "Maha Indrajaal",
+        "Brihad Indrajal",
+        "Maha Indrajala",
+        "Maha Indrajal"
+      ],
+      "author": "Narendra Pathak / Traditional",
+      "category": "traditional / occult",
+      "hits": 25
+    },
+    {
       "title": "Your Name (Kimi no Na wa)",
       "alt_titles": [
         "Kimi no Na wa",
@@ -9,19 +27,18 @@
       ],
       "author": "Makoto Shinkai",
       "category": "light novel",
-      "hits": 10
+      "hits": 15
     },
     {
-      "title": "Maha Indrajal (महा इन्द्रजाल)",
+      "title": "The Art of War",
       "alt_titles": [
-        "Maha Indrajaal",
-        "Brihad Indrajal",
-        "Maha Indrajala",
-        "इंद्रजाल"
+        "Art of War",
+        "Sun Tzu Art of War",
+        "孫子兵法"
       ],
-      "author": "Narendra Pathak / Traditional",
-      "category": "traditional / occult",
-      "hits": 15
+      "author": "Sun Tzu",
+      "category": "philosophy / strategy",
+      "hits": 20
     },
     {
       "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
@@ -30,7 +47,7 @@
       ],
       "author": "Robert C. Martin",
       "category": "technical",
-      "hits": 8
+      "hits": 10
     },
     {
       "title": "The Pragmatic Programmer",
@@ -39,7 +56,7 @@
       ],
       "author": "Andrew Hunt, David Thomas",
       "category": "technical",
-      "hits": 8
+      "hits": 10
     },
     {
       "title": "Solo Leveling (Only I Level Up)",
@@ -49,46 +66,19 @@
       ],
       "author": "Chugong",
       "category": "light novel / manhwa",
-      "hits": 12
-    },
-    {
-      "title": "Sword Art Online",
-      "alt_titles": [
-        "SAO",
-        "ソードアート・オンライン"
-      ],
-      "author": "Reki Kawahara",
-      "category": "light novel",
-      "hits": 9
-    },
-    {
-      "title": "Overlord",
-      "alt_titles": [
-        "オーバーロード"
-      ],
-      "author": "Kugane Maruyama",
-      "category": "light novel",
-      "hits": 7
-    },
-    {
-      "title": "1984",
-      "alt_titles": [
-        "Nineteen Eighty-Four"
-      ],
-      "author": "George Orwell",
-      "category": "fiction",
-      "hits": 10
+      "hits": 15
     },
     {
       "title": "Bhagavad Gita As It Is",
       "alt_titles": [
         "Bhagavad Gita",
         "श्रीमद्भगवद्गीता",
+        "भगवद गीता",
         "Gita"
       ],
       "author": "A.C. Bhaktivedanta Swami Prabhupada",
       "category": "philosophical",
-      "hits": 14
+      "hits": 18
     },
     {
       "title": "Dune",
@@ -97,28 +87,7 @@
       ],
       "author": "Frank Herbert",
       "category": "sci-fi",
-      "hits": 9
-    },
-    {
-      "title": "Clean Code",
-      "alt_titles": [],
-      "author": "Unknown",
-      "category": "general",
-      "hits": 1
-    },
-    {
-      "title": "Your Name",
-      "alt_titles": [],
-      "author": "Unknown",
-      "category": "general",
-      "hits": 1
-    },
-    {
-      "title": "your name. (Kimi no Na wa.)",
-      "alt_titles": [],
-      "author": "Unknown",
-      "category": "general",
-      "hits": 1
+      "hits": 10
     }
   ]
 }

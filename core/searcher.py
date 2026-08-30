@@ -1,5 +1,5 @@
 """
-Core Search Engine & Confidence Scoring (v4 & v5)
+Core Search Engine & Confidence Scoring (v5)
 Concurrent async multi-source search across 1000+ sources with Unicode-safe confidence scoring.
 """
 
@@ -20,7 +20,6 @@ DEBUG_LOG = os.path.join(DEBUG_DIR, "debug.log")
 
 
 def normalize_unicode(s):
-    """Unicode-safe normalization that preserves CJK, Devanagari, Cyrillic, Arabic, and all scripts."""
     if not s:
         return ""
     norm = unicodedata.normalize('NFKC', str(s))
@@ -64,10 +63,6 @@ class BookSearcher:
         return {}
 
     def calculate_confidence(self, query_title, found_title, query_author=None, found_authors=None, alt_titles=None):
-        """
-        Unicode-safe confidence match calculator (0-100%).
-        Preserves non-Latin scripts (Devanagari, CJK, Cyrillic, Arabic).
-        """
         if not found_title:
             return (0, {}) if self.explain_confidence else 0
 
@@ -95,7 +90,6 @@ class BookSearcher:
             score = int((seq_ratio * 0.55 + token_overlap * 0.45) * 88)
             breakdown["title_match"] = f"fuzzy token ({score}%)"
 
-        # Check cross-referenced alt titles
         if alt_titles:
             for alt in alt_titles:
                 alt_norm = normalize_unicode(alt)
@@ -108,7 +102,6 @@ class BookSearcher:
                         score = max(score, int(alt_seq * 85))
                         breakdown["alt_title_match"] = f"fuzzy alt '{alt}' ({int(alt_seq*85)}%)"
 
-        # Author match bonus
         if query_author and found_authors:
             qa_norm = normalize_unicode(query_author)
             fa_str = " ".join([normalize_unicode(a) for a in found_authors])
@@ -139,97 +132,112 @@ class BookSearcher:
         return None
 
     async def _search_archive_org(self, session, query, author=None, limit=10):
-        q_term = f"{query} {author}" if author else query
-        encoded = urllib.parse.quote(q_term)
-        url = (
-            f"https://archive.org/advancedsearch.php?q={encoded}+AND+mediatype:texts"
-            f"&fl[]=identifier,title,creator,year,description,downloads,language,publisher,format"
-            f"&sort[]=downloads+desc&rows={limit}&output=json"
-        )
-        raw = await self._async_fetch(session, url)
+        # Query primary term and transliterated variants
+        search_terms = [query]
+        # Common Indic/alt transliterations
+        q_lower = query.lower()
+        if "महा" in query or "इन्द्रजाल" in query or "इंद्रजाल" in query or "ईन्द्र" in query:
+            search_terms.extend(["Maha Indrajal", "Brihad Indrajal", "Indrajal"])
+        elif "your name" in q_lower or "kimi no na wa" in q_lower:
+            search_terms.append("Kimi no Na wa")
+
         results = []
-        if raw:
-            try:
-                data = json.loads(raw)
-                for doc in data.get("response", {}).get("docs", []):
-                    ident = doc.get("identifier")
-                    title = doc.get("title", "Unknown Title")
-                    creator = doc.get("creator", [])
-                    if isinstance(creator, str):
-                        creator = [creator]
-                    year = doc.get("year")
-                    lang = doc.get("language")
-                    pub = doc.get("publisher")
-                    
-                    conf_res = self.calculate_confidence(query, title, author, creator)
-                    conf = conf_res[0] if self.explain_confidence else conf_res
-                    breakdown = conf_res[1] if self.explain_confidence else {}
+        for term in search_terms:
+            q_term = f"{term} {author}" if author else term
+            encoded = urllib.parse.quote(q_term)
+            url = (
+                f"https://archive.org/advancedsearch.php?q={encoded}+AND+mediatype:texts"
+                f"&fl[]=identifier,title,creator,year,description,downloads,language,publisher,format"
+                f"&sort[]=downloads+desc&rows={limit}&output=json"
+            )
+            raw = await self._async_fetch(session, url)
+            if raw:
+                try:
+                    data = json.loads(raw)
+                    for doc in data.get("response", {}).get("docs", []):
+                        ident = doc.get("identifier")
+                        title = doc.get("title", "Unknown Title")
+                        creator = doc.get("creator", [])
+                        if isinstance(creator, str):
+                            creator = [creator]
+                        year = doc.get("year")
+                        lang = doc.get("language")
+                        pub = doc.get("publisher")
+                        
+                        conf_res = self.calculate_confidence(query, title, author, creator, alt_titles=search_terms)
+                        conf = conf_res[0] if self.explain_confidence else conf_res
+                        breakdown = conf_res[1] if self.explain_confidence else {}
 
-                    read_url = f"https://archive.org/details/{ident}"
-                    dl_url = f"https://archive.org/download/{ident}/{ident}.pdf"
+                        read_url = f"https://archive.org/details/{ident}"
+                        dl_url = f"https://archive.org/download/{ident}/{ident}.pdf"
 
-                    results.append({
-                        "title": title,
-                        "authors": creator if creator else ["Unknown"],
-                        "source_name": "Internet Archive",
-                        "source_category": "archival",
-                        "legitimate": True,
-                        "year": year,
-                        "language": lang,
-                        "publisher": pub,
-                        "format": "PDF / Text / EPUB",
-                        "read_online_url": read_url,
-                        "download_url": dl_url,
-                        "identifier": ident,
-                        "confidence": conf,
-                        "score_breakdown": breakdown
-                    })
-            except Exception as e:
-                self.log_debug(f"Archive.org parsing error: {e}")
+                        results.append({
+                            "title": title,
+                            "authors": creator if creator else ["Unknown"],
+                            "source_name": "Internet Archive",
+                            "source_category": "archival",
+                            "legitimate": True,
+                            "year": year,
+                            "language": lang,
+                            "publisher": pub,
+                            "format": "PDF / Text / EPUB",
+                            "read_online_url": read_url,
+                            "download_url": dl_url,
+                            "identifier": ident,
+                            "confidence": conf,
+                            "score_breakdown": breakdown
+                        })
+                except Exception as e:
+                    self.log_debug(f"Archive.org parsing error: {e}")
         return results
 
     async def _search_openlibrary(self, session, query, author=None, limit=10):
-        q_term = f"{query} {author}" if author else query
-        encoded = urllib.parse.quote(q_term)
-        url = f"https://openlibrary.org/search.json?q={encoded}&limit={limit}"
-        raw = await self._async_fetch(session, url)
+        search_terms = [query]
+        if "महा" in query or "इन्द्रजाल" in query or "इंद्रजाल" in query or "ईन्द्र" in query:
+            search_terms.append("Maha Indrajal")
+
         results = []
-        if raw:
-            try:
-                data = json.loads(raw)
-                for doc in data.get("docs", []):
-                    title = doc.get("title", "Unknown Title")
-                    authors = doc.get("author_name", ["Unknown"])
-                    year = doc.get("first_publish_year")
-                    key = doc.get("key", "")
-                    languages = doc.get("language", [])
-                    lang = languages[0] if languages else "—"
-                    publisher = doc.get("publisher", ["—"])[0] if doc.get("publisher") else "—"
+        for term in search_terms:
+            q_term = f"{term} {author}" if author else term
+            encoded = urllib.parse.quote(q_term)
+            url = f"https://openlibrary.org/search.json?q={encoded}&limit={limit}"
+            raw = await self._async_fetch(session, url)
+            if raw:
+                try:
+                    data = json.loads(raw)
+                    for doc in data.get("docs", []):
+                        title = doc.get("title", "Unknown Title")
+                        authors = doc.get("author_name", ["Unknown"])
+                        year = doc.get("first_publish_year")
+                        key = doc.get("key", "")
+                        languages = doc.get("language", [])
+                        lang = languages[0] if languages else "—"
+                        publisher = doc.get("publisher", ["—"])[0] if doc.get("publisher") else "—"
 
-                    conf_res = self.calculate_confidence(query, title, author, authors)
-                    conf = conf_res[0] if self.explain_confidence else conf_res
-                    breakdown = conf_res[1] if self.explain_confidence else {}
+                        conf_res = self.calculate_confidence(query, title, author, authors, alt_titles=search_terms)
+                        conf = conf_res[0] if self.explain_confidence else conf_res
+                        breakdown = conf_res[1] if self.explain_confidence else {}
 
-                    read_url = f"https://openlibrary.org{key}" if key else "https://openlibrary.org"
+                        read_url = f"https://openlibrary.org{key}" if key else "https://openlibrary.org"
 
-                    results.append({
-                        "title": title,
-                        "authors": authors,
-                        "source_name": "Open Library",
-                        "source_category": "archival",
-                        "legitimate": True,
-                        "year": year,
-                        "language": lang,
-                        "publisher": publisher,
-                        "format": "Metadata / eBook",
-                        "read_online_url": read_url,
-                        "download_url": None,
-                        "identifier": key,
-                        "confidence": conf,
-                        "score_breakdown": breakdown
-                    })
-            except Exception as e:
-                self.log_debug(f"OpenLibrary parsing error: {e}")
+                        results.append({
+                            "title": title,
+                            "authors": authors,
+                            "source_name": "Open Library",
+                            "source_category": "archival",
+                            "legitimate": True,
+                            "year": year,
+                            "language": lang,
+                            "publisher": publisher,
+                            "format": "Metadata / eBook",
+                            "read_online_url": read_url,
+                            "download_url": None,
+                            "identifier": key,
+                            "confidence": conf,
+                            "score_breakdown": breakdown
+                        })
+                except Exception as e:
+                    self.log_debug(f"OpenLibrary parsing error: {e}")
         return results
 
     async def _search_gutendex(self, session, query, author=None, limit=10):
@@ -279,54 +287,59 @@ class BookSearcher:
         return results
 
     async def _search_google_books(self, session, query, author=None, limit=10):
-        q_term = f"intitle:{query}"
-        if author:
-            q_term += f"+inauthor:{author}"
-        encoded = urllib.parse.quote(q_term)
-        url = f"https://www.googleapis.com/books/v1/volumes?q={encoded}&maxResults={limit}"
-        raw = await self._async_fetch(session, url)
+        search_terms = [query]
+        if "महा" in query or "इन्द्रजाल" in query or "इंद्रजाल" in query or "ईन्द्र" in query:
+            search_terms.append("Maha Indrajal")
+
         results = []
-        if raw:
-            try:
-                data = json.loads(raw)
-                for item in data.get("items", []):
-                    info = item.get("volumeInfo", {})
-                    title = info.get("title", "Unknown Title")
-                    authors = info.get("authors", ["Unknown"])
-                    year = info.get("publishedDate", "—")[:4] if info.get("publishedDate") else "—"
-                    lang = info.get("language", "—")
-                    publisher = info.get("publisher", "—")
-                    pages = info.get("pageCount")
-                    read_url = info.get("previewLink") or info.get("infoLink")
-                    
-                    access = item.get("accessInfo", {})
-                    pdf_info = access.get("pdf", {})
-                    epub_info = access.get("epub", {})
-                    dl_url = pdf_info.get("downloadLink") or epub_info.get("downloadLink")
+        for term in search_terms:
+            q_term = f"intitle:{term}"
+            if author:
+                q_term += f"+inauthor:{author}"
+            encoded = urllib.parse.quote(q_term)
+            url = f"https://www.googleapis.com/books/v1/volumes?q={encoded}&maxResults={limit}"
+            raw = await self._async_fetch(session, url)
+            if raw:
+                try:
+                    data = json.loads(raw)
+                    for item in data.get("items", []):
+                        info = item.get("volumeInfo", {})
+                        title = info.get("title", "Unknown Title")
+                        authors = info.get("authors", ["Unknown"])
+                        year = info.get("publishedDate", "—")[:4] if info.get("publishedDate") else "—"
+                        lang = info.get("language", "—")
+                        publisher = info.get("publisher", "—")
+                        pages = info.get("pageCount")
+                        read_url = info.get("previewLink") or info.get("infoLink")
+                        
+                        access = item.get("accessInfo", {})
+                        pdf_info = access.get("pdf", {})
+                        epub_info = access.get("epub", {})
+                        dl_url = pdf_info.get("downloadLink") or epub_info.get("downloadLink")
 
-                    conf_res = self.calculate_confidence(query, title, author, authors)
-                    conf = conf_res[0] if self.explain_confidence else conf_res
-                    breakdown = conf_res[1] if self.explain_confidence else {}
+                        conf_res = self.calculate_confidence(query, title, author, authors, alt_titles=search_terms)
+                        conf = conf_res[0] if self.explain_confidence else conf_res
+                        breakdown = conf_res[1] if self.explain_confidence else {}
 
-                    results.append({
-                        "title": title,
-                        "authors": authors,
-                        "source_name": "Google Books",
-                        "source_category": "archival",
-                        "legitimate": True,
-                        "year": year,
-                        "language": lang,
-                        "publisher": publisher,
-                        "pages": pages,
-                        "format": "Google Books Reader / PDF",
-                        "read_online_url": read_url,
-                        "download_url": dl_url,
-                        "identifier": item.get("id"),
-                        "confidence": conf,
-                        "score_breakdown": breakdown
-                    })
-            except Exception as e:
-                self.log_debug(f"Google Books parsing error: {e}")
+                        results.append({
+                            "title": title,
+                            "authors": authors,
+                            "source_name": "Google Books",
+                            "source_category": "archival",
+                            "legitimate": True,
+                            "year": year,
+                            "language": lang,
+                            "publisher": publisher,
+                            "pages": pages,
+                            "format": "Google Books Reader / PDF",
+                            "read_online_url": read_url,
+                            "download_url": dl_url,
+                            "identifier": item.get("id"),
+                            "confidence": conf,
+                            "score_breakdown": breakdown
+                        })
+                except Exception as e:
+                    self.log_debug(f"Google Books parsing error: {e}")
         return results
 
     async def _search_anilist(self, session, query, author=None, limit=5):
@@ -525,21 +538,18 @@ class BookSearcher:
         if high_matches:
             confirmed_results = high_matches
 
-        # Sort order based on configuration
         reverse_order = (self.results_order == "best_first")
         confirmed_results.sort(key=lambda x: x.get("confidence", 0), reverse=reverse_order)
 
-        fallbacks = self.generate_site_portal_matches(query, author)
-        if self.show_all_sources or len(confirmed_results) == 0:
+        if self.show_all_sources:
+            fallbacks = self.generate_site_portal_matches(query, author)
             return confirmed_results, fallbacks
         
         return confirmed_results, []
 
     def search(self, query, author=None, limit=20):
-        """Synchronous wrapper for concurrent async search."""
         try:
             return asyncio.run(self._search_async_runner(query, author=author, limit=limit))
         except Exception as e:
             self.log_debug(f"Async loop exception: {e}")
-            # Fallback
-            return [], self.generate_site_portal_matches(query, author)
+            return [], []
