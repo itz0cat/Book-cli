@@ -1,16 +1,17 @@
 """
-Core Downloader Engine with Resume Support & Mobile Progress Bars
-Streams downloads to disk in chunks, handles connection drops, and supports partial resumption.
+Resumable Streaming Downloader
+Supports HTTP Range header resume, single-line progress, and Archive.org dynamic PDF resolution.
 """
 
 import os
 import sys
 import urllib.request
 import urllib.parse
-import time
+import json
+import re
 
 try:
-    from rich.progress import Progress, BarColumn, DownloadColumn, TransferSpeedColumn, TimeRemainingColumn, TextColumn
+    from rich.progress import Progress, BarColumn, DownloadColumn, TransferSpeedColumn, TimeRemainingColumn
     RICH_AVAILABLE = True
 except ImportError:
     RICH_AVAILABLE = False
@@ -20,111 +21,121 @@ class BookDownloader:
     def __init__(self, download_dir="downloads", plain_mode=False, user_agent=None):
         self.download_dir = download_dir
         self.plain_mode = plain_mode or not RICH_AVAILABLE
-        self.user_agent = user_agent or "Mozilla/5.0 (Linux; Android 10; Mobile) Book-OSINT/1.0"
+        self.user_agent = user_agent or "Book-CLI/3.0 (https://github.com/itz0cat/Book-cli)"
         os.makedirs(self.download_dir, exist_ok=True)
 
     def _sanitize_filename(self, filename):
-        clean = "".join(c for c in filename if c.isalnum() or c in (" ", ".", "_", "-")).rstrip()
-        return clean or "downloaded_book.pdf"
+        clean = re.sub(r'[\\/*?:"<>|]', "", filename)
+        clean = clean.replace(" ", "_").strip()
+        return clean if clean else "downloaded_book.pdf"
 
-    def download(self, url, filename=None, custom_dir=None):
-        """
-        Downloads a file with HTTP Range resume support and single-line mobile-friendly progress.
-        """
-        target_dir = custom_dir or self.download_dir
-        os.makedirs(target_dir, exist_ok=True)
+    def _resolve_archive_org_pdf(self, url):
+        """Resolves the actual PDF filename from Archive.org metadata API if direct download 404s."""
+        m = re.search(r'archive\.org/(?:download|details)/([^/]+)', url)
+        if not m:
+            return None
+        ident = m.group(1)
+        meta_url = f"https://archive.org/metadata/{ident}/files"
+        try:
+            req = urllib.request.Request(meta_url, headers={"User-Agent": self.user_agent})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+                files = data.get("result", [])
+                for f in files:
+                    name = f.get("name", "")
+                    if name.lower().endswith(".pdf"):
+                        enc_name = urllib.parse.quote(name)
+                        return f"https://archive.org/download/{ident}/{enc_name}"
+        except Exception:
+            pass
+        return None
 
+    def download(self, url, filename=None):
         if not filename:
-            parsed = urllib.parse.urlparse(url)
-            filename = os.path.basename(urllib.parse.unquote(parsed.path))
-            if not filename or '.' not in filename:
-                filename = "book_download.pdf"
+            filename = os.path.basename(urllib.parse.urlparse(url).path) or "downloaded_book.pdf"
         
         filename = self._sanitize_filename(filename)
-        target_path = os.path.join(target_dir, filename)
+        dest_path = os.path.join(self.download_dir, filename)
 
-        # Check existing file size for resume
-        initial_bytes = 0
-        if os.path.exists(target_path):
-            initial_bytes = os.path.getsize(target_path)
+        resolved_url = url
+        downloaded_bytes = 0
+        if os.path.exists(dest_path):
+            downloaded_bytes = os.path.getsize(dest_path)
 
         headers = {"User-Agent": self.user_agent}
-        if initial_bytes > 0:
-            headers["Range"] = f"bytes={initial_bytes}-"
+        if downloaded_bytes > 0:
+            headers["Range"] = f"bytes={downloaded_bytes}-"
 
-        req = urllib.request.Request(url, headers=headers)
-
+        req = urllib.request.Request(resolved_url, headers=headers)
+        
         try:
-            with urllib.request.urlopen(req, timeout=30) as response:
-                status_code = getattr(response, "status", 200)
-                content_len = response.headers.get("Content-Length")
-                
-                # Check if server supports resume (206 Partial Content)
-                if initial_bytes > 0 and status_code == 206:
-                    total_bytes = initial_bytes + int(content_len) if content_len else None
-                    write_mode = "ab"
-                    print(f"[+] Resuming download from {initial_bytes / (1024*1024):.2f} MB...")
-                else:
-                    total_bytes = int(content_len) if content_len else None
-                    initial_bytes = 0
-                    write_mode = "wb"
-
-                chunk_size = 64 * 1024
-                downloaded = initial_bytes
-
-                if not self.plain_mode and RICH_AVAILABLE:
-                    # Rich single line progress
-                    with Progress(
-                        TextColumn("[bold blue]{task.fields[filename]}"),
-                        BarColumn(bar_width=15),
-                        DownloadColumn(),
-                        TransferSpeedColumn(),
-                        TimeRemainingColumn(),
-                    ) as progress:
-                        task_id = progress.add_task(
-                            "download",
-                            filename=filename[:18] + ("..." if len(filename) > 18 else ""),
-                            total=total_bytes,
-                            completed=downloaded
-                        )
-                        with open(target_path, write_mode) as f:
-                            while True:
-                                chunk = response.read(chunk_size)
-                                if not chunk:
-                                    break
-                                f.write(chunk)
-                                downloaded += len(chunk)
-                                progress.update(task_id, completed=downloaded)
-                else:
-                    # Fallback clean single-line progress for narrow screens
-                    print(f"[+] Downloading: {filename}")
-                    with open(target_path, write_mode) as f:
-                        while True:
-                            chunk = response.read(chunk_size)
-                            if not chunk:
-                                break
-                            f.write(chunk)
-                            downloaded += len(chunk)
-                            if total_bytes:
-                                pct = int(downloaded * 100 / total_bytes)
-                                d_mb = downloaded / (1024 * 1024)
-                                t_mb = total_bytes / (1024 * 1024)
-                                sys.stdout.write(f"\r  -> Progress: {pct}% [{d_mb:.2f} MB / {t_mb:.2f} MB]")
-                            else:
-                                d_mb = downloaded / (1024 * 1024)
-                                sys.stdout.write(f"\r  -> Downloaded: {d_mb:.2f} MB")
-                            sys.stdout.flush()
-                    print()
-
-                print(f"[✔] Download finished: {target_path}")
-                return target_path
-
+            resp = urllib.request.urlopen(req, timeout=15)
         except urllib.error.HTTPError as e:
-            if e.code == 416 and initial_bytes > 0:
-                print(f"[✔] File already fully downloaded: {target_path}")
-                return target_path
-            print(f"[!] HTTP Error {e.code}: {e.reason}")
-            return None
+            if e.code in (404, 403) and "archive.org" in resolved_url:
+                real_url = self._resolve_archive_org_pdf(resolved_url)
+                if real_url and real_url != resolved_url:
+                    resolved_url = real_url
+                    req = urllib.request.Request(resolved_url, headers=headers)
+                    try:
+                        resp = urllib.request.urlopen(req, timeout=15)
+                    except Exception as e2:
+                        print(f"[!] Download failed: {e2}")
+                        return None
+                else:
+                    print(f"[!] HTTP Error {e.code}: {e.reason}")
+                    return None
+            else:
+                print(f"[!] HTTP Error {e.code}: {e.reason}")
+                return None
         except Exception as e:
-            print(f"[!] Download failed: {e}")
+            print(f"[!] Download error: {e}")
             return None
+
+        total_bytes = resp.headers.get("Content-Length")
+        if total_bytes:
+            total_bytes = int(total_bytes) + (downloaded_bytes if resp.status == 206 else 0)
+        else:
+            total_bytes = None
+
+        mode = "ab" if (resp.status == 206 and downloaded_bytes > 0) else "wb"
+        if mode == "wb":
+            downloaded_bytes = 0
+
+        print(f"\n[+] Downloading: {filename}")
+        print(f"    Source URL:  {resolved_url}")
+
+        if not self.plain_mode and RICH_AVAILABLE:
+            with Progress(
+                "[progress.description]{task.description}",
+                BarColumn(),
+                "[progress.percentage]{task.percentage:>3.0f}%",
+                DownloadColumn(),
+                TransferSpeedColumn(),
+                TimeRemainingColumn()
+            ) as progress:
+                task = progress.add_task("Downloading", total=total_bytes, completed=downloaded_bytes)
+                with open(dest_path, mode) as f:
+                    while True:
+                        chunk = resp.read(64 * 1024)
+                        if not chunk:
+                            break
+                        f.write(chunk)
+                        progress.update(task, advance=len(chunk))
+        else:
+            with open(dest_path, mode) as f:
+                while True:
+                    chunk = resp.read(64 * 1024)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    downloaded_bytes += len(chunk)
+                    if total_bytes:
+                        pct = (downloaded_bytes / total_bytes) * 100
+                        sys.stdout.write(f"\rDownloading: {pct:5.1f}% ({downloaded_bytes // 1024} KB / {total_bytes // 1024} KB)")
+                    else:
+                        sys.stdout.write(f"\rDownloaded: {downloaded_bytes // 1024} KB")
+                    sys.stdout.flush()
+            print()
+
+        print(f"[✔] Download finished: {dest_path}")
+        return dest_path

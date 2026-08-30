@@ -1,5 +1,5 @@
 """
-Console UI & Display Layer (v5)
+Console UI & Display Layer (v5.1)
 Clean terminal display with support for Rich formatting, screen clearing, and pagination.
 """
 
@@ -17,6 +17,13 @@ except ImportError:
     RICH_AVAILABLE = False
 
 
+def strip_rich_tags(text):
+    """Strips only Rich markup tags (e.g. [bold], [/dim], [cyan], [#fff]) without stripping numbers like [1], [2]."""
+    # Match tags that start with / (e.g. [/bold]) or known color/style words or hex colors
+    tag_pattern = r'\[/?(bold|dim|italic|underline|blink|reverse|strike|white|black|red|green|yellow|blue|magenta|cyan|bright_[a-z]+|#[0-9a-fA-F]{3,6}|[a-z]+=[^\]]+)\]'
+    return re.sub(tag_pattern, '', str(text))
+
+
 class BookConsole:
     def __init__(self, plain_mode=False):
         self.plain_mode = plain_mode or not RICH_AVAILABLE
@@ -30,7 +37,7 @@ class BookConsole:
             return 80
 
     def clear(self):
-        """Clears the terminal screen cleanly."""
+        """Clears the terminal screen."""
         if not self.plain_mode and self.console:
             self.console.clear()
         else:
@@ -38,7 +45,7 @@ class BookConsole:
 
     def print(self, message="", style=None):
         if self.plain_mode or not self.console:
-            clean_msg = re.sub(r'\[/?[a-zA-Z0-9_ =#]+\]', '', str(message))
+            clean_msg = strip_rich_tags(message)
             print(clean_msg)
         else:
             self.console.print(message, style=style)
