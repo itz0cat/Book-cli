@@ -14,6 +14,12 @@
 
 ---
 
+## 📸 Screenshots
+
+![book-cli real search output including Indic Devanagari query](docs/screenshots/book-cli-search.png)
+
+![book-cli live search animation](docs/screenshots/book-cli-search.gif)
+
 ## 🌟 Features
 
 * **1,000+ Digital Sources**: Searches open APIs and digital archives concurrently (Internet Archive, Open Library, Project Gutenberg, Google Books, Semantic Scholar, CrossRef, AniList, MangaDex, university repositories, and national libraries).
